@@ -1,0 +1,898 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+*{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;background:#eef0ff;padding:12px}button{font-family:inherit;cursor:pointer;transition:transform .15s,background .15s}button:active{transform:scale(.97)}.hidden{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;direction:ltr}.date-btn,.menu{background:#fff;border:0;border-radius:16px;box-shadow:0 2px 6px #0001}.date-btn{padding:14px 16px;font-size:17px;font-weight:900;direction:rtl}.menu{width:50px;height:50px;font-size:24px;color:#2563eb}#datePicker{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.card{position:relative;overflow:hidden;border-radius:22px;color:#fff;text-align:center;margin-top:14px;min-height:210px;display:flex;flex-direction:column;justify-content:center;padding:28px 12px}.card:active{transform:scale(.98)}.card h2{font-size:30px;margin:0}.card p{margin:28px 0 0;font-size:19px;font-weight:800}.card span{display:block;margin-top:10px;font-size:14px}.purple{background:linear-gradient(90deg,#9a7cf0,#c05cd6 55%,#ef5a94)}.blue{background:linear-gradient(90deg,#1d3fd8,#2663f0 60%,#2f7bff)}
+.page-full:not(.hidden){display:block;min-height:calc(100vh - 24px)}.back-btn{background:#1d4ed8;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-size:16px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;width:fit-content;flex-shrink:0}
+.hero,.apps-hero{position:relative;overflow:hidden;border-radius:22px;color:#fff;text-align:center;padding:28px 12px;margin-top:12px}.hero{padding:48px 12px}.hero h2,.apps-hero h2{font-size:28px;margin:0}.apps-hero{background:linear-gradient(90deg,#1d4ed8,#2563eb)}.apps-hero p{margin:16px 0 0;font-size:19px;font-weight:800}.apps-hero span{display:block;margin-top:8px;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;flex:1}.mini{background:#fff;border-radius:18px;text-align:center;box-shadow:0 3px 8px #0001;border-top:4px solid #ddd;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:168px}.mini:active{transform:scale(.97)}.mini .ico{font-size:48px}.mini b{margin-top:14px;font-size:19px}.mini small{margin-top:6px;font-size:24px;font-weight:900;color:#f59e0b}
+.year-card{background:#fff7d6;border-radius:18px;padding:14px 12px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 6px #0001;border-right:5px solid #f59e0b}.year-card:active{transform:scale(.98)}.year-card .y1{color:#d97706;font-size:28px;font-weight:900}.year-card .y1 small{display:block;font-size:12px;margin-top:4px}.year-card .y2{text-align:center}.year-card .y2 div{color:#94a3b8;font-size:12px;margin-top:3px}.year-card .cal{background:#fff;border-radius:10px;font-size:22px;padding:10px}
+.white{background:#fff;border-radius:16px;padding:12px;margin-top:10px}
+.year-hero{background:linear-gradient(90deg,#2b4bf2,#7c3aed);border-radius:20px;padding:12px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#fff;margin-top:12px}.year-hero button{background:#c7d2fe;color:#1e40af;border:0;border-radius:11px;padding:12px 10px;font-size:14px;font-weight:900}.year-hero button.ghost{background:#ffffff26;color:#fff}.year-hero .center{text-align:center}.year-hero .center b{font-size:26px;display:block}.year-hero .center span,.year-hero .center small{font-size:12px;opacity:.9}
+.form-title{text-align:right;font-size:22px;font-weight:900;margin:18px 4px 0}.form-card{background:#fff;border-radius:22px;padding:16px;margin-top:14px;box-shadow:0 3px 10px #0001;overflow:visible}
+.f-inp{width:100%;border:1.5px solid #e2e8f0;border-radius:13px;padding:15px 14px;font-size:16px;outline:0;margin-top:12px;text-align:right;background:#fff}.f-inp:focus{border-color:#2563eb;box-shadow:0 0 0 3px #dbeafe}.f-inp[readonly]{background:#f8fafc;color:#334155}.f-row{display:flex;gap:10px}.f-row .f-inp{flex:1}.days-label{text-align:right;color:#1d4ed8;font-weight:900;font-size:15px;margin:16px 4px 0}textarea.f-inp{min-height:92px;resize:vertical}.f-btn{width:100%;border:0;border-radius:13px;background:#0644e8;color:#fff;padding:17px;font-size:19px;font-weight:900;margin-top:14px;box-shadow:0 4px 12px #2563eb33}
+.name-wrap{position:relative;z-index:20}.name-wrap .person{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:22px;color:#2563eb;pointer-events:none}.name-wrap .f-inp{padding-left:44px}.name-wrap.search{padding:0;overflow:visible}.name-wrap.search .f-inp{border:0;margin:0;border-radius:14px}.name-wrap.search .drop{top:calc(100% + 4px)}.drop{position:absolute;top:100%;right:0;left:0;background:#fff;border:1px solid #e2e8f0;border-top:0;border-radius:0 0 16px 16px;box-shadow:0 12px 30px #0002;max-height:240px;overflow-y:auto;z-index:100;display:none}.drop.show{display:block}.drop-item{display:flex;align-items:center;gap:10px;padding:12px 14px;text-align:right;cursor:pointer;border-bottom:1px solid #f1f5f9}.drop-item:last-child{border:0}.drop-item:active{background:#eef2ff}.drop-item .av{width:36px;height:36px;flex-shrink:0;border-radius:50%;background:#eef2ff;color:#1d4ed8;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px}.drop-item b{font-size:15px;font-weight:800}.drop-item small{display:block;color:#94a3b8;font-size:12px;margin-top:2px}.arrow-wrap{position:relative}.arrow-wrap select{appearance:none;padding-left:38px}.arrow-wrap input[type=date]{appearance:none;padding-left:38px}.arrow-wrap input[type=date]::-webkit-calendar-picker-indicator{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+  .branch-select{background:#f1f5f9;border:0;border-radius:14px;padding:17px 14px;font-size:18px;font-weight:900;color:#1d4ed8;text-align:right;width:100%;outline:0;appearance:none}.branch-add-row{display:flex;gap:8px;margin-top:14px}.branch-add-row input{flex:1;min-width:0;border:1.5px solid #e2e8f0;border-radius:14px;padding:14px 10px;font-size:15px;outline:0;text-align:right}.add-btn{flex-shrink:0;background:#eef2ff;color:#1d4ed8;border:0;border-radius:14px;padding:0 14px;font-size:15px;font-weight:900}.b-actions{display:flex;gap:8px;margin-top:12px}.b-edit{flex:1;background:#eef2ff;color:#1d4ed8;border:0;border-radius:12px;padding:12px;font-size:14px;font-weight:900}.b-del{flex:1;background:#fef2f2;color:#dc2626;border:0;border-radius:12px;padding:12px;font-size:14px;font-weight:900}.open-btn{width:100%;border:0;border-radius:13px;background:#0644e8;color:#fff;padding:16px;font-size:17px;font-weight:900;margin-top:12px}
+.emp-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:14px 12px;margin-top:10px;box-shadow:0 2px 6px #0001}.emp-item:active{transform:scale(.98)}.emp-item b{font-size:17px}.emp-item small{color:#94a3b8;font-size:13px;display:block;margin-top:2px}
+.overlay{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:20px;z-index:999;opacity:0;pointer-events:none;transition:.2s}.overlay.show{opacity:1;pointer-events:auto}.popup{background:#fff;border-radius:24px;padding:22px 18px;width:100%;max-width:360px;text-align:center;box-shadow:0 20px 50px #0004;transform:scale(.9);transition:.2s}.overlay.show .popup{transform:scale(1)}.popup .p-ico{font-size:36px}.popup h3{font-size:18px;margin:10px 0 4px}.popup p{color:#64748b;font-size:13px;margin:0}.popup input,.popup select{width:100%;border:1.5px solid #e2e8f0;border-radius:13px;padding:13px;font-size:15px;outline:0;margin-top:10px;text-align:right}.p-btns{display:flex;gap:8px;margin-top:14px}.p-ok{flex:1;background:#0644e8;color:#fff;border:0;border-radius:13px;padding:13px;font-size:15px;font-weight:900}.p-cancel{flex:1;background:#f1f5f9;color:#334155;border:0;border-radius:13px;padding:13px;font-size:15px;font-weight:900}.p-del{background:#dc2626}.toast{position:fixed;bottom:24px;right:50%;transform:translateX(50%) translateY(20px);background:#111827;color:#fff;padding:13px 20px;border-radius:999px;font-size:15px;font-weight:800;z-index:1000;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translateX(50%) translateY(0)}
+.emp-head{background:linear-gradient(90deg,#1d4ed8,#2563eb);border-radius:16px;padding:12px;color:#fff;margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}.emp-head .nm{font-size:16px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.emp-id{background:#ffffff26;border-radius:999px;padding:6px 10px;font-size:13px;font-weight:900;white-space:nowrap}.emp-actions{display:flex;gap:6px;margin-top:10px}.emp-actions button{flex:1;border:0;border-radius:11px;padding:10px 2px;font-size:13px;font-weight:900}.a-print{background:#111827;color:#fff}.a-move{background:#f59e0b;color:#fff}.a-edit{background:#eef2ff;color:#1d4ed8}.a-del2{background:#fef2f2;color:#dc2626}
+.effect{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:12px 10px;margin-top:8px;box-shadow:0 2px 6px #0001;border-right:4px solid #2563eb}.effect b{font-size:15px}.effect small{color:#64748b;font-size:12px;display:block;margin-top:4px}.effect .note{color:#94a3b8;font-size:11px;display:block;margin-top:3px}.effect .badge{background:#eef2ff;color:#1d4ed8;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:900;white-space:nowrap;text-align:center}.e-info{flex:1}.e-days{flex-shrink:0;display:flex;align-items:center}.e-actions{display:flex;flex-direction:column;gap:6px;flex-shrink:0}.e-edit{background:#eef2ff;color:#1d4ed8;border:0;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:900;width:100%}.e-del{background:#fef2f2;color:#dc2626;border:0;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:900;width:100%}.sec-title{text-align:right;font-size:15px;font-weight:900;margin:14px 4px 0}.p-branches{display:flex;flex-direction:column;gap:8px;margin-top:12px}.p-branch{background:#f1f5f9;border:1.5px solid #e2e8f0;border-radius:12px;padding:13px;font-size:15px;font-weight:900;text-align:right;width:100%}.p-branch.active{background:#eef2ff;border-color:#2563eb;color:#1d4ed8}
+.today-sum{background:#fff;border-radius:18px;padding:14px 12px;margin-top:12px;box-shadow:0 2px 6px #0001}.today-sum .total{display:flex;justify-content:space-between;align-items:center}.today-sum .total b{font-size:17px}.today-sum .total span{font-size:22px;font-weight:900}.sum-row{display:flex;justify-content:space-between;align-items:center;background:#eef2ff;border-radius:12px;padding:11px 12px;margin-top:8px}.sum-row b{color:#1d4ed8;font-size:15px}.sum-row span{color:#1d4ed8;font-size:17px;font-weight:900}.today-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:12px 10px;margin-top:8px;box-shadow:0 2px 6px #0001;border-right:4px solid #2563eb}.today-item .t-info{flex:1;min-width:0}.t-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.t-top b{font-size:16px}.today-item small{color:#94a3b8;font-size:12px;display:block;margin-top:5px}.today-item .tbadge{background:#eef2ff;color:#1d4ed8;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:900;white-space:nowrap}.t-actions{display:flex;flex-direction:column;gap:6px;flex-shrink:0}.t-edit{background:#eef2ff;color:#1d4ed8;border:0;border-radius:9px;padding:8px 14px;font-size:12px;font-weight:900}.t-del{background:#fef2f2;color:#dc2626;border:0;border-radius:9px;padding:8px 14px;font-size:12px;font-weight:900}
+.day-card{background:#fff;border-radius:22px;padding:16px 14px 18px;margin-top:12px;box-shadow:0 2px 6px #0001}.day-card .lbl{text-align:right;font-size:17px;font-weight:900;color:#111;margin-bottom:12px}.day-input{position:relative}.day-input input{width:100%;border:1.5px solid #dbe2ef;border-radius:14px;padding:16px 14px;font-size:20px;font-weight:900;text-align:center;outline:0;color:#111;background:#fff;appearance:none}.day-input input:focus{border-color:#2563eb;box-shadow:0 0 0 3px #dbeafe}.day-input input::-webkit-calendar-picker-indicator{display:none}.day-input input::-webkit-inner-spin-button{display:none}.sagel-title-card{background:#fff;border-radius:22px;padding:22px 12px;margin-top:12px;box-shadow:0 2px 6px #0001;text-align:center}.sagel-title-card b{font-size:28px;color:#1d4ed8}.sagel-title-card span{display:block;margin-top:6px;font-size:16px;font-weight:900;color:#94a3b8}.app-sum{background:#fff7ed;border-radius:18px;padding:14px 12px;margin-top:12px;box-shadow:0 2px 6px #0001;border-right:4px solid #f59e0b}.app-sum .total{display:flex;justify-content:space-between;align-items:center}.app-sum .total b{font-size:17px}.app-sum .total span{font-size:22px;font-weight:900;color:#d97706}.app-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:12px 10px;margin-top:8px;box-shadow:0 2px 6px #0001;border-right:4px solid #f59e0b}.app-item b{font-size:15px}.app-item small{color:#94a3b8;font-size:12px;display:block;margin-top:3px}
+.app-branch-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f8fafc;border-radius:12px;padding:12px;margin-top:10px}.app-branch-row b{font-size:15px;flex:1}.app-branch-actions{display:flex;gap:6px;flex-shrink:0}.ab-edit{background:#eef2ff;color:#1d4ed8;border:0;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:900}.ab-del{background:#fef2f2;color:#dc2626;border:0;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:900}
+.balance-card{background:#fff;border-radius:22px;padding:20px 12px;margin-top:14px;box-shadow:0 3px 10px #0001;text-align:center}.balance-card b{font-size:22px;color:#1d4ed8}.balance-card span{display:block;margin-top:6px;font-size:15px;font-weight:900;color:#94a3b8}.bal-head{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.bal-head b{font-size:18px}.bal-print{background:#1d4ed8;color:#fff;border:0;border-radius:12px;padding:10px 18px;font-size:15px;font-weight:900}.bal-table{background:#fff;border-radius:18px;overflow:hidden;margin-top:12px;box-shadow:0 2px 6px #0001}.bal-table-head{display:grid;grid-template-columns:1.2fr 1fr 1fr;background:#1d4ed8;color:#fff;padding:14px 10px;font-weight:900;font-size:15px;text-align:center}.bal-row{display:grid;grid-template-columns:1.2fr 1fr 1fr;padding:14px 10px;text-align:center;align-items:center;border-bottom:1px solid #eef2ff;font-size:14px}.bal-row:last-child{border:0}.bal-row .br b{display:block;font-size:15px}.bal-row .br small{display:block;color:#94a3b8;font-size:12px;margin-top:4px}.bal-total-green{background:#dcfce7;border-radius:16px;padding:14px 12px;margin-top:12px;display:flex;justify-content:space-between;align-items:center}.bal-total-green b{color:#15803d;font-size:16px}.bal-total-green span{color:#15803d;font-size:20px;font-weight:900}.bal-branch{background:#eef2ff;border-radius:16px;padding:14px 12px;margin-top:10px;display:flex;justify-content:space-between;align-items:center}.bal-branch b{color:#1d4ed8;font-size:16px}.bal-branch span{color:#1d4ed8;font-size:20px;font-weight:900}
+.search-wrap .search-ico{cursor:pointer;pointer-events:auto}.search-wrap .f-inp{padding-left:78px;padding-right:14px}.clear-btn{position:absolute;left:48px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;border-radius:50%;background:#eef2ff;color:#1d4ed8;font-size:13px;font-weight:900}
+.rep-tabs{display:flex;gap:8px;margin-top:12px}.rep-tab{flex:1;background:#fff;border:1.5px solid #e2e8f0;border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;box-shadow:0 1px 4px #0001}.rep-tab:active{transform:scale(.97)}.rep-tab.active{border-color:#1d4ed8;background:#eef2ff}.rep-tab b{display:block;font-size:13px;font-weight:700;color:#334155}.rep-tab.active b{color:#1d4ed8}.rep-tab span{display:block;margin-top:4px;font-size:15px;font-weight:900;color:#1d4ed8}.rep-tab small{display:block;margin-top:3px;font-size:11px;color:#94a3b8;line-height:1.4}
+.report-head{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px}.report-head b{font-size:20px}.report-print{background:#1d4ed8;color:#fff;border:0;border-radius:12px;padding:11px 16px;font-size:15px;font-weight:900;white-space:nowrap}.report-wrap{background:#fff;border-radius:16px;overflow:hidden;margin-top:12px;box-shadow:0 2px 6px #0001;overflow-x:auto}.report-table{width:max-content;min-width:100%;border-collapse:collapse}.report-table th{white-space:nowrap;padding:13px 14px;background:#059669;color:#fff;font-size:14px;font-weight:900;text-align:center;border-left:1px solid #ffffff40}.report-table td{white-space:nowrap;padding:13px 14px;text-align:center;border-bottom:1px solid #eef2ff;border-left:1px solid #eef2ff;font-size:15px}.report-table th:last-child,.report-table td:last-child{border-left:0}.report-table th:first-child{text-align:right;min-width:160px}.report-table td:first-child{text-align:right;font-weight:800;min-width:160px}.report-table td.total{color:#059669;font-weight:900;font-size:17px}.report-table td.zero{color:#cbd5e1}
+.trash-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:12px 10px;margin-top:8px;box-shadow:0 2px 6px #0001;border-right:4px solid #dc2626}.trash-item b{font-size:15px}.trash-item small{color:#94a3b8;font-size:12px;display:block;margin-top:4px}.trash-item .left{color:#dc2626;font-size:12px;font-weight:900;white-space:nowrap}.t-restore{background:#dcfce7;color:#15803d;border:0;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:900}.t-forever{background:#fef2f2;color:#dc2626;border:0;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:900}
+#printArea{display:none}#printArea .p-wrap{max-width:820px;margin:0 auto;padding:24px 18px;font-family:Arial;color:#111}#printArea .p-top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #1d4ed8;padding-bottom:14px}#printArea .p-top h1{font-size:24px;margin:0;color:#1d4ed8}#printArea .p-top p{margin:6px 0 0;color:#64748b;font-size:13px}#printArea .p-badge{background:#1d4ed8;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:900;white-space:nowrap}#printArea .p-info{background:#eef2ff;border-radius:12px;padding:12px 14px;margin:16px 0;display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:800;color:#1e40af}#printArea table{width:100%;border-collapse:collapse}#printArea th{background:#1d4ed8;color:#fff;padding:12px 10px;font-size:14px;text-align:center;white-space:nowrap;border-left:1px solid #ffffff40}#printArea td{padding:11px 10px;text-align:center;border-bottom:1px solid #eef2ff;font-size:14px;border-left:1px solid #eef2ff}#printArea th:last-child,#printArea td:last-child{border-left:0}#printArea td:nth-child(2){font-weight:900;color:#1d4ed8}#printArea .p-total{background:#dcfce7;border-radius:12px;padding:13px 14px;margin-top:14px;display:flex;justify-content:space-between;font-weight:900;color:#15803d}#printArea .p-sub{background:#f1f5f9;border-radius:10px;padding:11px 13px;margin-top:8px;display:flex;justify-content:space-between;font-weight:800}#printArea .p-foot{margin-top:22px;padding-top:12px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;color:#94a3b8;font-size:12px}
+@media print{body{background:#fff!important;padding:0!important}body>*:not(#printArea){display:none!important}#printArea{display:block!important}tr{page-break-inside:avoid}}
+.side-menu{position:fixed;top:0;right:0;bottom:0;width:280px;max-width:85vw;background:#fff;z-index:1001;transform:translateX(110%);transition:transform .3s;box-shadow:10px 0 30px #0003;padding:18px 14px;overflow-y:auto}
+.side-menu.open{transform:translateX(0)}
+.side-menu .m-head{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 14px;border-bottom:1px solid #eef2ff}
+.side-menu .m-head b{font-size:20px;color:#1d4ed8}
+.side-menu .m-close{border:0;background:#eef2ff;color:#1d4ed8;width:36px;height:36px;border-radius:50%;font-size:18px;font-weight:900}
+.side-menu .m-item{display:flex;gap:12px;align-items:center;width:100%;border:0;background:#f8fafc;border-radius:14px;padding:15px 12px;margin-top:10px;font-size:16px;font-weight:900;text-align:right;color:#111}
+.side-menu .m-item:active{background:#eef2ff}
+.side-menu .m-item span{font-size:20px}
+.menu-overlay{position:fixed;inset:0;background:#0008;z-index:1000;opacity:0;pointer-events:none;transition:.25s}
+.menu-overlay.show{opacity:1;pointer-events:auto}
+.user-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f8fafc;border-radius:12px;padding:12px;margin-top:10px}.user-row b{font-size:16px}.user-row small{color:#94a3b8;display:block}
+body.view-only .f-btn,body.view-only .open-btn,body.view-only .add-btn,body.view-only .b-edit,body.view-only .b-del,body.view-only .e-edit,body.view-only .e-del,body.view-only .t-edit,body.view-only .t-del,body.view-only .a-edit,body.view-only .a-del2,body.view-only .a-move,body.view-only .ab-edit,body.view-only .ab-del,body.view-only .t-restore,body.view-only .t-forever,body.view-only .bal-print,body.view-only .report-print{display:none!important}
+body.view-only .emp-actions{display:none!important}
+.role-badge{display:inline-block;background:#eef2ff;color:#1d4ed8;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:900;margin-right:6px}.role-badge.viewer{background:#fef3c7;color:#92400e}.role-badge.manager{background:#dcfce7;color:#166534}
+.log-item{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:14px;padding:12px;margin-top:8px;box-shadow:0 2px 6px #0001;border-right:4px solid #2563eb}.log-item b{font-size:15px}.log-item small{color:#94a3b8;font-size:12px;display:block;margin-top:3px}.log-ico{font-size:22px;flex-shrink:0}.log-time{margin-right:auto;text-align:left;white-space:nowrap;font-size:12px;color:#64748b;font-weight:900}
+body.dark{background:#0f172a}.dark .card,.dark .mini,.dark .white,.dark .form-card,.dark .emp-item,.dark .effect,.dark .today-item,.dark .app-item,.dark .log-item,.dark .side-menu,.dark .popup,.dark .day-card,.dark .sagel-title-card,.dark .balance-card,.dark .report-wrap{background:#1e293b!important;color:#e2e8f0!important}.dark .f-inp,.dark .branch-select{background:#0f172a!important;color:#fff!important;border-color:#334155!important}.dark .form-title,.dark h2{color:#fff}.notif-dot{position:absolute;top:8px;left:8px;width:12px;height:12px;background:#ef4444;border-radius:50%;border:2px solid #fff}
+.offline-overlay{position:fixed;inset:0;background:linear-gradient(160deg,#1d4ed8,#7c3aed 55%,#ec4899);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}
+.offline-card{background:#fff;border-radius:28px;padding:32px 22px;width:100%;max-width:360px;box-shadow:0 25px 60px rgba(0,0,0,.35)}
+.offline-card .o-ico{width:76px;height:76px;margin:0 auto;background:#fef2f2;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:38px}
+.offline-card h2{font-size:24px;margin:16px 0 6px}
+.offline-card p{color:#64748b;font-size:14px;line-height:1.7;margin:0}
+.offline-card .o-wifi{margin-top:18px;background:#eef2ff;color:#1d4ed8;border-radius:999px;padding:10px;font-size:14px;font-weight:900}
+.offline-dots{display:flex;gap:6px;justify-content:center;margin-top:16px}
+.offline-dots span{width:10px;height:10px;background:#2563eb;border-radius:50%;animation:bounce 1s infinite}
+.offline-dots span:nth-child(2){animation-delay:.2s}.offline-dots span:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-6px);opacity:1}}
+#empsList,#yearList,#saved,#trashList,#activityList{content-visibility:auto;contain-intrinsic-size:0 500px}
+button,.mini,.emp-item{will-change:transform}
+</style></head><body>
+<div id="printArea"></div>
+<div id="offlineOverlay" class="offline-overlay hidden"><div class="offline-card"><div class="o-ico">📶</div><h2>لا يوجد اتصال</h2><p>تحقق من اتصالك بالإنترنت<br>هنفتح لوحدنا أول ما النت يرجع</p><div class="offline-dots"><span></span><span></span><span></span></div><div class="o-wifi">جارى المحاولة تلقائياً...</div></div></div>
+<div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+<div class="side-menu" id="sideMenu">
+  <div class="m-head"><b>☰ القائمة</b><button class="m-close" onclick="closeMenu()">✕</button></div>
+  <div id="whoBox" style="background:#eef2ff;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:900;color:#1d4ed8;margin-bottom:4px"></div>
+  <button class="m-item" onclick="goMenu('home')"><span>🏠</span> الرئيسية</button>
+  <button class="m-item" onclick="goMenu('tasgeel')"><span>🗂️</span> تسجيل المؤثر</button>
+  <button class="m-item" onclick="goMenu('forou')"><span>🏢</span> الفروع</button>
+  <button class="m-item" onclick="goMenu('employees')"><span>👥</span> قائمة الموظفين</button>
+  <button class="m-item" onclick="goMenu('sagel')"><span>📋</span> سجل اليوم</button>
+  <button class="m-item" onclick="goMenu('appAdd')"><span>👤</span> تسجيل التطبيق</button>
+  <button class="m-item" onclick="goMenu('appToday')"><span>⚡</span> تطبيقات اليوم</button>
+  <button class="m-item" onclick="goMenu('appBalance')"><span>💰</span> رصيد التطبيق</button>
+  <button class="m-item" onclick="goMenu('appReport')"><span>📊</span> تقرير الشهر</button>
+  <button class="m-item" onclick="goMenu('externalEmps')"><span>🏗️</span> موظفين المواقع الخارجية</button>
+  <button class="m-item" id="usersBtn" onclick="goMenu('usersPage')"><span>🔑</span> إدارة المستخدمين</button>
+  <button class="m-item" id="adminPassBtn" onclick="changeAdminPass()"><span>🔒</span> تغيير باسورد الأدمن</button>
+  <button class="m-item" id="activityBtn" onclick="goMenu('activityPage')" style="position:relative"><span>📜</span> سجل النشاط <span id="activityDot" class="notif-dot hidden"></span></button>
+  <button class="m-item" onclick="goMenu('trash')"><span>🗑️</span> سلة المهملات <span id="trashCount" style="margin-right:auto;background:#fef2f2;color:#dc2626;border-radius:999px;padding:2px 9px;font-size:13px"></span></button>
+  <button class="m-item" onclick="toggleDark()"><span>🌙</span> الوضع الليلي</button>
+  <div style="border-top:1px solid #eef2ff;margin-top:14px;padding-top:6px"><button class="m-item" id="exportBtn" onclick="exportBackup()"><span>💾</span> تصدير نسخة احتياطية</button><button class="m-item" id="importBtn" onclick="document.getElementById('importFile').click()"><span>📥</span> استيراد نسخة احتياطية</button><button class="m-item" id="backup2Btn" onclick="showBackup2()"><span>🛡️</span> النسخة الاحتياطية 2</button><input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importBackup(event)"></div>
+</div>
+<div id="home"><div class="top"><button class="date-btn" onclick="openCalendar()">اليوم: <span id="todayText"></span></button><button class="menu" onclick="openMenu()">☰</button></div><input type="date" id="datePicker" onchange="changeDate(this.value)"><div class="card purple" onclick="show('moasrat')"><h2>المؤثرات</h2><p>مؤثرات الموظفين</p><span id="homeYearText"></span></div><div class="card blue" onclick="show('apps')"><h2>التطبيقات</h2><p id="monthText"></p><span id="periodText"></span></div><div class="card" style="background:linear-gradient(90deg,#059669,#10b981 60%,#34d399)" onclick="show('externalEmps')"><h2>موظفين المواقع الخارجية</h2><p>تسجيل موظفين المواقع الخارجية</p></div></div>
+<div id="moasrat" class="hidden page-full"><button class="back-btn" onclick="show('home')">← رجوع</button><div class="hero purple"><h2>المؤثرات</h2></div><div class="grid"><div class="mini" style="border-top-color:#ec4899" onclick="show('tasgeel')"><div class="ico">🗂️</div><b>تسجيل المؤثر</b></div><div class="mini" style="border-top-color:#0284c7" onclick="show('forou')"><div class="ico">🏢</div><b>الفروع</b></div><div class="mini" style="border-top-color:#7c3aed" onclick="show('employees')"><div class="ico">👥</div><b>قائمة الموظفين</b></div><div class="mini" style="border-top-color:#16a34a" onclick="show('sagel')"><div class="ico">📋</div><b>سجل اليوم</b></div></div><div class="year-card" onclick="goYear(cairoYear());show('yearPage')"><div class="y1"><span id="yearCardNum"></span><small>◂ عرض الكل</small></div><div class="y2"><b>مؤثرات السنة</b><div>1 يناير - 31 ديسمبر</div></div><div class="cal">🗓️</div></div></div>
+<div id="yearPage" class="hidden"><button class="back-btn" onclick="show('moasrat')">← رجوع</button><div class="year-hero"><button onclick="goYear(cairoYear())">السنة الحالية</button><div class="center"><small>السنة</small><b id="yearNum"></b><span>1 يناير - 31 ديسمبر</span></div><button class="ghost" id="prevYearBtn" onclick="goYear(yearNum-1)">‹ السنة السابقة</button></div><div class="name-wrap search"><span class="person">👤</span><input class="f-inp" id="searchInput" placeholder="اسم الموظف - اكتب للبحث" autocomplete="off" oninput="filterYearDrop();renderYear()" onfocus="showYearDrop()" onblur="hideYearDrop()"><div class="drop" id="yearDrop"></div></div><div id="yearList"></div></div>
+<div id="yearEmpDetail" class="hidden"><button class="back-btn" onclick="show('yearPage')">← رجوع</button><div class="emp-head"><div class="nm" id="yearEmpName"></div><div class="emp-id" id="yearEmpId"></div></div><div class="sec-title">مؤثرات السنة <span id="yearEmpYear"></span> 📋</div><div id="yearEmpEffects"></div></div>
+<div id="tasgeel" class="hidden"><button class="back-btn" onclick="show('moasrat')">← رجوع</button><div class="form-title">تسجيل المؤثر 🗂️</div><div class="form-card"><div class="name-wrap"><span class="person">👤</span><input class="f-inp" id="tName" placeholder="اسم الموظف - اكتب للبحث" autocomplete="off" oninput="filterNames();autoFill()" onfocus="showDrop()" onblur="hideDrop()"><div class="drop" id="nameDrop"></div></div><input class="f-inp" id="tId" placeholder="ID الموظف" readonly><div class="arrow-wrap"><select class="f-inp" id="tBranch"><option value="" selected>اختر الفرع</option></select></div><div class="arrow-wrap"><select class="f-inp" id="tStatus"><option>راحة</option><option>غياب</option><option>سنوى</option><option>دعم</option><option>عودة</option><option>بدون راتب</option><option>منحة</option><option>مخالفة</option><option>بدل راحة</option><option>اول يوم عمل</option><option>استقالة</option><option>استدعاء</option><option>إصابة عمل</option></select></div><div class="f-row"><input class="f-inp" type="date" id="tFrom" onchange="calcDays()"><input class="f-inp" type="date" id="tTo" onchange="calcDays()"></div><div class="days-label">عدد الأيام: <span id="daysCount">-</span></div><textarea class="f-inp" id="tNotes" placeholder="ملاحظات (اختياري)"></textarea><button type="button" class="f-btn" onclick="saveTasgeel()">تسجيل</button></div></div>
+<div id="forou" class="hidden"><button class="back-btn" onclick="show('moasrat')">← رجوع</button><div class="form-title">الفروع 🏢</div><div class="form-card"><div class="arrow-wrap"><select class="branch-select" id="branchSelect"></select></div><button class="open-btn" onclick="openSelectedBranch()">دخول الفرع ←</button><div class="b-actions"><button class="b-edit" onclick="editSelectedBranch()">تعديل الفرع</button><button class="b-del" onclick="deleteSelectedBranch()">حذف الفرع</button></div><div class="branch-add-row"><input id="newBranchName" placeholder="اسم فرع جديد"><button class="add-btn" onclick="addBranch()">+ إضافة</button></div></div></div>
+<div id="branchDetail" class="hidden"><button class="back-btn" onclick="show('forou')">← رجوع</button><div class="form-title" id="branchDetailTitle"></div><div class="form-card"><div class="name-wrap"><span class="person">👤</span><input class="f-inp" id="newEmpName" placeholder="اسم الموظف الجديد"></div><input class="f-inp" id="newEmpId" placeholder="ID الموظف"><button class="f-btn" onclick="addEmpToBranch()">+ إضافة موظف</button></div><div id="branchEmpsList"></div></div>
+<div id="empDetail" class="hidden"><button class="back-btn" id="empBackBtn" onclick="show('branchDetail')">← رجوع</button><div class="emp-head"><div class="nm" id="empName"></div><div class="emp-id" id="empId"></div></div><div class="emp-actions"><button class="a-print" onclick="printEmp()">🖨️ طباعة</button><button class="a-move" onclick="moveEmp()">🔄 نقل</button><button class="a-edit" onclick="editEmp()">✏️ تعديل</button><button class="a-del2" onclick="deleteEmp()">🗑️ حذف</button></div><div class="sec-title">مؤثرات الموظف 📋</div><div id="empEffects"></div></div>
+<div class="overlay" id="overlay"><div class="popup"><div class="p-ico" id="pIco">✅</div><h3 id="pTitle">تم</h3><p id="pText"></p><input id="pInput" class="hidden"><input id="pInput2" class="hidden"><input type="date" id="pInput3" class="hidden"><input type="date" id="pInput4" class="hidden"><select id="pSelect" class="hidden"></select><div class="p-branches hidden" id="pBranches"></div><div class="p-btns"><button class="p-cancel hidden" id="pCancel" onclick="closePopup(false)">إلغاء</button><button class="p-ok" id="pOk" onclick="closePopup(true)">تمام</button></div></div></div><div class="toast" id="toast"></div>
+<div id="employees" class="hidden"><button class="back-btn" onclick="show('moasrat')">← رجوع</button><h2>قائمة الموظفين</h2><div class="name-wrap search"><span class="person">👤</span><input class="f-inp" id="empSearch" placeholder="اسم الموظف - اكتب للبحث" autocomplete="off" oninput="empsShown=30;filterEmpSearchDrop();renderEmpsOnly()" onfocus="showEmpDrop()" onblur="hideEmpDrop()"><div class="drop" id="empDrop"></div></div><div id="empsList"></div><button class="f-btn" id="empsMoreBtn" onclick="empsShown+=30;renderEmpsOnly()">عرض المزيد</button></div>
+<div id="trash" class="hidden"><button class="back-btn" onclick="show('moasrat')">← رجوع</button><div class="form-title">سلة المهملات 🗑️</div><div class="name-wrap search"><span class="person">🔍</span><input class="f-inp" id="trashSearch" placeholder="ابحث في السلة" autocomplete="off" oninput="renderTrash()"></div><div class="b-actions"><button class="b-edit" onclick="manualArchive()">📦 أرشفة القديم</button><button class="b-edit" onclick="restoreAllTrash()">استرجاع الكل</button><button class="b-del" onclick="emptyTrash()">تفريغ السلة نهائي</button></div><div id="trashList"></div></div>
+<div id="usersPage" class="hidden"><button class="back-btn" onclick="show('home')">← رجوع</button><div class="form-title">إدارة المستخدمين 🔑</div><div class="form-card"><input class="f-inp" id="newUserName" placeholder="اسم المستخدم"><input class="f-inp" id="newUserPass" placeholder="الباسورد" inputmode="numeric" maxlength="4"><div class="arrow-wrap"><select class="f-inp" id="newUserRole"><option value="manager">مدير</option><option value="supervisor">مشرف</option><option value="viewer">عرض فقط</option></select></div><button class="f-btn" onclick="addAppUser()">+ إضافة مستخدم</button></div><div id="usersList"></div></div>
+<div id="activityPage" class="hidden"><button class="back-btn" onclick="show('home')">← رجوع</button><div class="form-title">سجل النشاط 📜</div><div class="form-card"><div class="f-row"><input class="f-inp" type="date" id="actFrom" onchange="renderActivity()"><input class="f-inp" type="date" id="actTo" onchange="renderActivity()"></div><div class="arrow-wrap"><select class="f-inp" id="actPerson" onchange="renderActivity()"><option value="">كل الأشخاص</option></select></div><div class="arrow-wrap"><select class="f-inp" id="actType" onchange="renderActivity()"><option value="">كل الأعمال</option><option value="تسجيل دخول">تسجيل دخول</option><option value="تسجيل مؤثر">تسجيل مؤثر</option><option value="تسجيل تطبيق">تسجيل تطبيق</option><option value="إضافة">إضافة</option><option value="تعديل">تعديل</option><option value="حذف">حذف</option><option value="نقل">نقل</option></select></div><input class="f-inp" id="activitySearch" placeholder="ابحث باسم أو بعمل" autocomplete="off" oninput="renderActivity()"></div><div class="b-actions"><button class="b-edit" onclick="printActivity()">🖨️ طباعة</button><button class="b-edit" onclick="exportActivityCSV()">📥 تصدير Excel</button><button class="b-del" onclick="clearActivity()">مسح السجل</button></div><div id="activityList"></div></div>
+<div id="sagel" class="hidden"><button class="back-btn" onclick="show('moasrat')">← رجوع</button><div class="day-card"><div class="lbl">اليوم</div><div class="day-input"><input type="date" id="sagelDate" onchange="changeDate(this.value)"></div></div><button class="f-btn" style="margin-top:10px" onclick="goToday()">ارجع للنهارده</button><div class="sagel-title-card"><b>سجل اليوم</b><span id="sagelDateText"></span></div><div id="todaySummary"></div><div class="sec-title">مؤثرات اليوم</div><div id="saved"></div><div class="sec-title">تطبيقات اليوم ⚡</div><div id="todayAppsInSagel"></div></div>
+<div id="apps" class="hidden page-full"><button class="back-btn" onclick="show('home')">← رجوع</button><div class="apps-hero"><h2>التطبيقات</h2><p id="appsMonth"></p><span id="appsPeriod2"></span></div><div class="grid"><div class="mini" style="border-top-color:#2563eb" onclick="show('appAdd')"><div class="ico">👤</div><b>تسجيل التطبيق</b></div><div class="mini" style="border-top-color:#f59e0b" onclick="show('appToday')"><div class="ico">⚡</div><b>تطبيقات اليوم</b><small id="todayAppsCount">0</small></div><div class="mini" style="border-top-color:#7c3aed" onclick="show('appBalance')"><div class="ico">💰</div><b>رصيد التطبيق</b></div><div class="mini" style="border-top-color:#16a34a" onclick="show('appReport')"><div class="ico">📊</div><b>تقرير الشهر</b></div></div></div>
+<div id="appAdd" class="hidden"><button class="back-btn" onclick="show('apps')">← رجوع</button><div class="form-title">تسجيل التطبيق 👤</div><div class="form-card"><div class="name-wrap"><span class="person">👤</span><input class="f-inp" id="appEmp" placeholder="اسم الموظف - اكتب للبحث" autocomplete="off" oninput="filterAppNames()" onfocus="showAppDrop()" onblur="hideAppDrop()"><div class="drop" id="appDrop"></div></div><div class="arrow-wrap"><input class="f-inp" type="date" id="appDate"></div><div class="arrow-wrap"><select class="f-inp" id="appBranch"></select></div><textarea class="f-inp" id="appNotes" placeholder="ملاحظات"></textarea><button type="button" class="f-btn" onclick="saveApp()">حفظ</button></div><div class="form-card"><div class="sec-title" style="margin:0">فروع التطبيقات 🏢</div><div class="branch-add-row"><input id="newAppBranch" placeholder="اسم فرع جديد للتطبيقات"><button class="add-btn" onclick="addAppBranch()">+ إضافة فرع</button></div><div id="appBranchesList"></div></div></div>
+<div id="appToday" class="hidden"><button class="back-btn" onclick="show('apps')">← رجوع</button><h2>تطبيقات اليوم ⚡ - <span class="dateLabel"></span></h2><div id="todayAppsList"></div></div>
+<div id="appBalance" class="hidden"><button class="back-btn" onclick="show('apps')">← رجوع</button><div class="form-title">رصيد التطبيق 💰</div><div class="balance-card"><b>رصيد التطبيق</b><span id="balancePeriod">من 10 إلى 9</span></div><div class="form-card"><div class="name-wrap search-wrap"><span class="person search-ico" onclick="document.getElementById('balanceName').focus();showBalanceDrop()">👤</span><input class="f-inp" id="balanceName" placeholder="اسم الموظف - اكتب للبحث" autocomplete="off" oninput="filterBalanceNames()" onfocus="showBalanceDrop()" onblur="hideBalanceDrop()" onclick="showBalanceDrop()"><button class="clear-btn hidden" id="clearBalanceBtn" onclick="clearBalanceName()">✕</button><div class="drop" id="balanceDrop"></div></div></div><div id="balanceList"></div></div>
+<div id="externalEmps" class="hidden"><button class="back-btn" onclick="show('home')">← رجوع</button><div class="form-title">موظفين المواقع الخارجية 🏗️</div><div class="form-card"><div class="name-wrap"><span class="person">👤</span><input class="f-inp" id="extName" placeholder="اسم الموظف - اكتب للبحث" autocomplete="off" oninput="filterExternalNames()" onfocus="showExternalDrop()" onblur="hideExternalDrop()"><div class="drop" id="extDrop"></div></div><div class="arrow-wrap"><input class="f-inp" type="date" id="extDate"></div><div class="arrow-wrap"><select class="f-inp" id="extBranch"></select></div><textarea class="f-inp" id="extNotes" placeholder="ملاحظات (اختياري)"></textarea><button type="button" class="f-btn" onclick="saveExternal()">حفظ</button></div><div class="rep-tabs" id="externalTabs"></div><div id="externalReportList"></div><div class="sec-title">تفاصيل وملاحظات الشهر 📋</div><div id="externalList"></div></div>
+<div id="appReport" class="hidden"><button class="back-btn" onclick="show('apps')">← رجوع</button><div class="form-title">تقرير الشهر 📊</div><div class="rep-tabs" id="reportTabs"></div><div class="report-head"><b>تقرير <span class="appsMonthLabel"></span></b><button class="report-print" onclick="printReport()">🖨️ طباعة التقرير</button></div><div id="reportList"></div></div>accesskey
+  <script>
+const SUPA = supabase.createClient("https://udauosjovijmynmezxsf.supabase.co","sb_publishable_GVoB0inc0s45XgGWA1Uabg_r341ycov");
+let cloudReady=false, isPulling=false, pushTimer=null, empsShown=30, extOffset=0, _archiveAskedThisSession=false;
+function makeId(){ return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8); }
+function hashPass(s){ let h1=0x811c9dc5,h2=0x01000193; let str='moasrat:'+String(s||''); for(let i=0;i<str.length;i++){ let c=str.charCodeAt(i); h1^=c; h1=Math.imul(h1,0x01000193); h2^=c; h2=Math.imul(h2,0x85ebca6b); } return 'h1:'+(h1>>>0).toString(16)+'x'+(h2>>>0).toString(16); }
+function passMatches(stored,input){ if(!stored) return false; if(String(stored)===String(input)) return true; return String(stored)===hashPass(input); }
+function getDeletedIds(){ try{ let v=JSON.parse(localStorage.getItem('deletedIds')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+function addDeletedId(id){ if(!id) return; try{ let l=getDeletedIds(); let k=String(id); if(!l.includes(k)){ l.push(k); if(l.length>2000) l=l.slice(-2000); localStorage.setItem('deletedIds', JSON.stringify(l)); } }catch(e){} }
+function removeDeletedId(id){ if(!id) return; try{ let l=getDeletedIds().filter(x=>String(x)!==String(id)); localStorage.setItem('deletedIds', JSON.stringify(l)); }catch(e){} }
+function isDeletedId(id){ return id && getDeletedIds().includes(String(id)); }
+function ensureIds(){ let ch=false; let eff=arr(get('effects',[])); eff.forEach(x=>{ if(!x.uid){ x.uid=makeId(); ch=true; } }); if(ch) set('effects',eff); let apps=arr(get('apps',[])); apps.forEach(x=>{ if(!x.uid){ x.uid=makeId(); ch=true; } }); if(ch) set('apps',apps); let ext=getExternal(); let ch2=false; ext.forEach(x=>{ if(!x.uid){ x.uid=makeId(); ch2=true; } }); if(ch2) set('externalEmps',ext); }
+function isAdmin(){ try{ return localStorage.getItem('currentRole')==='admin'; }catch(e){ return false; } }
+function isViewer(){ try{ return localStorage.getItem('currentRole')==='viewer'; }catch(e){ return false; } }
+function canEdit(){ try{ let r=localStorage.getItem('currentRole'); return r==='admin'||r==='manager'||r==='supervisor'; }catch(e){ return false; } }
+function canSeeActivity(){ try{ let r=localStorage.getItem('currentRole'); return r==='admin'||r==='manager'; }catch(e){ return false; } }
+function roleLabel(r){ if(r==='admin') return 'أدمن'; if(r==='manager') return 'مدير'; if(r==='supervisor') return 'مشرف'; if(r==='viewer') return 'عرض فقط'; return r||''; }
+function currentUserName(){ try{ return JSON.parse(localStorage.getItem('currentUser')||'{}').name || ''; }catch(e){ return ''; } }
+function getAppUsers(){ try{ let v=JSON.parse(localStorage.getItem('appUsers')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+function getActivity(){ try{ let v=JSON.parse(localStorage.getItem('activityLog')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+function fmtWhen(d){
+  try{
+    let dt=d||new Date();
+    let cp={}; new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(dt).forEach(x=>cp[x.type]=x.value);
+    let tp={}; new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit',hour12:true}).formatToParts(dt).forEach(x=>tp[x.type]=x.value);
+    let pad=n=>String(n).padStart(2,'0');
+    return pad(cp.day)+'/'+pad(cp.month)+'/'+cp.year+' - '+tp.hour+':'+tp.minute+' '+(tp.dayPeriod==='PM'?'م':'ص');
+  }catch(e){ let pad=n=>String(n).padStart(2,'0'); let dd=d||new Date(); return pad(dd.getDate())+'/'+pad(dd.getMonth()+1)+'/'+dd.getFullYear()+' - '+pad(dd.getHours())+':'+pad(dd.getMinutes()); }
+}
+async function logActivity(action, detail){
+  try{
+    let name=currentUserName(); if(!name) return;
+    let role=localStorage.getItem('currentRole')||'';
+    let item={name, role, action, detail:detail||'', when:fmtWhen(new Date()), ts:Date.now()};
+    let list=getActivity(); list.unshift(item); if(list.length>500) list=list.slice(0,500);
+    try{ localStorage.setItem('activityLog', JSON.stringify(list)); }catch(e){}
+    try{ await SUPA.from('activity_log').insert({name, role, action, detail:detail||'', when_text:item.when, ts:item.ts}); }catch(e){}
+    if(canSeeActivity() && action==='تسجيل دخول' && role!=='admin'){ try{ let dot=$('activityDot'); if(dot) dot.classList.remove('hidden'); }catch(e){} }
+  }catch(e){}
+}
+function toggleDark(){ document.body.classList.toggle('dark'); try{ localStorage.setItem('darkMode', document.body.classList.contains('dark')?'1':'0'); }catch(e){} }
+if(localStorage.getItem('darkMode')==='1') document.body.classList.add('dark');
+function checkLock(){ try{ let l=JSON.parse(localStorage.getItem('loginLock')||'{}'); if(l.until && Date.now()<l.until) return Math.ceil((l.until-Date.now())/60000); return 0; }catch(e){ return 0; } }
+function bumpLock(){ try{ let l=JSON.parse(localStorage.getItem('loginLock')||'{"count":0}'); l.count=(l.count||0)+1; if(l.count>=3){ l.until=Date.now()+5*60*1000; l.count=0; } localStorage.setItem('loginLock', JSON.stringify(l)); }catch(e){} }
+function resetLock(){ try{ localStorage.removeItem('loginLock'); }catch(e){} }
+function showOffline(){ let o=document.getElementById('offlineOverlay'); if(o) o.classList.remove('hidden'); }
+function hideOffline(){ let o=document.getElementById('offlineOverlay'); if(o) o.classList.add('hidden'); }
+function checkNet(){ if(!navigator.onLine){ showOffline(); return false; } hideOffline(); return true; }
+async function checkAuth(){
+  const {data} = await SUPA.auth.getSession();
+  if(data.session){
+    try{ localStorage.setItem('currentRole','admin'); localStorage.setItem('currentUser', JSON.stringify({name: data.session.user.email, role:'admin'})); }catch(e){}
+    return true;
+  }
+  try{ let u=JSON.parse(localStorage.getItem('currentUser')||'{}'); if(u && u.role && u.role!=='admin' && u.name){ localStorage.setItem('currentRole',u.role); return true; } }catch(e){}
+  document.body.style.background='linear-gradient(160deg,#1d4ed8 0%,#7c3aed 55%,#ec4899 100%)';
+  document.body.style.minHeight='100vh';
+  document.body.innerHTML = `<div id="offlineOverlay" class="offline-overlay hidden"><div class="offline-card"><div class="o-ico">📶</div><h2>لا يوجد اتصال</h2><p>تحقق من اتصالك بالإنترنت<br>هنفتح لوحدنا أول ما النت يرجع</p><div class="offline-dots"><span></span><span></span><span></span></div><div class="o-wifi">جارى المحاولة تلقائياً...</div></div></div><div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Arial;direction:rtl"><div style="width:100%;max-width:380px;background:#fff;border-radius:28px;padding:32px 24px 26px;box-shadow:0 25px 60px rgba(0,0,0,.35);text-align:center"><div style="width:76px;height:76px;margin:0 auto;background:linear-gradient(135deg,#1d4ed8,#7c3aed);border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 10px 25px rgba(29,78,216,.35)">📋</div><h2 style="margin:16px 0 4px;font-size:26px;color:#111">قسم أ</h2><p style="margin:0 0 22px;color:#94a3b8;font-size:14px">أهلاً بيك، سجل دخول للمتابعة</p><div style="text-align:right"><label style="font-size:13px;font-weight:900;color:#334155">اسم المستخدم</label><input id="uName" placeholder="اسم المستخدم" style="width:100%;padding:15px 14px;margin:8px 0 14px;border-radius:14px;border:1.5px solid #e2e8f0;font-size:16px;outline:0;background:#f8fafc"><label style="font-size:13px;font-weight:900;color:#334155">الباسورد</label><input id="uPass" placeholder="الباسورد" type="password" onkeydown="if(event.key==='Enter')doUnifiedLogin()" style="width:100%;padding:15px 14px;margin:8px 0 18px;border-radius:14px;border:1.5px solid #e2e8f0;font-size:16px;outline:0;background:#f8fafc"><button onclick="doUnifiedLogin()" style="width:100%;padding:16px;background:linear-gradient(90deg,#1d4ed8,#7c3aed);color:#fff;border:0;border-radius:14px;font-weight:900;font-size:17px;box-shadow:0 8px 20px rgba(29,78,216,.3)">دخول</button></div><p id="lMsg" style="color:#dc2626;font-size:14px;font-weight:800;min-height:20px;margin:12px 0 0"></p><p style="margin:18px 0 0;color:#cbd5e1;font-size:12px">نظام إدارة المؤثرات والتطبيقات</p></div></div>`;
+  setTimeout(()=>{ checkNet(); }, 300);
+  return false;
+}
+async function doUnifiedLogin(){
+  if(!checkNet()){ document.getElementById('lMsg').innerText='لا يوجد اتصال'; return; }
+  let lock=checkLock();
+  if(lock){ document.getElementById('lMsg').innerText='محاولات كتير غلط - استنى '+lock+' دقيقة'; return; }
+  let name=document.getElementById('uName').value.trim();
+  let pass=document.getElementById('uPass').value.trim();
+  if(!name||!pass){ document.getElementById('lMsg').innerText='اكتب الاسم والباسورد'; return; }
+  document.getElementById('lMsg').innerText='جارى التحقق...';
+  try{
+    let users=getAppUsers();
+    try{ let {data:row}=await SUPA.from('app_state').select('data').eq('id',1).single(); if(row && row.data && Array.isArray(row.data.appUsers)){ users=row.data.appUsers; try{localStorage.setItem('appUsers', JSON.stringify(users));}catch(e){} } }catch(e){}
+    let found=users.find(u=>norm(u.name)===norm(name) && passMatches(u.pass, pass));
+    if(found){
+      resetLock();
+      let role=found.role||'manager';
+      try{ localStorage.setItem('currentUser', JSON.stringify({name:found.name, role:role})); localStorage.setItem('currentRole',role); }catch(e){}
+      await logActivity('تسجيل دخول','دخل الموقع');
+      location.reload();
+      return;
+    }
+    let email=name;
+    if(!email.includes('@')) email=name+'@admin.local';
+    const {error} = await SUPA.auth.signInWithPassword({email:email, password:pass});
+    if(!error){
+      resetLock();
+      try{ localStorage.setItem('currentRole','admin'); localStorage.setItem('currentUser', JSON.stringify({name:email, role:'admin'})); }catch(e){}
+      await logActivity('تسجيل دخول','دخل كأدمن');
+      location.reload();
+      return;
+    }
+    if(!name.includes('@')){
+      const {error:err2} = await SUPA.auth.signInWithPassword({email:name, password:pass});
+      if(!err2){
+        resetLock();
+        try{ localStorage.setItem('currentRole','admin'); localStorage.setItem('currentUser', JSON.stringify({name:name, role:'admin'})); }catch(e){}
+        await logActivity('تسجيل دخول','دخل كأدمن');
+        location.reload();
+        return;
+      }
+    }
+    bumpLock();
+    document.getElementById('lMsg').innerText='الاسم أو الباسورد غلط';
+  }catch(e){ document.getElementById('lMsg').innerText='حصل خطأ حاول تانى'; }
+}
+async function doLogout(){ try{ await SUPA.auth.signOut(); }catch(e){} try{ localStorage.removeItem('currentUser'); localStorage.removeItem('currentRole'); }catch(e){} location.reload(); }
+function changeAdminPass(){
+  if(!isAdmin()) return toast('تغيير باسورد الأدمن للأدمن بس');
+  closeMenu();
+  popupPrompt('تغيير باسورد الأدمن','اكتب الباسورد الجديد - 6 حروف على الأقل','باسورد جديد','',async v=>{
+    if(!v) return;
+    v=v.trim();
+    if(v.length<6) return popupOk('الباسورد قصير','الباسورد لازم 6 حروف على الأقل','⚠️');
+    try{
+      const {error} = await SUPA.auth.updateUser({password:v});
+      if(error) return popupOk('فشل التغيير',error.message,'⚠️');
+      await logActivity('تغيير باسورد','غيّر باسورد الأدمن');
+      popupOk('تم التغيير','تم تغيير باسورد الأدمن - ادخل بيه المرة الجاية');
+    }catch(e){ popupOk('فشل التغيير','حصل خطأ حاول تانى','⚠️'); }
+  });
+}
+    const $=id=>document.getElementById(id);
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+const months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],STS=['راحة','غياب','سنوى','دعم','عودة','بدون راتب','منحة','مخالفة','بدل راحة','اول يوم عمل','استقالة','استدعاء','إصابة عمل'];
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function get(k,d){try{let v=JSON.parse(localStorage.getItem(k));if(v==null)return JSON.parse(JSON.stringify(d));if(Array.isArray(d))return Array.isArray(v)?v:d;if(d&&typeof d==='object')return(v&&typeof v==='object'&&!Array.isArray(v))?v:d;return v}catch(e){return JSON.parse(JSON.stringify(d))}}
+function arr(v){return Array.isArray(v)?v:[]}
+function norm(s){return String(s||'').trim().replace(/\s+/g,' ').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u0652]/g,'').toLowerCase()}
+function cairoParts(d=new Date()){let o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d).forEach(x=>o[x.type]=x.value);return{y:+o.year,m:+o.month,d:+o.day}}const cairoYear=()=>cairoParts().y,cairoToday=()=>{let c=cairoParts();return c.y+'-'+String(c.m).padStart(2,'0')+'-'+String(c.d).padStart(2,'0')};
+let yearNum=cairoYear(),reportOffset=0,selectedDate=cairoToday(),data=get('work',{branches:[]});try{localStorage.setItem('selectedDate',selectedDate)}catch(e){}if(!Array.isArray(data.branches))data={branches:[]};let currentBranch=0,currentEmp=null,empBack='branchDetail',popupCb=null,popupMode='ok',selBranch=null;
+function toast(m){let t=$('toast');if(!t)return;t.innerText=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2500)}
+function trashExpiry(tp){return 60}
+function cleanupTrash(){let t=arr(get('trash',[])),now=Date.now(),kept=t.filter(x=>now-(x.ts||now)<trashExpiry(x.type)*864e5);if(kept.length!==t.length)set('trash',kept);return kept}
+function addToTrash(tp,dat,txt,silent){let t=cleanupTrash();let it={};it.id=Date.now()+'-'+Math.random().toString(36).slice(2);it.type=tp;it.data=dat;it.txt=txt;it.ts=Date.now();t.unshift(it);set('trash',t);if(!silent)toast('اتنقل لسلة المهملات')}
+cleanupTrash(); ensureIds();
+function buildFullDump(){ return {v:1,exportedAt:new Date().toISOString(),work:data,effects:get('effects',[]),apps:get('apps',[]),trash:get('trash',[]),appBranches:get('appBranches',[]),appNames:get('appNames',[]),appUsers:getAppUsers(),deletedIds:getDeletedIds(),activityClearedAt:localStorage.getItem('activityClearedAt')||'',externalEmps:getExternal(),externalNames:getExternalNames(),activityLog:getActivity()}; }
+function restoreFullDump(d){ if(!d||typeof d!=='object') return false; if(d.work)set('work',d.work); if(Array.isArray(d.effects))set('effects',d.effects); if(Array.isArray(d.apps))set('apps',d.apps); if(Array.isArray(d.trash))set('trash',d.trash); if(Array.isArray(d.appBranches))set('appBranches',d.appBranches); if(Array.isArray(d.appNames))set('appNames',d.appNames); if(Array.isArray(d.appUsers))set('appUsers',d.appUsers); if(Array.isArray(d.activityLog))set('activityLog',d.activityLog); if(Array.isArray(d.deletedIds))try{localStorage.setItem('deletedIds',JSON.stringify(d.deletedIds))}catch(e){} if(Array.isArray(d.externalEmps))set('externalEmps',d.externalEmps); if(Array.isArray(d.externalNames))set('externalNames',d.externalNames); data=get('work',{branches:[]}); ensureIds(); render(); return true; }
+async function autoCloudBackup(){ try{ if(!isAdmin()) return; let last=localStorage.getItem('lastCloudBackup')||''; let today=cairoToday(); if(last===today) return; let dump=buildFullDump(); await SUPA.from('app_state').upsert({id:2, data:dump, updated_at:new Date().toISOString()}, {onConflict:'id'}); localStorage.setItem('lastCloudBackup', today); }catch(e){} }
+async function showBackup2(){
+  if(!isAdmin()) return toast('النسخة الاحتياطية للأدمن بس');
+  closeMenu();
+  try{
+    let {data:row, error} = await SUPA.from('app_state').select('data, updated_at').eq('id',2).single();
+    if(error || !row || !row.data) return popupOk('مفيش نسخة','لسه مفيش نسخة احتياطية 2 اتعملت','⚠️');
+    let d=row.data;
+    let nEff=(d.effects||[]).length, nApps=(d.apps||[]).length, nBr=((d.work||{}).branches||[]).length, nTrash=(d.trash||[]).length, nExt=(d.externalEmps||[]).length;
+    let dateStr=row.updated_at ? fmtWhen(new Date(row.updated_at)) : 'غير معروف';
+    openPopup('🛡️','النسخة الاحتياطية 2','تاريخها: '+dateStr+'\nمؤثرات: '+nEff+' | تطبيقات: '+nApps+' | فروع: '+nBr+' | سلة: '+nTrash+' | مواقع خارجية: '+nExt,'confirm',async ok=>{ if(!ok) return; restoreBackup2(); },{});
+    setTimeout(()=>{ let b=$('pOk'); if(b) b.innerText='استرجاع النسخة'; let c=$('pCancel'); if(c){ c.classList.remove('hidden'); c.innerText='مسح النسخة'; c.onclick=()=>{ closePopup(false); deleteBackup2(); }; } },50);
+  }catch(e){ popupOk('حصل خطأ','مش قادر أوصل للنسخة','⚠️'); }
+}
+async function restoreBackup2(){
+  if(!isAdmin()) return toast('النسخة الاحتياطية للأدمن بس');
+  popupConfirm('استرجاع النسخة 2','هترجع كل الداتا للنسخة الاحتياطية ؟\nالداتا الحالية هتتبدل كلها',async ok=>{
+    if(!ok) return;
+    try{
+      let {data:row} = await SUPA.from('app_state').select('data').eq('id',2).single();
+      if(!row || !row.data) return toast('مفيش نسخة');
+      restoreFullDump(row.data);
+      logActivity('استرجاع نسخة','استرجع النسخة الاحتياطية 2');
+      toast('تم استرجاع النسخة 2');
+    }catch(e){ toast('فشل الاسترجاع'); }
+  });
+}
+async function deleteBackup2(){
+  if(!isAdmin()) return toast('النسخة الاحتياطية للأدمن بس');
+  popupConfirm('مسح النسخة 2','هتمسح النسخة الاحتياطية 2 نهائي من Supabase ؟',async ok=>{
+    if(!ok) return;
+    try{ await SUPA.from('app_state').delete().eq('id',2); toast('تم مسح النسخة 2 - هتتعمل تاني بكرة لوحدها'); }catch(e){ toast('فشل المسح'); }
+  });
+}
+function exportBackup(){
+  if(!isAdmin()) return toast('التصدير للأدمن بس');
+  try{
+    let dump=buildFullDump();
+    let txt=JSON.stringify(dump);
+    try{ localStorage.setItem('backupAuto',JSON.stringify(dump)); localStorage.setItem('backupAutoDate',new Date().toISOString()); }catch(e){}
+    let fileName='moasrat-backup-'+cairoToday()+'.json';
+    let blob=new Blob([txt],{type:'application/json'});
+    let url=URL.createObjectURL(blob);
+    let a=document.createElement('a');
+    a.href=url; a.download=fileName; a.style.display='none';
+    document.body.appendChild(a); a.click();
+    setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); },1000);
+    toast('تم تصدير النسخة');
+  }catch(e){ toast('فشل التصدير'); }
+}
+function importBackup(ev){if(!isAdmin())return toast('الاستيراد للأدمن بس');let f=ev.target.files&&ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d||typeof d!=='object'||(!d.work&&!d.effects&&!d.apps&&!d.externalEmps))return toast('الملف مش نسخة احتياطية');popupConfirm('استيراد نسخة احتياطية','هتستبدل كل الداتا الحالية بالنسخة دي ؟',ok=>{if(!ok)return;restoreFullDump(d);toast('تم الاستيراد')})}catch(e){toast('الملف بايظ')}};r.readAsText(f);ev.target.value=''}
+function printDoc(o){let head=o.head.map(h=>`<th>${esc(h)}</th>`).join(''),rows=o.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');$('printArea').innerHTML=`<div class="p-wrap"><div class="p-top"><div><h1>${esc(o.title)}</h1><p>${esc(o.sub||'')}</p></div><div class="p-badge">${esc(o.badge||'نظام المؤثرات')}</div></div><div class="p-info"><span>${esc(o.info1||'')}</span><span>${esc(o.info2||'')}</span></div><table><tr>${head}</tr>${rows}</table>${o.total?`<div class="p-total"><span>${esc(o.total[0])}</span><span>${esc(o.total[1])}</span></div>`:''}${o.subs?o.subs.map(s=>`<div class="p-sub"><span>${esc(s[0])}</span><span>${esc(s[1])}</span></div>`).join(''):''}<div class="p-foot"><span>نظام المؤثرات والتطبيقات</span><span>تاريخ الطباعة: ${esc(fmt(cairoToday()))}</span></div></div>`;let done=false;let fin=()=>{if(done)return;done=true;$('printArea').innerHTML=''};window.addEventListener('afterprint',fin,{once:true});setTimeout(()=>{window.print();setTimeout(fin,2000)},100)}
+function openPopup(ico,title,text,mode,cb,o){popupMode=mode;popupCb=cb;o=o||{};$('pIco').innerText=ico;$('pTitle').innerText=title;$('pText').innerText=text||'';$('pInput').classList.toggle('hidden',!o.i1);if(o.i1){$('pInput').placeholder=o.p1||'';$('pInput').value=o.v1||''}$('pInput2').classList.toggle('hidden',!o.i2);if(o.i2){$('pInput2').placeholder=o.p2||'';$('pInput2').value=o.v2||''}$('pInput3').classList.toggle('hidden',!o.i3);if(o.i3){$('pInput3').value=o.v3||''}$('pInput4').classList.toggle('hidden',!o.i4);if(o.i4){$('pInput4').value=o.v4||''}$('pSelect').classList.toggle('hidden',!o.sel);if(o.sel){let opts=o.appSel?getAppBranches():o.extSel?data.branches.map(b=>b.name):STS;$('pSelect').innerHTML=opts.map(s=>`<option ${s===o.vSel?'selected':''}>${esc(s)}</option>`).join('')}$('pBranches').classList.toggle('hidden',!o.br);if(o.br){selBranch=null;$('pBranches').innerHTML=data.branches.map((b,i)=>`<button class="p-branch ${b.name===currentEmp?.branch?'active':''}" onclick="pickBranch(${i},this)">🏢 ${esc(b.name)}</button>`).join('')}$('pCancel').classList.toggle('hidden',mode==='ok');$('pOk').innerText=mode==='confirm'?'تأكيد':mode==='ok'?'تمام':'حفظ';$('pOk').classList.toggle('p-del',mode==='confirm');$('overlay').classList.add('show')}
+function pickBranch(i,el){selBranch=i;document.querySelectorAll('.p-branch').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
+function closePopup(ok){$('overlay').classList.remove('show');let cb=popupCb;popupCb=null;if(!cb)return;if(popupMode==='prompt')cb(ok?$('pInput').value:null);else if(popupMode==='editEmp')cb(ok?{name:$('pInput').value,id:$('pInput2').value}:null);else if(popupMode==='editEffect')cb(ok?{status:$('pSelect').value,days:$('pInput').value,notes:$('pInput2').value,from:$('pInput3').value,to:$('pInput4').value}:null);else if(popupMode==='editApp')cb(ok?{name:$('pInput').value,notes:$('pInput2').value,date:$('pInput3').value,branch:$('pSelect').value}:null);else if(popupMode==='editExternal')cb(ok?{name:$('pInput').value,notes:$('pInput2').value,date:$('pInput3').value,branch:$('pSelect').value}:null);else if(popupMode==='move')cb(ok?selBranch:null);else if(popupMode==='confirm')cb(!!ok);else if(ok)cb()}
+const popupOk=(t,x,i)=>openPopup(i||'✅',t,x,'ok',null,{}),popupConfirm=(t,x,cb)=>openPopup('⚠️',t,x,'confirm',cb,{}),popupPrompt=(t,x,p,v,cb)=>openPopup('✏️',t,x,'prompt',cb,{i1:true,p1:p,v1:v});
+const fmt=i=>{if(!i)return'';if(i.includes('-')&&i.split('-')[0].length===4){let d=new Date(i+'T00:00:00');return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()}return i};
+const toISO=i=>{if(!i)return'';if(i.includes('/')&&i.split('/')[0].length===2){let p=i.split('/');return p[2]+'-'+p[1].padStart(2,'0')+'-'+p[0].padStart(2,'0')}return i};
+function fmtRange(from,to){if(!from&&!to)return'';if(!to||from===to)return fmt(from);return'من '+fmt(from)+' إلى '+fmt(to)}
+function getPeriod(d){let m=d.getMonth(),y=d.getFullYear();if(d.getDate()<10){m--;if(m<0){m=11;y--}}return{monthName:months[m]+' '+y,period:`الفترة: 10 ${months[m]} - 9 ${months[(m+1)%12]} ${y+(m===11?1:0)}`,key:y+'-'+String(m+1).padStart(2,'0'),short:`من 10 ${months[m]} إلى 9 ${months[(m+1)%12]}`}}
+function monthsDiffFromNow(isoOrKey){
+  try{
+    let iso=String(isoOrKey||'').slice(0,7); if(!/^\d{4}-\d{2}$/.test(iso)) return 0;
+    let y=+iso.slice(0,4), m=+iso.slice(5,7);
+    let c=cairoParts();
+    return (c.y*12 + c.m) - (y*12 + m);
+  }catch(e){ return 0; }
+}
+function isOldEffect(x){if(x.restored)return false;let end=x.to||x.from||x.date;let key=toISO(end||'').slice(0,7);return monthsDiffFromNow(key)>=2}
+function isOldApp(a){if(a.restored)return false;let pk=a.period||getPeriod(new Date(toISO(a.date)+'T00:00:00')).key;return monthsDiffFromNow(pk)>=2}
+function isOldExternal(x){if(x.restored)return false;return monthsDiffFromNow(toISO(x.date||'').slice(0,7))>=2}
+function doAutoArchive(){
+  try{
+    let eff=arr(get('effects',[])), keep=[];
+    let groupedEff={};
+    eff.forEach(x=>{
+      if(isOldEffect(x)){
+        let y='';
+        if(x.to) y=String(x.to).slice(0,4);
+        else if(x.from) y=String(x.from).slice(0,4);
+        else y=String(x.date||'').slice(-4);
+        if(!groupedEff[y]) groupedEff[y]=[];
+        let c=JSON.parse(JSON.stringify(x)); c.auto=true;
+        groupedEff[y].push(c);
+        if(x.uid) addDeletedId(x.uid);
+      } else keep.push(x);
+    });
+    if(Object.keys(groupedEff).length){
+      set('effects', keep);
+      let t=cleanupTrash();
+      Object.keys(groupedEff).sort().forEach(y=>{
+        let items=groupedEff[y];
+        t.unshift({id:'grp-effect-'+y+'-'+Date.now(), type:'groupEffect', data:{year:y, items:items}, txt:'📦 مؤثرات سنة '+y+' - '+items.length+' مؤثر', ts:Date.now()});
+      });
+      set('trash', t);
+    }
+    let apps=arr(get('apps',[])), keepA=[];
+    let groupedApps={};
+    apps.forEach(a=>{
+      if(isOldApp(a)){
+        let pk=a.period||getPeriod(new Date(toISO(a.date)+'T00:00:00')).key;
+        if(!groupedApps[pk]) groupedApps[pk]=[];
+        let c=JSON.parse(JSON.stringify(a)); c.auto=true;
+        groupedApps[pk].push(c);
+        if(a.uid) addDeletedId(a.uid);
+      } else keepA.push(a);
+    });
+    if(Object.keys(groupedApps).length){
+      set('apps', keepA);
+      let t=cleanupTrash();
+      Object.keys(groupedApps).sort().forEach(pk=>{
+        let items=groupedApps[pk];
+        let p=getPeriod(new Date(pk+'-15'));
+        t.unshift({id:'grp-app-'+pk+'-'+Date.now(), type:'groupApp', data:{period:pk, label:p.monthName, items:items}, txt:'📦 تطبيقات '+p.monthName+' - '+items.length+' تطبيق', ts:Date.now()});
+      });
+      set('trash', t);
+    }
+    let ext=getExternal(), keepExt=[], groupedExt={};
+    ext.forEach(x=>{
+      if(isOldExternal(x)){
+        let pk=toISO(x.date||'').slice(0,7);
+        if(!groupedExt[pk]) groupedExt[pk]=[];
+        let c=JSON.parse(JSON.stringify(x)); c.auto=true;
+        groupedExt[pk].push(c);
+        if(x.uid) addDeletedId(x.uid);
+      } else keepExt.push(x);
+    });
+    if(Object.keys(groupedExt).length){
+      set('externalEmps', keepExt);
+      let t=cleanupTrash();
+      Object.keys(groupedExt).sort().forEach(pk=>{
+        let items=groupedExt[pk];
+        let label=months[+pk.slice(5,7)-1]+' '+pk.slice(0,4);
+        t.unshift({id:'grp-ext-'+pk+'-'+Date.now(), type:'groupExternal', data:{period:pk, label:label, items:items}, txt:'📦 مواقع خارجية '+label+' - '+items.length+' موظف', ts:Date.now()});
+      });
+      set('trash', t);
+    }
+    if(Object.keys(groupedEff).length||Object.keys(groupedApps).length||Object.keys(groupedExt).length) toast('تم نقل القديم لسلة المهملات في مجموعات');
+    render();
+  }catch(e){}
+}
+function manualArchive(){
+  if(!canEdit()) return toast('حسابك عرض فقط');
+  let nEff=arr(get('effects',[])).filter(isOldEffect).length,nApp=arr(get('apps',[])).filter(isOldApp).length,nExt=getExternal().filter(isOldExternal).length;
+  if(!nEff&&!nApp&&!nExt) return toast('مفيش حاجة قديمة تتأرشف');
+  popupConfirm('أرشفة تلقائية','فيه '+nEff+' مؤثر قديم و '+nApp+' تطبيق قديم و '+nExt+' موقع خارجي قديم. ننقلهم لسلة المهملات ؟\nهيفضلوا في السلة 60 يوم وبعدها يتمسحوا نهائي',ok=>{ if(ok) doAutoArchive(); });
+}
+function promptAutoArchive(){try{if(_archiveAskedThisSession) return; let nEff=arr(get('effects',[])).filter(isOldEffect).length,nApp=arr(get('apps',[])).filter(isOldApp).length,nExt=getExternal().filter(isOldExternal).length;if(!nEff&&!nApp&&!nExt)return;_archiveAskedThisSession=true;setTimeout(()=>{try{let dump=buildFullDump();localStorage.setItem('backupAuto',JSON.stringify(dump));localStorage.setItem('backupAutoDate',new Date().toISOString())}catch(e){}popupConfirm('أرشفة تلقائية','فيه '+nEff+' مؤثر قديم و '+nApp+' تطبيق قديم و '+nExt+' موقع خارجي قديم. ننقلهم لسلة المهملات ؟\nهيفضلوا في السلة 60 يوم وبعدها يتمسحوا نهائي',ok=>{if(ok)doAutoArchive();else toast('تم إلغاء الأرشفة - هسألك تاني المرة الجاية')})},800)}catch(e){}}
+function updateDates(){try{let d=new Date(selectedDate+'T00:00:00'),p=getPeriod(d);if($('todayText'))$('todayText').innerText=fmt(selectedDate);document.querySelectorAll('.dateLabel').forEach(e=>e.innerText=fmt(selectedDate));if($('monthText'))$('monthText').innerText=p.monthName;if($('appsMonth'))$('appsMonth').innerText=p.monthName;if($('periodText'))$('periodText').innerText=p.period;if($('appsPeriod2'))$('appsPeriod2').innerText=p.period;document.querySelectorAll('.appsMonthLabel').forEach(e=>e.innerText=getReportPeriod().monthName);if($('balancePeriod'))$('balancePeriod').innerText=p.short;if($('yearNum'))$('yearNum').innerText=yearNum;if($('yearCardNum'))$('yearCardNum').innerText=cairoYear();if($('homeYearText'))$('homeYearText').innerText='السنة: '+d.getFullYear();if($('datePicker'))$('datePicker').value=selectedDate;if($('sagelDate'))$('sagelDate').value=selectedDate;if($('sagelDateText'))$('sagelDateText').innerText=selectedDate;if($('appDate'))$('appDate').value=selectedDate}catch(e){}}
+const openCalendar=()=>{let p=$('datePicker');p.showPicker?p.showPicker():p.click()};
+function changeDate(v){if(!v)return;selectedDate=v;try{localStorage.setItem('selectedDate',v)}catch(e){}updateDates();render()}
+function goToday(){selectedDate=cairoToday();try{localStorage.setItem('selectedDate',selectedDate)}catch(e){}updateDates();render()}
+function openMenu(){ $('sideMenu').classList.add('open'); $('menuOverlay').classList.add('show'); updateWhoBox(); }
+function closeMenu(){ $('sideMenu').classList.remove('open'); $('menuOverlay').classList.remove('show'); }
+function goMenu(id){ closeMenu(); show(id); }
+function updateWhoBox(){ try{ let b=$('whoBox'); if(!b) return; if(isAdmin()) b.innerText='أدمن: '+currentUserName(); else b.innerText=roleLabel(localStorage.getItem('currentRole'))+' : '+currentUserName(); document.body.classList.toggle('view-only', isViewer()); let ub=$('usersBtn'); if(ub) ub.style.display = isAdmin() ? 'flex' : 'none'; let ap=$('adminPassBtn'); if(ap) ap.style.display = isAdmin() ? 'flex' : 'none'; let ab=$('activityBtn'); if(ab) ab.style.display = canSeeActivity() ? 'flex' : 'none'; let eb=$('exportBtn'); if(eb) eb.style.display = isAdmin() ? 'flex' : 'none'; let ib=$('importBtn'); if(ib) ib.style.display = isAdmin() ? 'flex' : 'none'; let b2=$('backup2Btn'); if(b2) b2.style.display = isAdmin() ? 'flex' : 'none'; }catch(e){} }
+function goYear(y){let cur=cairoYear();yearNum=Math.max(cur-1,Math.min(cur,y));updateDates();let b=$('prevYearBtn');if(b){let dis=yearNum<=cur-1;b.disabled=dis;b.style.opacity=dis?'0.4':'1';b.style.pointerEvents=dis?'none':'auto'}renderYear()}
+function saveLastPage(id){ try{ if(id) localStorage.setItem('lastPage', id); }catch(e){} }
+window.addEventListener('online', ()=>{
+  hideOffline();
+  toast('تم الاتصال');
+  try{ let last=localStorage.getItem('lastPage')||'home'; if(document.getElementById('home')) show(last); }catch(e){}
+  try{ pullFromCloud(); }catch(e){}
+});
+window.addEventListener('offline', ()=>{ showOffline(); });
+setInterval(()=>{
+  if(!navigator.onLine){ showOffline(); return; }
+  fetch('https://www.google.com/favicon.ico',{mode:'no-cors',cache:'no-store'}).then(()=>{ hideOffline(); }).catch(()=>{ showOffline(); });
+}, 15000);
+    function resetTasgeel(){try{$('tName').value='';$('tId').value='';$('tBranch').value='';$('tStatus').value='راحة';$('tFrom').value='';$('tTo').value='';$('tNotes').value='';$('daysCount').innerText='-';$('nameDrop').classList.remove('show')}catch(e){}}
+function show(id){try{saveLastPage(id);['home','moasrat','yearPage','yearEmpDetail','tasgeel','forou','branchDetail','empDetail','employees','sagel','apps','appAdd','appToday','appBalance','appReport','trash','usersPage','activityPage','externalEmps'].forEach(x=>{let el=$(x);if(el)el.classList.toggle('hidden',x!==id)});if(id==='tasgeel')resetTasgeel();if(id==='usersPage'&&!isAdmin()){ toast('صفحة المستخدمين للأدمن بس'); show('home'); return; }if(id==='usersPage')renderUsers();if(id==='activityPage'&&!canSeeActivity()){ toast('سجل النشاط للأدمن والمدير بس'); show('home'); return; }if(id==='activityPage'){ try{ let dot=$('activityDot'); if(dot) dot.classList.add('hidden'); }catch(e){} renderActivity(); }if(id==='appAdd'&&$('appDate'))$('appDate').value=selectedDate;render()}catch(e){}}
+let save=()=>set('work',data),allEmps=()=>data.branches.flatMap((br,bi)=>(br.emps||[]).map((e,ei)=>({name:e.name,id:e.id,branch:br.name,bi,ei}))).sort((a,b)=>(parseInt(a.id)||999999)-(parseInt(b.id)||999999));
+function addBranch(){if(!canEdit())return toast('حسابك عرض فقط');let n=$('newBranchName').value.trim();if(n){if(data.branches.some(b=>norm(b.name)===norm(n)))return popupOk('الفرع موجود','الفرع ده موجود أصلاً','⚠️');data.branches.push({name:n,emps:[]});save();logActivity('إضافة فرع','أضاف فرع '+n);$('newBranchName').value='';render();popupOk('تم إضافة الفرع','تم إضافة فرع '+n);return}popupPrompt('فرع جديد','اكتب اسم الفرع الجديد','اسم فرع جديد','',v=>{if(!v)return;if(data.branches.some(b=>norm(b.name)===norm(v.trim())))return popupOk('الفرع موجود','الفرع ده موجود أصلاً','⚠️');data.branches.push({name:v.trim(),emps:[]});save();logActivity('إضافة فرع','أضاف فرع '+v);render();popupOk('تم إضافة الفرع','تم إضافة فرع '+v)})}
+const selIdx=()=>$('branchSelect').selectedIndex>=0?$('branchSelect').selectedIndex:0;
+function editSelectedBranch(){if(!canEdit())return toast('حسابك عرض فقط');if(!data.branches.length)return popupOk('لا يوجد فروع','ضيف فرع الأول','⚠️');let i=selIdx();popupPrompt('تعديل الفرع','عدّل اسم الفرع','اسم الفرع',data.branches[i].name,v=>{if(!v)return;if(data.branches.some((b,bi)=>bi!==i&&norm(b.name)===norm(v.trim())))return popupOk('الاسم موجود','في فرع تاني بنفس الاسم','⚠️');let old=data.branches[i].name;data.branches[i].name=v.trim();save();logActivity('تعديل فرع','عدّل فرع '+old+' إلى '+v);render();toast('تم تعديل الفرع')})}
+function deleteSelectedBranch(){if(!canEdit())return toast('حسابك عرض فقط');if(!data.branches.length)return popupOk('لا يوجد فروع','ضيف فرع الأول','⚠️');let i=selIdx(),br=data.branches[i];popupConfirm('نقل للسلة','هتنقل فرع '+br.name+' لسلة المهملات ؟',ok=>{if(!ok)return;addToTrash('branch',JSON.parse(JSON.stringify(br)),'فرع: '+br.name);addDeletedId('branch:'+norm(br.name));(br.emps||[]).forEach(e=>addDeletedId('emp:'+String(e.id)));data.branches.splice(i,1);save();logActivity('حذف فرع','نقل فرع '+br.name+' للسلة');render();toast('اتنقل لسلة المهملات')})}
+function openSelectedBranch(){if(!data.branches.length)return popupOk('لا يوجد فروع','ضيف فرع الأول','⚠️');openBranch(selIdx())}
+function openBranch(i){currentBranch=i;show('branchDetail');$('branchDetailTitle').innerText='🏢 '+data.branches[i].name;renderBranchEmps()}
+function getFilteredActivity(){ let list=getActivity(); let q=norm($('activitySearch')?$('activitySearch').value:''); let person=$('actPerson')?$('actPerson').value:''; let type=$('actType')?$('actType').value:''; let from=$('actFrom')?$('actFrom').value:''; let to=$('actTo')?$('actTo').value:''; if(q) list=list.filter(x=>norm(x.name).includes(q)||norm(x.action).includes(q)||norm(x.detail).includes(q)); if(person) list=list.filter(x=>x.name===person); if(type) list=list.filter(x=>norm(x.action).includes(norm(type))); if(from||to){ list=list.filter(x=>{ let d=x.when||''; let m=d.match(/(\d+)\/(\d+)\/(\d+)/); if(!m) return true; let iso=m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'); if(from && iso<from) return false; if(to && iso>to) return false; return true; }); } return list; }
+function renderActivity(){ if(!canSeeActivity()) return; let list=getActivity(); let sel=$('actPerson'); if(sel){ let names=[...new Set(list.map(x=>x.name))]; let cur=sel.value; sel.innerHTML='<option value="">كل الأشخاص</option>'+names.map(n=>`<option ${n===cur?'selected':''}>${esc(n)}</option>`).join(''); } let f=getFilteredActivity(); if(!$('activityList')) return; $('activityList').innerHTML = !f.length ? '<div class="white">لا يوجد نشاط</div>' : f.map(x=>{ let ico=x.action.includes('دخول')?'🔑':x.action.includes('حذف')?'🗑️':x.action.includes('تعديل')?'✏️':x.action.includes('إضافة')?'➕':'📝'; return `<div class="log-item"><div class="log-ico">${ico}</div><div><b>${esc(x.name)}</b> <span class="role-badge ${x.role==='viewer'?'viewer':x.role==='manager'?'manager':''}">${roleLabel(x.role)}</span><small>${esc(x.action)} - ${esc(x.detail)}</small></div><div class="log-time">${esc(x.when)}</div></div>`; }).join(''); }
+function printActivity(){ let f=getFilteredActivity(); if(!f.length) return toast('لا يوجد نشاط للطباعة'); printDoc({title:'سجل النشاط', sub:'عدد السجلات: '+f.length, badge:'سجل النشاط', info1:'', info2:'', head:['الشخص','الدور','العمل','التفاصيل','التاريخ والوقت'], rows:f.map(x=>[x.name, roleLabel(x.role), x.action, x.detail, x.when])}); }
+function exportActivityCSV(){
+  let f=getFilteredActivity();
+  if(!f.length) return toast('لا يوجد نشاط للتصدير');
+  let csv='الشخص,الدور,العمل,التفاصيل,التاريخ والوقت\n'+f.map(x=>`"${x.name}","${roleLabel(x.role)}","${x.action}","${(x.detail||'').replace(/"/g,'')}","${x.when}"`).join('\n');
+  let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+  let url=URL.createObjectURL(blob);
+  let a=document.createElement('a');
+  a.href=url; a.download='activity-'+cairoToday()+'.csv'; a.style.display='none';
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); },1000);
+  toast('تم تصدير السجل');
+}
+function clearActivity(){ if(!isAdmin()) return toast('مسح السجل للأدمن بس'); popupConfirm('مسح السجل','هتمسح سجل النشاط كله ؟ هنحفظ نسخة احتياطية الأول',async ok=>{ if(!ok) return; try{ localStorage.setItem('activityLogBackup', JSON.stringify(getActivity())); }catch(e){} let clearAt=Date.now(); try{ localStorage.setItem('activityClearedAt', String(clearAt)); }catch(e){} set('activityLog',[]); try{ await SUPA.from('activity_log').delete().neq('id',0); }catch(e){} try{ let {data:row}=await SUPA.from('app_state').select('data').eq('id',1).single(); if(row&&row.data){ row.data.activityLog=[]; row.data.activityClearedAt=clearAt; let payload={id:1,data:row.data}; payload['updated'+'_at']=new Date().toISOString(); await SUPA.from('app_state').upsert(payload,{onConflict:'id'}); } }catch(e){} renderActivity(); toast('تم مسح السجل نهائي - مش هيرجع تاني'); }); }
+    function renderBranchEmps(){try{let list=[...(data.branches[currentBranch].emps||[])].map((e,j)=>({...e,_j:j})).sort((a,b)=>(parseInt(a.id)||999999)-(parseInt(b.id)||999999));$('branchEmpsList').innerHTML=list.map(e=>`<div class="emp-item" onclick="openEmp(${currentBranch},${e._j},'branchDetail')"><div><b>👤 ${esc(e.name)}</b><small>ID: ${esc(e.id)}</small></div><span>‹</span></div>`).join('')||'<div class="white">لا يوجد موظفين في الفرع ده</div>'}catch(e){}}
+function addEmpToBranch(){if(!canEdit())return toast('حسابك عرض فقط');let n=$('newEmpName').value.trim(),id=$('newEmpId').value.trim();if(!n)return popupOk('اكتب الاسم','اكتب اسم الموظف الأول','⚠️');if(!id)return popupOk('اكتب الـ ID','اكتب ID الموظف','⚠️');let emps=data.branches[currentBranch].emps||[];if(emps.some(e=>String(e.id).trim()===id))return popupOk('الـ ID موجود','في موظف تاني بنفس الـ ID ده','⚠️');if(emps.some(e=>norm(e.name)===norm(n)))return popupOk('الموظف موجود','الموظف ده موجود في الفرع ده','⚠️');if(allEmps().some(e=>String(e.id).trim()===id))return popupOk('الـ ID موجود','الـ ID ده مستخدم في فرع تاني','⚠️');if(!Array.isArray(data.branches[currentBranch].emps))data.branches[currentBranch].emps=[];removeDeletedId('emp:'+String(id));data.branches[currentBranch].emps.push({name:n,id});save();logActivity('إضافة موظف','أضاف موظف '+n+' في فرع '+data.branches[currentBranch].name);$('newEmpName').value='';$('newEmpId').value='';renderBranchEmps();popupOk('تم إضافة الموظف','تم إضافة '+n)}
+function autoFill(){let v=$('tName').value.trim();if(!v){$('tId').value='';$('tBranch').value='';return}let f=allEmps().find(e=>norm(e.name)===norm(v));if(f){$('tId').value=f.id;$('tBranch').value=f.branch}else{$('tId').value='';$('tBranch').value=''}}
+function getAppBranches(){return arr(get('appBranches',[]))}
+function getAppNames(){return arr(get('appNames',[]))}
+function getAllAppNames(){let fromApps=[...new Set(arr(get('apps',[])).map(a=>a.name.trim()).filter(Boolean))];let all=[...getAppNames()];fromApps.forEach(n=>{if(!all.some(x=>norm(x)===norm(n)))all.push(n)});return all}
+function getYearNames(){let s=new Set();arr(get('effects',[])).forEach(x=>{let y='';if(x.to)y=String(x.to).slice(0,4);else if(x.from)y=String(x.from).slice(0,4);else if(x.date)y=String(x.date).slice(-4);if(y===String(yearNum))s.add(norm(x.name))});return s}
+function addAppBranch(){if(!canEdit())return toast('حسابك عرض فقط');let n=$('newAppBranch').value.trim();if(!n)return popupOk('اكتب اسم الفرع','اكتب اسم فرع التطبيقات الأول','⚠️');let list=getAppBranches();if(list.some(b=>norm(b)===norm(n)))return toast('الفرع ده موجود أصلاً');removeDeletedId('appBranch:'+norm(n));list.push(n);set('appBranches',list);logActivity('إضافة فرع تطبيق','أضاف فرع '+n);$('newAppBranch').value='';$('appBranch').value=n;render();toast('تم إضافة فرع '+n)}
+function editAppBranch(i){if(!canEdit())return toast('حسابك عرض فقط');let list=getAppBranches(),old=list[i];popupPrompt('تعديل الفرع','عدّل اسم الفرع','اسم الفرع',old,v=>{if(!v||norm(v)===norm(old))return;if(list.some(b=>norm(b)===norm(v.trim())))return toast('الاسم ده موجود أصلاً');list[i]=v.trim();set('appBranches',list);logActivity('تعديل فرع تطبيق','عدّل فرع '+old+' إلى '+v+' - كان: '+old+' | بقى: '+v);$('appBranch').value=v.trim();render();toast('تم تعديل الفرع')})}
+function deleteAppBranch(i){if(!canEdit())return toast('حسابك عرض فقط');let list=getAppBranches();let deletedName=list[i];if(!deletedName)return;popupConfirm('نقل للسلة','هتنقل فرع '+deletedName+' لسلة المهملات ؟',ok=>{if(!ok)return;addToTrash('appBranch',deletedName,'فرع تطبيق: '+deletedName);addDeletedId('appBranch:'+norm(deletedName));list.splice(i,1);set('appBranches',list);logActivity('حذف فرع تطبيق','نقل فرع '+deletedName+' للسلة');render()})}
+function nameDropHTML(list,key){if(!list.length)return'';return list.map(e=>`<div class="drop-item" onmousedown="pickUnifiedName('${key}',this)" data-name="${esc(e.name)}" data-bi="${e.bi}" data-ei="${e.ei}"><div class="av">${esc(e.name.trim().charAt(0))}</div><div><b>${esc(e.name)}</b><small>🏢 ${esc(e.branch)} - ID: ${esc(e.id)}</small></div></div>`).join('')}
+function appDropHTML(list,key){if(!list.length)return'';return list.map(n=>`<div class="drop-item" onmousedown="pickUnifiedName('${key}',this)" data-name="${esc(n)}"><div class="av">${esc(n.trim().charAt(0))}</div><div><b>${esc(n)}</b></div></div>`).join('')}
+function pickUnifiedName(key,el){let nm=el.getAttribute('data-name');if(key==='app'){ $('appEmp').value=nm;$('appDrop').classList.remove('show');return}if(key==='bal'){ $('balanceName').value=nm;$('clearBalanceBtn').classList.remove('hidden');$('balanceDrop').classList.remove('show');renderBalance();return}let bi=+el.getAttribute('data-bi'),ei=+el.getAttribute('data-ei'),e=allEmps().find(x=>x.bi===bi&&x.ei===ei);if(!e)return;if(key==='t'){ $('tName').value=e.name;autoFill();$('nameDrop').classList.remove('show')}if(key==='emp'){ $('empSearch').value=e.name;$('empDrop').classList.remove('show');openEmp(bi,ei,'employees')}}
+function showDrop(){filterNames();$('nameDrop').classList.add('show')}
+function hideDrop(){setTimeout(()=>$('nameDrop').classList.remove('show'),180)}
+function filterNames(){let q=norm($('tName').value);let list=allEmps().filter(e=>!q||norm(e.name).includes(q)||String(e.id).includes(q)||norm(e.branch).includes(q));$('nameDrop').innerHTML=nameDropHTML(list,'t');$('nameDrop').classList.toggle('show',!!$('nameDrop').innerHTML)}
+function showAppDrop(){filterAppNames()}
+function hideAppDrop(){setTimeout(()=>$('appDrop').classList.remove('show'),180)}
+function filterAppNames(){let q=norm($('appEmp').value);let list=getAllAppNames().filter(n=>!q||norm(n).includes(q));$('appDrop').innerHTML=appDropHTML(list,'app');$('appDrop').classList.toggle('show',!!$('appDrop').innerHTML)}
+function showEmpDrop(){filterEmpSearchDrop()}
+function hideEmpDrop(){setTimeout(()=>$('empDrop').classList.remove('show'),180)}
+function filterEmpSearchDrop(){let q=norm($('empSearch').value);let list=allEmps().filter(e=>!q||norm(e.name).includes(q)||String(e.id).includes(q)||norm(e.branch).includes(q));$('empDrop').innerHTML=nameDropHTML(list,'emp');$('empDrop').classList.toggle('show',!!$('empDrop').innerHTML)}
+function showYearDrop(){filterYearDrop()}
+function hideYearDrop(){setTimeout(()=>$('yearDrop').classList.remove('show'),180)}
+function filterYearDrop(){let q=norm($('searchInput').value);let inYear=getYearNames();let list=allEmps().filter(e=>inYear.has(norm(e.name))).filter(e=>!q||norm(e.name).includes(q)||String(e.id).includes(q)||norm(e.branch).includes(q));$('yearDrop').innerHTML=list.map(e=>`<div class="drop-item" onmousedown="pickYearName(this)" data-bi="${e.bi}" data-ei="${e.ei}"><div class="av">${esc(e.name.trim().charAt(0))}</div><div><b>${esc(e.name)}</b><small>🏢 ${esc(e.branch)} - ID: ${esc(e.id)}</small></div></div>`).join('');$('yearDrop').classList.toggle('show',!!$('yearDrop').innerHTML)}
+function pickYearName(el){let bi=+el.getAttribute('data-bi'),ei=+el.getAttribute('data-ei');$('yearDrop').classList.remove('show');openYearEmp(bi,ei)}
+    function showBalanceDrop(){filterBalanceNames()}
+function hideBalanceDrop(){setTimeout(()=>$('balanceDrop').classList.remove('show'),200)}
+function clearBalanceName(){$('balanceName').value='';$('clearBalanceBtn').classList.add('hidden');renderBalance();showBalanceDrop();$('balanceName').focus()}
+function filterBalanceNames(){let q=norm($('balanceName').value);let names=getAllAppNames().filter(n=>!q||norm(n).includes(q));$('balanceDrop').innerHTML=appDropHTML(names,'bal');$('balanceDrop').classList.toggle('show',!!$('balanceDrop').innerHTML)}
+function getBalanceData(){let n=$('balanceName')?$('balanceName').value.trim():'',p=getPeriod(new Date(selectedDate+'T00:00:00'));if(!n)return null;return{ n,p,list:arr(get('apps',[])).filter(a=>norm(a.name)===norm(n)&&a.period===p.key).sort((a,b)=>toISO(a.date)<toISO(b.date)?-1:1)}}
+function renderBalance(){try{let d=getBalanceData();if(!d||!$('balanceList'))return;if(!d.n){$('balanceList').innerHTML='<div class="white">اختار اسم الموظف من فوق 👆</div>';return}let{n,list}=d;if(!list.length){$('balanceList').innerHTML='<div class="white">لا يوجد تطبيقات للموظف في الفترة دي</div>';return}let by={};list.forEach(a=>{let b=a.branch||'بدون فرع';if(!by[b])by[b]=new Set();by[b].add(toISO(a.date))});let total=new Set(list.map(a=>toISO(a.date))).size;$('balanceList').innerHTML=`<div class="bal-head"><b>👤 ${esc(n)}</b><button class="bal-print" onclick="printBalance()">🖨️ طباعة</button></div><div class="bal-table"><div class="bal-table-head"><span>الاسم</span><span>الفرع</span><span>التاريخ</span></div>${list.map(a=>`<div class="bal-row"><span>${esc(a.name)}</span><span class="br"><b>🏢 ${esc(a.branch||'')}</b>${a.notes?`<small>✏️ ${esc(a.notes)}</small>`:''}</span><span>📅 ${esc(toISO(a.date))}</span></div>`).join('')}</div><div class="bal-total-green"><b>الإجمالي (أيام مختلفة)</b><span>${total} يوم</span></div>${Object.keys(by).map(b=>`<div class="bal-branch"><b>🏢 ${esc(b)}</b><span>${by[b].size} يوم</span></div>`).join('')}`}catch(e){}}
+function printBalance(){let d=getBalanceData();if(!d||!d.list.length)return toast('اختار موظف عنده تطبيقات الأول');let{n,list,p}=d,by={};list.forEach(a=>{let b=a.branch||'بدون فرع';if(!by[b])by[b]=new Set();by[b].add(toISO(a.date))});let total=new Set(list.map(a=>toISO(a.date))).size;printDoc({title:'رصيد التطبيق',sub:'👤 '+n,badge:'رصيد التطبيق',info1:p.monthName,info2:p.short,head:['الاسم','الفرع','التاريخ','ملاحظات'],rows:list.map(a=>[a.name,a.branch||'',fmt(toISO(a.date)),a.notes||'-']),total:['الإجمالي (أيام مختلفة)',total+' يوم'],subs:Object.keys(by).map(b=>[ '🏢 '+b, by[b].size+' يوم'])})}
+function calcDays(){let a=$('tFrom').value,b=$('tTo').value;if(!a||!b){$('daysCount').innerText='-';return 1}let d=Math.round((new Date(b)-new Date(a))/864e5)+1;$('daysCount').innerText=d>0?d:'-';return d>0?d:1}
+function saveTasgeel(){if(!canEdit())return toast('حسابك عرض فقط');try{$('nameDrop').classList.remove('show');autoFill();let n=$('tName').value.trim();if(!n)return popupOk('اكتب الاسم','اكتب اسم الموظف الأول','⚠️');let emp=allEmps().find(e=>norm(e.name)===norm(n));let br=$('tBranch').value||(emp?emp.branch:'');if(emp&&!$('tId').value)$('tId').value=emp.id;if(!br)return popupOk('اختر الفرع','الموظف ده مش موجود في أي فرع','⚠️');let st=$('tStatus').value||'راحة',notes=$('tNotes').value.trim();let from=$('tFrom').value,to=$('tTo').value||from;let days=1;if(from&&to){days=Math.round((new Date(to)-new Date(from))/864e5)+1;if(!(days>0))days=1}let effArr=arr(get('effects',[]));let newUid=makeId();effArr.unshift({uid:newUid,name:emp?emp.name:n,branch:br,status:st,days,from,to,notes,date:fmt(selectedDate)});set('effects',effArr);logActivity('تسجيل مؤثر','سجل مؤثر '+st+' لـ '+n);resetTasgeel();render();popupOk('تم التسجيل','تم تسجيل مؤثر '+n)}catch(err){toast('حصل خطأ: '+err.message)}}
+function renderUsers(){ if(!isAdmin()) return; let list=getAppUsers(); if(!$('usersList')) return; $('usersList').innerHTML = !list.length ? '<div class="white">لسه مفيش مستخدمين</div>' : list.map((u,i)=>{ let r=u.role||'manager'; let cls=r==='viewer'?'viewer':(r==='manager'?'manager':''); return `<div class="user-row"><div><b>${esc(u.name)}</b> <span class="role-badge ${cls}">${roleLabel(r)}</span><small>الباسورد: ••••</small></div><div style="display:flex;gap:6px;flex-wrap:wrap"><select onchange="changeUserRole(${i},this.value)" style="padding:8px;border-radius:9px;border:1.5px solid #e2e8f0;font-weight:900"><option value="manager" ${r==='manager'?'selected':''}>مدير</option><option value="supervisor" ${r==='supervisor'?'selected':''}>مشرف</option><option value="viewer" ${r==='viewer'?'selected':''}>عرض فقط</option></select><button class="ab-edit" onclick="editAppUserPass(${i})">باسورد</button><button class="ab-del" onclick="deleteAppUser(${i})">حذف</button></div></div>`; }).join(''); }
+function addAppUser(){ if(!isAdmin()) return toast('للأدمن بس'); let name=$('newUserName').value.trim(), pass=$('newUserPass').value.trim(), role=$('newUserRole').value||'manager'; if(!name) return popupOk('اكتب الاسم','اكتب اسم المستخدم الأول','⚠️'); if(!pass || !/^\d{4}$/.test(pass)) return popupOk('الباسورد غلط','الباسورد لازم يكون أرقام','⚠️'); let list=getAppUsers(); if(list.some(u=>norm(u.name)===norm(name))) return popupOk('موجود','المستخدم ده موجود أصلاً','⚠️'); list.push({name, pass:hashPass(pass), role}); set('appUsers', list); $('newUserName').value=''; $('newUserPass').value=''; renderUsers(); popupOk('تم إضافة المستخدم','تم إضافة '+name+' - '+roleLabel(role)); }
+function changeUserRole(i, newRole){ if(!isAdmin()) return; let list=getAppUsers(); if(!list[i]) return; let old=list[i].role; list[i].role=newRole; set('appUsers',list); logActivity('تعديل دور','غيّر دور '+list[i].name+' - كان: '+roleLabel(old)+' | بقى: '+roleLabel(newRole)); renderUsers(); toast('تم تغيير دور '+list[i].name); }
+function editAppUserPass(i){ if(!isAdmin()) return; let list=getAppUsers(), u=list[i]; if(!u) return; popupPrompt('تغيير الباسورد','غيّر باسورد '+u.name,'باسورد جديد','',v=>{ if(!v) return; v=v.trim(); if(!/^\d{4}$/.test(v)) return popupOk('الباسورد غلط','لازم أرقام','⚠️'); list[i].pass=hashPass(v); set('appUsers',list); renderUsers(); toast('تم تغيير باسورد '+u.name); }); }
+function deleteAppUser(i){ if(!isAdmin()) return; let list=getAppUsers(), u=list[i]; popupConfirm('حذف مستخدم','هتمسح '+u.name+' ؟',ok=>{ if(!ok) return; addDeletedId('user:'+norm(u.name)); list.splice(i,1); set('appUsers',list); renderUsers(); toast('تم حذف '+u.name); }); }
+    const getEmpEffects=n=>arr(get('effects',[])).map((e,i)=>({...e,idx:i})).filter(e=>norm(e.name)===norm(n));
+function getEmpEffectsForYear(n,year){ return getEmpEffects(n).filter(x=>{ let end=x.to||x.from; if(end) return String(end).startsWith(String(year)+'-'); return String(x.date||'').endsWith('/'+year); }); }
+function refreshEmpDetail(){if(!currentEmp)return;let ei=(data.branches[currentEmp.bi].emps||[]).findIndex(e=>e.name===currentEmp.name);if(ei>=0)openEmp(currentEmp.bi,ei,empBack)}
+function openEmp(bi,ei,back){let e=data.branches[bi].emps[ei];if(!e)return;currentEmp={bi,ei,name:e.name,id:e.id,branch:data.branches[bi].name};empBack=back||'branchDetail';$('empBackBtn').setAttribute('onclick',`show('${empBack}')`);show('empDetail');let y=+String(selectedDate||'').slice(0,4)||cairoYear();$('empName').innerText='👤 '+currentEmp.name+' - '+y;$('empId').innerText='ID: '+currentEmp.id;let eff=getEmpEffectsForYear(currentEmp.name,y);$('empEffects').innerHTML=eff.length?eff.map(x=>`<div class="effect"><div class="e-info"><b>${esc(x.status)}</b><small>${esc(fmtRange(x.from,x.to))}</small>${x.notes?`<span class="note">${esc(x.notes)}</span>`:''}</div><div class="e-days"><div class="badge">${x.days} يوم</div></div><div class="e-actions"><button class="e-edit" onclick="editEffect(${x.idx})">تعديل</button><button class="e-del" onclick="deleteEffect(${x.idx})">حذف</button></div></div>`).join(''):'<div class="white">لا يوجد مؤثرات للموظف ده في سنة '+y+'</div>'}
+function printEmp(){if(!currentEmp)return;let y=+String(selectedDate||'').slice(0,4)||cairoYear(),eff=getEmpEffectsForYear(currentEmp.name,y);let annual=eff.filter(x=>x.status==='سنوى').reduce((s,x)=>s+x.days,0);printDoc({title:'مؤثرات الموظف',sub:'👤 '+currentEmp.name+' - ID: '+currentEmp.id+' - سنة '+y,badge:'المؤثرات',info1:'فرع '+currentEmp.branch,info2:'عدد المؤثرات: '+eff.length,head:['المؤثر','الفترة','الأيام','ملاحظات'],rows:eff.map(x=>[x.status,fmtRange(x.from,x.to),x.days+' يوم',x.notes||'-']),total:['إجمالي السنوى',annual+' يوم']})}
+function moveEmp(){if(!canEdit())return toast('حسابك عرض فقط');if(!currentEmp)return;if(data.branches.length<2)return popupOk('لا يوجد فروع أخرى','ضيف فرع تاني الأول','⚠️');openPopup('🔄','نقل الموظف','اختار الفرع اللي هتنقل ليه '+currentEmp.name,'move',bi=>{if(bi==null||bi===currentEmp.bi)return toast('الموظف في الفرع ده أصلاً');let nw=data.branches[bi].name,nm=currentEmp.name,oldBranch=currentEmp.branch,emp=data.branches[currentEmp.bi].emps.splice(currentEmp.ei,1)[0];data.branches[bi].emps.push(emp);let eff=arr(get('effects',[]));eff.forEach(x=>{if(norm(x.name)===norm(nm))x.branch=nw});set('effects',eff);save();logActivity('نقل موظف','نقل '+nm+' - كان: '+oldBranch+' | بقى: '+nw);currentEmp.bi=bi;currentEmp.ei=data.branches[bi].emps.length-1;currentEmp.branch=nw;render();toast('تم نقل '+nm+' لفرع '+nw);refreshEmpDetail()},{br:true})}
+function editEmp(){if(!canEdit())return toast('حسابك عرض فقط');if(!currentEmp)return;openPopup('✏️','تعديل الموظف','عدّل الاسم والـ ID','editEmp',v=>{if(!v||!v.name)return;let old=currentEmp.name;if(allEmps().some(e=>e.name!==old&&String(e.id).trim()===String(v.id||'').trim()&&v.id))return popupOk('الـ ID موجود','الـ ID ده مستخدم عند موظف تاني','⚠️');data.branches[currentEmp.bi].emps[currentEmp.ei]={name:v.name.trim(),id:(v.id||'').trim()};currentEmp.name=v.name.trim();currentEmp.id=(v.id||'').trim();let eff=arr(get('effects',[]));eff.forEach(x=>{if(norm(x.name)===norm(old))x.name=v.name.trim()});set('effects',eff);save();logActivity('تعديل موظف','عدّل موظف - كان: '+old+' | بقى: '+v.name);render();refreshEmpDetail();toast('تم تعديل الموظف')},{i1:true,p1:'اسم الموظف',v1:currentEmp.name,i2:true,p2:'ID الموظف',v2:currentEmp.id})}
+function deleteEmp(){if(!canEdit())return toast('حسابك عرض فقط');if(!currentEmp)return;popupConfirm('نقل للسلة','هتنقل '+currentEmp.name+' لسلة المهملات ؟',ok=>{if(!ok)return;addToTrash('emp',{emp:JSON.parse(JSON.stringify(data.branches[currentEmp.bi].emps[currentEmp.ei])),branch:data.branches[currentEmp.bi].name},'موظف: '+currentEmp.name+' - '+currentEmp.branch);addDeletedId('emp:'+String(currentEmp.id));data.branches[currentEmp.bi].emps.splice(currentEmp.ei,1);save();logActivity('حذف موظف','نقل موظف '+currentEmp.name+' للسلة');render();show(empBack);toast('اتنقل لسلة المهملات')})}
+function editEffect(idx){if(!canEdit())return toast('حسابك عرض فقط');let eff=arr(get('effects',[]))[idx];if(!eff)return;let orig={...eff};let origFrom=eff.from,origTo=eff.to,origDays=eff.days;openPopup('✏️','تعديل المؤثر','عدّل نوع المؤثر والفترة','editEffect',v=>{if(!v)return;eff.status=v.status;eff.notes=v.notes;eff.from=v.from||eff.from;eff.to=v.to||eff.to||eff.from;if(eff.from===origFrom&&eff.to===origTo){eff.days=+v.days||origDays}else if(eff.from&&eff.to){let d=Math.round((new Date(eff.to)-new Date(eff.from))/864e5)+1;eff.days=d>0?d:(+v.days||origDays)}else eff.days=+v.days||origDays;if(!eff.uid) eff.uid=makeId();let all=arr(get('effects',[]));all[idx]=eff;set('effects',all);logActivity('تعديل مؤثر','عدّل مؤثر '+eff.name+' - كان: '+orig.status+' / '+orig.days+' يوم / '+fmtRange(orig.from,orig.to)+' | بقى: '+eff.status+' / '+eff.days+' يوم / '+fmtRange(eff.from,eff.to));render();refreshEmpDetail();toast('تم تعديل المؤثر')},{sel:true,vSel:eff.status,i1:true,p1:'عدد الأيام',v1:eff.days,i2:true,p2:'ملاحظات',v2:eff.notes||'',i3:true,v3:eff.from||'',i4:true,v4:eff.to||''})}
+function deleteEffect(idx){if(!canEdit())return toast('حسابك عرض فقط');popupConfirm('نقل للسلة','هتنقل المؤثر ده لسلة المهملات ؟',ok=>{if(!ok)return;let eff=arr(get('effects',[])),item=eff[idx];addToTrash('effect',JSON.parse(JSON.stringify(item)),'مؤثر: '+item.name+' - '+item.status);if(item.uid)addDeletedId(item.uid);eff.splice(idx,1);set('effects',eff);logActivity('حذف مؤثر','نقل مؤثر '+item.name+' - '+item.status+' للسلة');render();refreshEmpDetail()})}
+function renderYear(){try{let q=norm($('searchInput').value);let inYear=getYearNames();let emps=allEmps().filter(e=>inYear.has(norm(e.name)));if(q)emps=emps.filter(e=>norm(e.name).includes(q)||String(e.id).includes(q)||norm(e.branch).includes(q));$('yearList').innerHTML=emps.map(e=>`<div class="emp-item" onclick="openYearEmp(${e.bi},${e.ei})"><div><b>👤 ${esc(e.name)}</b><small>${esc(e.branch)} - ID: ${esc(e.id)}</small></div><span>‹</span></div>`).join('')||`<div class="emp-item"><div><b>لا يوجد مؤثرات في سنة ${yearNum}</b></div></div>`}catch(e){}}
+function openYearEmp(bi,ei){let e=data.branches[bi].emps[ei];show('yearEmpDetail');$('yearEmpName').innerText='👤 '+e.name;$('yearEmpId').innerText='ID: '+e.id;$('yearEmpYear').innerText=yearNum;let eff=getEmpEffectsForYear(e.name,yearNum);$('yearEmpEffects').innerHTML=eff.length?eff.map(x=>`<div class="effect"><div class="e-info"><b>${esc(x.status)}</b><small>${esc(fmtRange(x.from,x.to))}</small>${x.notes?`<span class="note">${esc(x.notes)}</span>`:''}</div><div class="e-days"><div class="badge">${x.days} يوم</div></div><div class="e-actions"><button class="e-edit" onclick="editEffect(${x.idx})">تعديل</button><button class="e-del" onclick="deleteEffect(${x.idx})">حذف</button></div></div>`).join(''):'<div class="white">لا يوجد مؤثرات للموظف ده في سنة '+yearNum+'</div>'}
+function saveApp(){if(!canEdit())return toast('حسابك عرض فقط');let n=$('appEmp').value.trim(),br=$('appBranch').value,dt=$('appDate').value||selectedDate,notes=$('appNotes').value.trim();if(!n)return popupOk('اكتب الاسم','اكتب اسم الموظف الأول','⚠️');if(!br)return popupOk('اختر الفرع','ضيف فرع جديد من تحت الأول','⚠️');let a=arr(get('apps',[]));let newUid=makeId();a.unshift({uid:newUid,date:fmt(dt),name:n,branch:br,notes,period:getPeriod(new Date(dt+'T00:00:00')).key});set('apps',a);logActivity('تسجيل تطبيق','سجل تطبيق لـ '+n+' في فرع '+br+' - يوم '+fmt(dt));let an=getAppNames();if(!an.some(x=>norm(x)===norm(n))){an.push(n);set('appNames',an)}$('appEmp').value='';$('appNotes').value='';updateDates();render();$('appBranch').value=br;popupOk('تم إضافة التطبيق','تم إضافة تطبيق '+n)}
+function editApp(idx){if(!canEdit())return toast('حسابك عرض فقط');let apps=arr(get('apps',[])),a=apps[idx];if(!a)return;let orig={...a};openPopup('✏️','تعديل التطبيق','عدّل بيانات تطبيق '+a.name,'editApp',v=>{if(!v||!v.name)return;a.name=v.name.trim();a.branch=v.branch||a.branch;a.notes=v.notes;if(v.date){a.date=fmt(v.date);a.period=getPeriod(new Date(v.date+'T00:00:00')).key}if(!a.uid) a.uid=makeId();let all=arr(get('apps',[]));all[idx]=a;set('apps',all);logActivity('تعديل تطبيق','عدّل تطبيق - كان: '+orig.name+' / '+orig.branch+' / '+orig.date+' | بقى: '+a.name+' / '+a.branch+' / '+a.date);render();toast('تم تعديل التطبيق')},{sel:true,appSel:true,vSel:a.branch,i1:true,p1:'اسم الموظف',v1:a.name,i2:true,p2:'ملاحظات',v2:a.notes||'',i3:true,v3:toISO(a.date)})}
+function deleteApp(idx){if(!canEdit())return toast('حسابك عرض فقط');let apps=arr(get('apps',[])),a=apps[idx];if(!a)return;popupConfirm('نقل للسلة','هتنقل تطبيق '+a.name+' في يوم '+a.date+' لسلة المهملات ؟',ok=>{if(!ok)return;addToTrash('app',JSON.parse(JSON.stringify(a)),'تطبيق: '+a.name+' - '+a.date);if(a.uid)addDeletedId(a.uid);apps.splice(idx,1);set('apps',apps);logActivity('حذف تطبيق','نقل تطبيق '+a.name+' للسلة');render()})}
+    function getReportPeriod(){
+  let base=getPeriod(new Date(selectedDate+'T00:00:00'));
+  let y=+base.key.split('-')[0], m=+base.key.split('-')[1];
+  return getPeriod(new Date(y,m-1+reportOffset,15));
+}
+function getReportData(){
+  let p=getReportPeriod();
+  let cur=arr(get('apps',[])).filter(a=>a.period===p.key);
+  let branches=[...new Set(cur.map(a=>a.branch))].filter(Boolean).sort((a,b)=>(norm(a)==='cib'?0:1)-(norm(b)==='cib'?0:1)||a.localeCompare(b,'ar'));
+  let map={};
+  cur.forEach(a=>{
+    let n=a.name.trim();
+    if(!map[n]) map[n]={name:n,total:new Set(),by:{}};
+    map[n].total.add(toISO(a.date));
+    let b=a.branch||'بدون فرع';
+    if(!map[n].by[b]) map[n].by[b]=new Set();
+    map[n].by[b].add(toISO(a.date));
+  });
+  let rows=Object.values(map).map(r=>({name:r.name,total:r.total.size,by:Object.fromEntries(Object.entries(r.by).map(([k,v])=>[k,v.size]))})).sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name,'ar'));
+  return {p,branches,rows};
+}
+function setReportOffset(o){ reportOffset=o; renderApps(); }
+function renderReportTabs(){
+  if(!$('reportTabs')) return;
+  let base=getPeriod(new Date(selectedDate+'T00:00:00'));
+  let y=+base.key.split('-')[0], m=+base.key.split('-')[1];
+  let cur=getPeriod(new Date(y,m-1,15)), prev=getPeriod(new Date(y,m-2,15));
+  $('reportTabs').innerHTML=`<div class="rep-tab ${reportOffset===0?'active':''}" onclick="setReportOffset(0)"><b>الشهر الجاري</b><span>${esc(cur.monthName)}</span><small>${esc(cur.short)}</small></div><div class="rep-tab ${reportOffset===-1?'active':''}" onclick="setReportOffset(-1)"><b>الشهر السابق</b><span>${esc(prev.monthName)}</span><small>${esc(prev.short)}</small></div>`;
+}
+function printReport(){
+  let {p,branches,rows}=getReportData();
+  if(!rows.length) return toast('لا يوجد تطبيقات في الشهر ده');
+  printDoc({title:'تقرير '+p.monthName,sub:p.short,badge:'تقرير الشهر',info1:'عدد الموظفين: '+rows.length,info2:'عدد الفروع: '+branches.length,head:['اسم الموظف','إجمالي الأيام',...branches],rows:rows.map(r=>[r.name,r.total+' يوم',...branches.map(b=>r.by[b]?r.by[b]+' يوم':'-')]),total:['إجمالي أيام التطبيقات',rows.reduce((s,r)=>s+r.total,0)+' يوم']});
+}
+function renderApps(){
+  try{
+    renderReportTabs();
+    document.querySelectorAll('.appsMonthLabel').forEach(e=>e.innerText=getReportPeriod().monthName);
+    let apps=arr(get('apps',[]));
+    let today=apps.map((a,i)=>({...a,idx:i})).filter(a=>a.date===fmt(selectedDate));
+    if($('todayAppsCount')) $('todayAppsCount').innerText=today.length;
+    if($('todayAppsList')) $('todayAppsList').innerHTML=today.map(a=>`<div class="emp-item"><div><b>👤 ${esc(a.name)}</b><small>${esc(a.branch||'')}${a.notes?` - ${esc(a.notes)}`:''}</small></div><div class="t-actions"><button class="t-edit" onclick="editApp(${a.idx})">تعديل</button><button class="t-del" onclick="deleteApp(${a.idx})">حذف</button></div></div>`).join('')||'<div class="emp-item"><div><b>لا يوجد تطبيق اليوم</b></div></div>';
+    renderBalance();
+    if($('reportList')){
+      let {branches,rows}=getReportData();
+      $('reportList').innerHTML=!rows.length?'<div class="white">لا يوجد تطبيقات في الشهر ده</div>':`<div class="report-wrap"><table class="report-table"><tr><th>اسم الموظف</th><th>إجمالي الأيام</th>${branches.map(b=>`<th>${esc(b)}</th>`).join('')}</tr>${rows.map(r=>`<tr><td>${esc(r.name)}</td><td class="total">${r.total}</td>${branches.map(b=>`<td class="${r.by[b]?'':'zero'}">${r.by[b]||'-'}</td>`).join('')}</tr>`).join('')}</table></div>`;
+    }
+  }catch(e){}
+}
+function renderEmpsOnly(){
+  try{
+    let q=norm($('empSearch').value);
+    let emps=allEmps();
+    if(q) emps=emps.filter(e=>norm(e.name).includes(q)||String(e.id).includes(q)||norm(e.branch).includes(q));
+    let shown=emps.slice(0,empsShown);
+    let btn=$('empsMoreBtn');
+    if(btn) btn.style.display = emps.length>empsShown ? 'block' : 'none';
+    $('empsList').innerHTML=shown.map(e=>`<div class="emp-item" onclick="openEmp(${e.bi},${e.ei},'employees')"><div><b>👤 ${esc(e.name)}</b><small>${esc(e.branch)} - ID: ${esc(e.id)}</small></div><span>‹</span></div>`).join('')||'<div class="white">لا يوجد موظف بالاسم ده</div>';
+  }catch(e){}
+}
+function renderToday(){
+  try{
+    let today=arr(get('effects',[])).map((e,i)=>({...e,idx:i})).filter(x=>{if(x.from&&x.to) return selectedDate>=x.from&&selectedDate<=x.to; return x.date===fmt(selectedDate)});
+    let counts={};
+    today.forEach(x=>counts[x.status]=(counts[x.status]||0)+1);
+    $('todaySummary').innerHTML=`<div class="today-sum"><div class="total"><b>إجمالي اليوم</b><span>${today.length}</span></div>${Object.keys(counts).map(s=>`<div class="sum-row"><b>${esc(s)}</b><span>${counts[s]}</span></div>`).join('')||'<div class="white">لا يوجد مؤثرات اليوم</div>'}</div>`;
+    $('saved').innerHTML=today.map(x=>`<div class="today-item"><div class="t-info"><div class="t-top"><b>${esc(x.name)}</b><span class="tbadge">${esc(x.status)}</span></div><small>🏢 ${esc(x.branch)} - ${esc(fmtRange(x.from,x.to))}</small></div><div class="t-actions"><button class="t-edit" onclick="editEffect(${x.idx})">تعديل</button><button class="t-del" onclick="deleteEffect(${x.idx})">حذف</button></div></div>`).join('')||'<div class="white">لا يوجد مؤثرات اليوم</div>';
+    let tApps=arr(get('apps',[])).map((a,i)=>({...a,idx:i})).filter(a=>a.date===fmt(selectedDate));
+    $('todayAppsInSagel').innerHTML=`<div class="app-sum"><div class="total"><b>إجمالي التطبيقات</b><span>${tApps.length} تطبيق</span></div></div>`+(tApps.map(a=>`<div class="app-item"><div><b>${esc(a.name)}</b><small>${esc(a.branch||'')}${a.notes?` - ${esc(a.notes)}`:''}</small></div><div style="display:flex;flex-direction:column;gap:6px"><button class="t-edit" onclick="editApp(${a.idx})">تعديل</button><button class="t-del" onclick="deleteApp(${a.idx})">حذف</button></div></div>`).join('')||'<div class="white">لا يوجد تطبيقات اليوم</div>');
+  }catch(e){}
+                                                                                                                                                                                                                                                                                                                                                                        }
+    function getExternal(){ try{ let v=JSON.parse(localStorage.getItem('externalEmps')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+function getExternalNames(){ try{ let v=JSON.parse(localStorage.getItem('externalNames')||'[]'); if(!Array.isArray(v)) v=[]; let fromData=[...new Set(getExternal().map(x=>(x.name||'').trim()).filter(Boolean))]; fromData.forEach(n=>{ if(!v.some(x=>norm(x)===norm(n))) v.push(n); }); return v; }catch(e){ return []; } }
+function showExternalDrop(){ filterExternalNames(); }
+function hideExternalDrop(){ setTimeout(()=>{ if($('extDrop')) $('extDrop').classList.remove('show'); },180); }
+function filterExternalNames(){
+  if(!$('extDrop')) return;
+  let q=norm($('extName').value);
+  let list=getExternalNames().filter(n=>!q||norm(n).includes(q));
+  $('extDrop').innerHTML=list.map(n=>`<div class="drop-item" onmousedown="pickExternalName(this)" data-name="${esc(n)}"><div class="av">${esc(n.trim().charAt(0))}</div><div><b>${esc(n)}</b><small>مواقع خارجية</small></div></div>`).join('');
+  $('extDrop').classList.toggle('show', !!$('extDrop').innerHTML);
+}
+function pickExternalName(el){ let nm=el.getAttribute('data-name'); if($('extName')) $('extName').value=nm; if($('extDrop')) $('extDrop').classList.remove('show'); }
+function getExternalPeriod(){
+  let base=new Date(selectedDate+'T00:00:00');
+  let y=base.getFullYear(), m=base.getMonth()+extOffset;
+  let d=new Date(y,m,1);
+  let yy=d.getFullYear(), mm=d.getMonth();
+  let lastDay=new Date(yy,mm+1,0).getDate();
+  return { y:yy, m:mm, key:yy+'-'+String(mm+1).padStart(2,'0'), monthName:months[mm]+' '+yy, label:'من 1 إلى '+lastDay+' '+months[mm]+' '+yy, short:'من 1 إلى '+lastDay+' '+months[mm], lastDay };
+}
+function getExternalReportData(){
+  let p=getExternalPeriod();
+  let cur=getExternal().filter(x=>{ let iso=toISO(x.date||''); return iso.slice(0,7)===p.key; });
+  let map={};
+  cur.forEach(x=>{
+    let n=(x.name||'').trim(); if(!n) return;
+    if(!map[n]) map[n]={name:n,total:new Set(),by:{}};
+    map[n].total.add(toISO(x.date));
+    let b=x.branch||'بدون فرع';
+    if(!map[n].by[b]) map[n].by[b]=new Set();
+    map[n].by[b].add(toISO(x.date));
+  });
+  let rows=Object.values(map).map(r=>({name:r.name,total:r.total.size,by:Object.fromEntries(Object.entries(r.by).map(([k,v])=>[k,{days:v.size,dates:[...v].sort()}]))})).sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name,'ar'));
+  return {p, cur, rows};
+}
+function setExtOffset(o){ extOffset=o; renderExternal(); }
+function renderExternalTabs(){
+  if(!$('externalTabs')) return;
+  let base=new Date(selectedDate+'T00:00:00');
+  let curD=new Date(base.getFullYear(),base.getMonth(),1), prevD=new Date(base.getFullYear(),base.getMonth()-1,1);
+  let curLast=new Date(curD.getFullYear(),curD.getMonth()+1,0).getDate(), prevLast=new Date(prevD.getFullYear(),prevD.getMonth()+1,0).getDate();
+  $('externalTabs').innerHTML=`<div class="rep-tab ${extOffset===0?'active':''}" onclick="setExtOffset(0)"><b>الشهر الحالي</b><span>${esc(months[curD.getMonth()]+' '+curD.getFullYear())}</span><small>من 1 إلى ${curLast} ${esc(months[curD.getMonth()])}</small></div><div class="rep-tab ${extOffset===-1?'active':''}" onclick="setExtOffset(-1)"><b>الشهر السابق</b><span>${esc(months[prevD.getMonth()]+' '+prevD.getFullYear())}</span><small>من 1 إلى ${prevLast} ${esc(months[prevD.getMonth()])}</small></div>`;
+}
+function renderExternal(){
+  try{
+    let all=getExternal();
+    if($('extBranch')){ let cur=$('extBranch').value; if(!data.branches.length){ $('extBranch').innerHTML='<option value="">ضيف فرع الأول من الفروع</option>'; } else { $('extBranch').innerHTML=data.branches.map(b=>`<option value="${esc(b.name)}">${esc(b.name)}</option>`).join(''); if(cur) $('extBranch').value=cur; } }
+    if($('extDate') && !$('extDate').value) $('extDate').value=selectedDate;
+    renderExternalTabs();
+    let {p, rows}=getExternalReportData();
+    if($('externalReportList')){
+      $('externalReportList').innerHTML = !rows.length ? '<div class="white">لا يوجد</div>' : `<div class="report-wrap"><table class="report-table"><tr><th>اسم الموظف</th><th>الإجمالي</th><th>الفرع اللي اشتغل فيه</th></tr>${rows.map(r=>{ let branchesTxt=Object.entries(r.by).map(([b,v])=>esc(b)+' ('+v.days+' يوم)').join(' ، '); return `<tr><td>${esc(r.name)}</td><td class="total">${r.total} يوم</td><td style="text-align:right;white-space:normal;min-width:180px">🏢 ${branchesTxt}</td></tr>`; }).join('')}</table></div>`;
+    }
+    if(!$('externalList')) return;
+    let cur=all.filter(x=>toISO(x.date||'').slice(0,7)===p.key);
+    let withIdx=cur.map(x=>({ ...x, idx: all.indexOf(x) }));
+    $('externalList').innerHTML = !withIdx.length ? '<div class="white">لا يوجد</div>' : withIdx.map(x=>`<div class="effect" style="border-right-color:#059669"><div class="e-info"><b>${esc(x.name)}</b><small>🏢 ${esc(x.branch||'')} - 📅 ${esc(fmt(x.date||''))}</small>${x.notes?`<span class="note">✏️ ${esc(x.notes)}</span>`:''}</div><div class="e-actions"><button class="e-edit" onclick="editExternal(${x.idx})">تعديل</button><button class="e-del" onclick="deleteExternal(${x.idx})">حذف</button></div></div>`).join('');
+  }catch(e){}
+}
+function saveExternal(){
+  if(!canEdit()) return toast('حسابك عرض فقط');
+  let n=$('extName').value.trim(), d=$('extDate').value||selectedDate, br=$('extBranch').value, notes=$('extNotes').value.trim();
+  if(!n) return popupOk('اكتب الاسم','اكتب اسم الموظف الأول','⚠️');
+  if(!br) return popupOk('اختر الفرع','اختر فرع من فروع المؤثرات الأول','⚠️');
+  let iso=toISO(d);
+  let list=getExternal();
+  if(list.some(x=>norm(x.name)===norm(n) && toISO(x.date||'')===iso)) return popupOk('متسجل أصلاً','الموظف ده متسجل في نفس اليوم ده أصلاً','⚠️');
+  list.unshift({uid:makeId(),name:n, date:d, branch:br, notes, ts:Date.now()}); set('externalEmps', list);
+  let names=getExternalNames(); if(!names.some(x=>norm(x)===norm(n))){ names.push(n); set('externalNames', names); }
+  logActivity('مواقع خارجية','سجل موظف موقع خارجي '+n+' - فرع '+br);
+  $('extName').value=''; $('extNotes').value=''; if($('extDrop')) $('extDrop').classList.remove('show'); renderExternal(); popupOk('تم الحفظ','تم تسجيل '+n);
+}
+function editExternal(i){
+  if(!canEdit()) return toast('حسابك عرض فقط');
+  let list=getExternal(), x=list[i]; if(!x || i<0) return toast('مش لاقي الموظف ده - حدّث الصفحة وحاول تاني');
+  let orig={...x};
+  openPopup('✏️','تعديل موظف موقع خارجي','عدّل بيانات '+x.name,'editExternal',v=>{
+    if(!v||!v.name) return;
+    let newIso=v.date?toISO(v.date):toISO(x.date||'');
+    if(list.some((y,idx)=>idx!==i && norm(y.name)===norm(v.name.trim()) && toISO(y.date||'')===newIso)) return popupOk('متسجل أصلاً','فيه موظف بنفس الاسم في نفس اليوم ده','⚠️');
+    x.name=v.name.trim(); x.notes=v.notes; if(v.date) x.date=v.date; x.branch=v.branch||x.branch; if(!x.uid) x.uid=makeId();
+    set('externalEmps', list);
+    let names=getExternalNames(); if(!names.some(n=>norm(n)===norm(x.name))){ names.push(x.name); set('externalNames', names); }
+    logActivity('تعديل موقع خارجي','عدّل - كان: '+orig.name+' / '+orig.branch+' / '+orig.date+' | بقى: '+x.name+' / '+x.branch+' / '+x.date);
+    renderExternal(); toast('تم التعديل');
+  },{sel:true,extSel:true,vSel:x.branch,i1:true,p1:'اسم الموظف',v1:x.name,i2:true,p2:'ملاحظات',v2:x.notes||'',i3:true,v3:toISO(x.date)});
+}
+function deleteExternal(i){
+  if(!canEdit()) return toast('حسابك عرض فقط');
+  let list=getExternal(), x=list[i]; if(!x || i<0) return toast('مش لاقي الموظف ده');
+  popupConfirm('نقل للسلة','هتنقل '+x.name+' لسلة المهملات ؟',ok=>{ if(!ok) return; let l=getExternal(); let item=l[i]; if(!item) return; if(!item.uid){ item.uid=makeId(); } addToTrash('external',JSON.parse(JSON.stringify(item)),'موقع خارجي: '+item.name+' - '+fmt(item.date||'')); if(item.uid) addDeletedId(item.uid); l.splice(i,1); set('externalEmps', l); logActivity('حذف موقع خارجي','نقل '+item.name+' للسلة'); renderExternal(); toast('اتنقل لسلة المهملات'); });
+}
+function trashDaysLeft(it){ let d=Math.ceil((trashExpiry(it.type)*864e5-(Date.now()-it.ts))/864e5); return d<0?0:d; }
+function renderTrash(){
+  try{
+    let t=cleanupTrash();
+    if($('trashCount')) $('trashCount').innerText=t.length||'';
+    let q=norm($('trashSearch')?$('trashSearch').value:'');
+    let filtered=q?t.filter(x=>norm(x.txt).includes(q)):t;
+    if(!$('trashList')) return;
+    $('trashList').innerHTML=!filtered.length?'<div class="white">لا يوجد حاجة في السلة</div>':filtered.map(x=>{
+      let typeName={effect:'مؤثر',app:'تطبيق',emp:'موظف',branch:'فرع',appBranch:'فرع تطبيق',groupEffect:'مجموعة مؤثرات',groupApp:'مجموعة تطبيقات',external:'موقع خارجي',groupExternal:'مجموعة مواقع خارجية'}[x.type]||x.type;
+      let dd=new Date(x.ts);
+      let ds=dd.getFullYear()+'-'+String(dd.getMonth()+1).padStart(2,'0')+'-'+String(dd.getDate()).padStart(2,'0');
+      if(x.type==='groupEffect' || x.type==='groupApp' || x.type==='groupExternal'){
+        let items=x.data.items||[];
+        return `<div class="trash-item" style="flex-direction:column;align-items:stretch;border-right-color:#7c3aed"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px" onclick="toggleTrashGroup('${x.id}')"><div><b>${esc(x.txt)}</b><small>${esc(typeName)} - اتأرشف يوم ${esc(fmt(ds))}</small><span class="left" style="color:#7c3aed">باقي ${trashDaysLeft(x)} يوم - دوس لعرض الكل 👇</span></div><div style="display:flex;gap:6px" onclick="event.stopPropagation()"><button class="t-restore" onclick="restoreTrash('${x.id}')">استرجاع الكل</button><button class="t-forever" onclick="deleteTrashForever('${x.id}')">حذف نهائي</button></div></div><div id="grp-${x.id}" class="hidden" style="margin-top:10px;border-top:1px solid #f1f5f9;padding-top:8px">${items.map(it=>`<div style="display:flex;justify-content:space-between;padding:8px 4px;border-bottom:1px solid #f8fafc;font-size:14px"><span>👤 ${esc(it.name)} - ${esc(it.status||it.date||'')}</span><span style="color:#94a3b8;font-size:12px">${esc(fmtRange(it.from,it.to)||fmt(it.date||''))}</span></div>`).join('')}</div></div>`;
+      }
+      return `<div class="trash-item"><div><b>${esc(x.txt)}</b><small>${esc(typeName)} - اتحذف يوم ${esc(fmt(ds))}</small><span class="left">باقي ${trashDaysLeft(x)} يوم</span></div><div class="t-actions"><button class="t-restore" onclick="restoreTrash('${x.id}')">استرجاع</button><button class="t-forever" onclick="deleteTrashForever('${x.id}')">حذف نهائي</button></div></div>`;
+    }).join('');
+  }catch(e){}
+}
+function toggleTrashGroup(id){ let el=$('grp-'+id); if(el) el.classList.toggle('hidden'); }
+function doRestore(it){
+  if(it.type==='groupEffect'){
+    (it.data.items||[]).forEach(d=>{
+      let c=JSON.parse(JSON.stringify(d)); c.restored=true; delete c.auto;
+      if(c.uid) removeDeletedId(c.uid);
+      let a=arr(get('effects',[])); a.unshift(c); set('effects',a);
+    }); return;
+  }
+  if(it.type==='groupApp'){
+    (it.data.items||[]).forEach(d=>{
+      let c=JSON.parse(JSON.stringify(d)); c.restored=true; delete c.auto;
+      if(c.uid) removeDeletedId(c.uid);
+      let a=arr(get('apps',[])); a.unshift(c); set('apps',a);
+    }); return;
+  }
+  if(it.type==='groupExternal'){
+    (it.data.items||[]).forEach(d=>{
+      let c=JSON.parse(JSON.stringify(d)); c.restored=true; delete c.auto;
+      if(c.uid) removeDeletedId(c.uid);
+      let a=getExternal(); a.unshift(c); set('externalEmps',a);
+    }); return;
+  }
+  if(it.type==='effect'){ let d=JSON.parse(JSON.stringify(it.data)); d.restored=true; delete d.auto; if(d.uid)removeDeletedId(d.uid); let a=arr(get('effects',[])); a.unshift(d); set('effects',a); }
+  else if(it.type==='app'){ let d=JSON.parse(JSON.stringify(it.data)); d.restored=true; delete d.auto; if(d.uid)removeDeletedId(d.uid); let a=arr(get('apps',[])); a.unshift(d); set('apps',a); }
+  else if(it.type==='external'){ let d=JSON.parse(JSON.stringify(it.data)); d.restored=true; delete d.auto; if(d.uid)removeDeletedId(d.uid); let a=getExternal(); a.unshift(d); set('externalEmps',a); }
+  else if(it.type==='emp'){ let idx=data.branches.findIndex(b=>b.name===it.data.branch); if(idx<0){ data.branches.push({name:it.data.branch,emps:[]}); idx=data.branches.length-1; } removeDeletedId('emp:'+String(it.data.emp.id||'')); removeDeletedId('branch:'+norm(it.data.branch)); data.branches[idx].emps.push(it.data.emp); save(); }
+  else if(it.type==='branch'){ if(!data.branches.some(b=>b.name===it.data.name)){ removeDeletedId('branch:'+norm(it.data.name)); (it.data.emps||[]).forEach(e=>removeDeletedId('emp:'+String(e.id))); data.branches.push(it.data); } save(); }
+  else if(it.type==='appBranch'){ let l=getAppBranches(); if(!l.includes(it.data)){ removeDeletedId('appBranch:'+norm(it.data)); l.push(it.data); } set('appBranches',l); }
+}
+function restoreTrash(id){
+  if(!canEdit()) return toast('حسابك عرض فقط');
+  let t=arr(get('trash',[])), it=t.find(x=>x.id===id);
+  if(!it) return;
+  if(it.type==='emp'){ let empId=String(it.data.emp.id||'').trim(); if(empId&&allEmps().some(e=>String(e.id).trim()===empId)) return toast('الـ ID ده مستخدم دلوقتي'); }
+  if(it.type==='branch'&&data.branches.some(b=>b.name===it.data.name)) return toast('في فرع بنفس الاسم موجود');
+  doRestore(it);
+  set('trash',t.filter(x=>x.id!==id));
+  logActivity('استرجاع','استرجع '+it.txt+' من السلة');
+  render(); toast('تم استرجاع '+it.txt);
+}
+function restoreAllTrash(){
+  if(!canEdit()) return toast('حسابك عرض فقط');
+  let t=arr(get('trash',[]));
+  if(!t.length) return toast('لا يوجد حاجة في السلة');
+  popupConfirm('استرجاع الكل','هترجع كل اللي في السلة ('+t.length+') ؟',ok=>{
+    if(!ok) return;
+    let copy=[...t], left=[];
+    copy.forEach(it=>{
+      if(it.type==='emp'&&allEmps().some(e=>String(e.id).trim()===String(it.data.emp.id||'').trim())){ left.push(it); return; }
+      if(it.type==='branch'&&data.branches.some(b=>b.name===it.data.name)){ left.push(it); return; }
+      doRestore(it);
+    });
+    set('trash',left); render(); toast(left.length?('تم استرجاع الكل ماعدا '+left.length+' متكرر'):'تم استرجاع الكل');
+  });
+}
+function deleteTrashForever(id){
+  if(!canEdit()) return toast('حسابك عرض فقط');
+  popupConfirm('حذف نهائي','هتمسح الحاجة دي نهائي ؟',ok=>{
+    if(!ok) return;
+    let t=arr(get('trash',[])); let it=t.find(x=>x.id===id);
+    if(it){
+      if(it.type==='effect'&&it.data.uid)addDeletedId(it.data.uid);
+      if(it.type==='app'&&it.data.uid)addDeletedId(it.data.uid);
+      if(it.type==='external'&&it.data.uid)addDeletedId(it.data.uid);
+      if(it.type==='emp')addDeletedId('emp:'+String(it.data.emp.id||''));
+      if(it.type==='branch')addDeletedId('branch:'+norm(it.data.name));
+      if(it.type==='appBranch')addDeletedId('appBranch:'+norm(it.data));
+      if(it.type==='groupEffect') (it.data.items||[]).forEach(d=>{ if(d.uid) addDeletedId(d.uid); });
+      if(it.type==='groupApp') (it.data.items||[]).forEach(d=>{ if(d.uid) addDeletedId(d.uid); });
+      if(it.type==='groupExternal') (it.data.items||[]).forEach(d=>{ if(d.uid) addDeletedId(d.uid); });
+    }
+    set('trash',t.filter(x=>x.id!==id)); render(); toast('تم الحذف نهائي');
+  });
+}
+function emptyTrash(){
+  if(!canEdit()) return toast('حسابك عرض فقط');
+  if(!arr(get('trash',[])).length) return toast('لا يوجد حاجة في السلة');
+  popupConfirm('تفريغ السلة','هتمسح كل اللي في السلة نهائي ؟',ok=>{
+    if(!ok) return;
+    arr(get('trash',[])).forEach(it=>{
+      if(it.type==='effect'&&it.data.uid)addDeletedId(it.data.uid);
+      if(it.type==='app'&&it.data.uid)addDeletedId(it.data.uid);
+      if(it.type==='external'&&it.data.uid)addDeletedId(it.data.uid);
+      if(it.type==='emp')addDeletedId('emp:'+String(it.data.emp.id||''));
+      if(it.type==='branch')addDeletedId('branch:'+norm(it.data.name));
+      if(it.type==='appBranch')addDeletedId('appBranch:'+norm(it.data));
+      if(it.type==='groupEffect') (it.data.items||[]).forEach(d=>{ if(d.uid) addDeletedId(d.uid); });
+      if(it.type==='groupApp') (it.data.items||[]).forEach(d=>{ if(d.uid) addDeletedId(d.uid); });
+      if(it.type==='groupExternal') (it.data.items||[]).forEach(d=>{ if(d.uid) addDeletedId(d.uid); });
+    });
+    set('trash',[]); render(); toast('تم تفريغ السلة');
+  });
+}
+function render(){
+  try{
+    cleanupTrash();
+    let oldBr=$('tBranch')?$('tBranch').value:'';
+    let oldName=$('tName')?$('tName').value:'';
+    let oldAppBr=$('appBranch')?$('appBranch').value:'';
+    if($('tBranch')) $('tBranch').innerHTML='<option value="">اختر الفرع</option>'+data.branches.map(b=>`<option value="${esc(b.name)}">${esc(b.name)}</option>`).join('');
+    if($('appBranch')) $('appBranch').innerHTML=getAppBranches().map(b=>`<option value="${esc(b)}">${esc(b)}</option>`).join('');
+    if(oldAppBr&&getAppBranches().includes(oldAppBr)&&$('appBranch')) $('appBranch').value=oldAppBr;
+    if($('appBranchesList')) $('appBranchesList').innerHTML=getAppBranches().map((b,i)=>`<div class="app-branch-row"><b>🏢 ${esc(b)}</b><div class="app-branch-actions"><button class="ab-edit" onclick="editAppBranch(${i})">تعديل</button><button class="ab-del" onclick="deleteAppBranch(${i})">حذف</button></div></div>`).join('')||'<div class="white">لا يوجد فروع للتطبيقات</div>';
+    if(oldName.trim()){
+      let f=allEmps().find(e=>norm(e.name)===norm(oldName));
+      if(f){ $('tId').value=f.id; $('tBranch').value=f.branch; }
+      else if(oldBr&&$('tBranch')) $('tBranch').value=oldBr;
+    }
+    if($('branchSelect')) $('branchSelect').innerHTML=data.branches.length?data.branches.map(b=>`<option>🏢 ${esc(b.name)}</option>`).join(''):'<option>لا توجد فروع</option>';
+    renderEmpsOnly(); renderToday(); renderYear(); renderApps(); renderTrash(); renderExternal();
+  }catch(e){}
+}
+try{ updateDates(); render(); promptAutoArchive(); }catch(e){}
+    function mergeArrays(local, remote, keyFn){
+  let map=new Map();
+  [...(local||[]), ...(remote||[])].forEach(x=>{
+    let k=keyFn(x);
+    if(!map.has(k)) map.set(k,x);
+    else { let old=map.get(k); if((x.updatedAt||0) >= (old.updatedAt||0)) map.set(k,x); }
+  });
+  return [...map.values()];
+}
+function mergeByUid(local, remote){
+  let map=new Map();
+  (local||[]).forEach(x=>{ let k=x.uid||JSON.stringify([x.name,x.status,x.from,x.to,x.date,x.branch]); map.set(k,x); });
+  (remote||[]).forEach(x=>{
+    let k=x.uid||JSON.stringify([x.name,x.status,x.from,x.to,x.date,x.branch]);
+    if(!map.has(k)) map.set(k,x);
+    else { let old=map.get(k); if((x.updatedAt||0) >= (old.updatedAt||0)) map.set(k,x); }
+  });
+  return [...map.values()];
+}
+function mergeWork(localW, remoteW){
+  let out={branches:[]};
+  let all=[...(localW.branches||[]), ...(remoteW.branches||[])];
+  all.forEach(b=>{
+    let ex=out.branches.find(x=>norm(x.name)===norm(b.name));
+    if(!ex) out.branches.push({name:b.name, emps:[...(b.emps||[])]});
+    else { (b.emps||[]).forEach(e=>{ if(!ex.emps.some(y=>String(y.id)===String(e.id))) ex.emps.push(e); }); }
+  });
+  return out;
+}
+async function pushToCloud(){
+  if(!cloudReady || isPulling) return;
+  if(isViewer()) return;
+  try{
+    const dump = {work: JSON.parse(localStorage.getItem('work')||'{"branches":[]}'), effects: JSON.parse(localStorage.getItem('effects')||'[]'), apps: JSON.parse(localStorage.getItem('apps')||'[]'), trash: JSON.parse(localStorage.getItem('trash')||'[]'), appBranches: JSON.parse(localStorage.getItem('appBranches')||'[]'), appNames: JSON.parse(localStorage.getItem('appNames')||'[]'), appUsers: JSON.parse(localStorage.getItem('appUsers')||'[]'), activityLog: JSON.parse(localStorage.getItem('activityLog')||'[]'), externalEmps: getExternal(), externalNames: getExternalNames(), deletedIds: getDeletedIds(), activityClearedAt: localStorage.getItem('activityClearedAt')||''};
+    let payload={id:1, data:dump}; payload['updated'+'_at']=new Date().toISOString();
+    const {error} = await SUPA.from('app_state').upsert(payload, {onConflict:'id'});
+  }catch(e){}
+}
+async function pullFromCloud(){
+  try{
+    const {data:row, error} = await SUPA.from('app_state').select('data, updated_at').eq('id',1).single();
+    if(error) { cloudReady = true; return; }
+    if(row && row.data && row.data.work){
+      isPulling = true;
+      let remote=row.data;
+      let allDeleted=[...new Set([...getDeletedIds(), ...(remote.deletedIds||[])])];
+      try{ localStorage.setItem('deletedIds', JSON.stringify(allDeleted)); }catch(e){}
+      let clearedAt=Math.max(+localStorage.getItem('activityClearedAt')||0, +remote.activityClearedAt||0);
+      if(clearedAt) try{ localStorage.setItem('activityClearedAt', String(clearedAt)); }catch(e){}
+      let local={work:get('work',{branches:[]}), effects:get('effects',[]), apps:get('apps',[]), trash:get('trash',[]), appBranches:get('appBranches',[]), appNames:get('appNames',[]), appUsers:getAppUsers(), activityLog:getActivity(), externalEmps:getExternal(), externalNames:getExternalNames()};
+      let mergedWork=mergeWork(local.work, remote.work||{branches:[]});
+      mergedWork.branches=mergedWork.branches.filter(b=>!isDeletedId('branch:'+norm(b.name)));
+      mergedWork.branches.forEach(b=>{ b.emps=(b.emps||[]).filter(e=>!isDeletedId('emp:'+String(e.id))); });
+      let mergedEffects=mergeByUid(local.effects, remote.effects||[]).filter(x=>!isDeletedId(x.uid));
+      let mergedApps=mergeByUid(local.apps, remote.apps||[]).filter(x=>!isDeletedId(x.uid));
+      let mergedTrash=mergeArrays(local.trash, remote.trash||[], x=>x.id||JSON.stringify(x));
+      let mergedAppBranches=[...new Set([...local.appBranches, ...(remote.appBranches||[])])].filter(b=>!isDeletedId('appBranch:'+norm(b)));
+      let mergedAppNames=[...new Set([...local.appNames, ...(remote.appNames||[])])];
+      let mergedUsers=mergeArrays(local.appUsers, remote.appUsers||[], x=>norm(x.name)).filter(u=>!isDeletedId('user:'+norm(u.name)));
+      let mergedExternal=mergeByUid(local.externalEmps, remote.externalEmps||[]).filter(x=>!isDeletedId(x.uid));
+      let mergedExternalNames=[...new Set([...local.externalNames, ...(remote.externalNames||[])])];
+      let filteredLocalActivity=local.activityLog.filter(x=>(x.ts||0)>clearedAt);
+      let filteredRemoteActivity=(remote.activityLog||[]).filter(x=>(x.ts||0)>clearedAt);
+      let mergedActivity=mergeArrays(filteredLocalActivity, filteredRemoteActivity, x=>(x.ts||0)+'-'+x.name+'-'+x.action);
+      let merged={work:mergedWork, effects:mergedEffects, apps:mergedApps, trash:mergedTrash, appBranches:mergedAppBranches, appNames:mergedAppNames, appUsers:mergedUsers, activityLog:mergedActivity, externalEmps:mergedExternal, externalNames:mergedExternalNames};
+      for(let k in merged){ try{localStorage.setItem(k, JSON.stringify(merged[k]))}catch(e){} }
+      try{ localStorage.setItem('cloud_updated_at', row.updated_at||''); }catch(e){}
+      data = get('work',{branches:[]});
+      isPulling = false; render();
+      try{
+        let {data:logs}=await SUPA.from('activity_log').select('*').order('ts',{ascending:false}).limit(200);
+        if(logs && logs.length){
+          let mapped=logs.map(r=>({name:r.name, role:r.role, action:r.action, detail:r.detail, when:r.when_text, ts:r.ts})).filter(x=>(x.ts||0)>clearedAt);
+          let all=mergeArrays(getActivity(), mapped, x=>(x.ts||0)+'-'+x.name+'-'+x.action);
+          localStorage.setItem('activityLog', JSON.stringify(all.slice(0,500)));
+          renderActivity();
+        }
+      }catch(e){}
+    }
+  }catch(e){}
+  cloudReady = true;
+  autoCloudBackup();
+}
+let _origSet = set;
+set = function(k,v){ const r = _origSet(k,v); if(cloudReady && !isViewer()){ clearTimeout(pushTimer); pushTimer = setTimeout(pushToCloud, 800); } return r; };
+let _origSave = save;
+save = function(){ const r = _origSave(); if(cloudReady && !isViewer()){ clearTimeout(pushTimer); pushTimer = setTimeout(pushToCloud, 800); } return r; };
+(async ()=>{
+  if(await checkAuth()){
+    await pullFromCloud();
+    try{ SUPA.channel('sync').on('postgres_changes',{event:'*',schema:'public',table:'app_state'},()=>{ pullFromCloud(); }).subscribe(); }catch(e){}
+    try{ SUPA.channel('activity').on('postgres_changes',{event:'INSERT',schema:'public',table:'activity_log'},(payload)=>{ if(canSeeActivity() && payload.new && payload.new.role!=='admin'){ let dot=$('activityDot'); if(dot) dot.classList.remove('hidden'); toast('🔔 '+payload.new.name+' دخل / عمل نشاط جديد'); } }).subscribe(); }catch(e){}
+    try{ let last=localStorage.getItem('lastPage'); if(last && document.getElementById(last)) show(last); }catch(e){}
+    setTimeout(()=>{
+      const m=document.getElementById('sideMenu');
+      if(m && !document.getElementById('logoutBtn')){
+        let b=document.createElement('button');
+        b.id='logoutBtn'; b.className='m-item';
+        b.innerHTML='<span>🚪</span> تسجيل خروج ('+currentUserName()+')';
+        b.onclick=()=>{ doLogout(); };
+        m.appendChild(b);
+      }
+      try{updateWhoBox();}catch(e){}
+      checkNet();
+    },500);
+  }
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  });
+}
+</script>
+</body></html>
