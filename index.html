@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v8 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v10 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;background:#eef0ff;padding:12px}button{font-family:inherit;cursor:pointer;transition:transform .15s,background .15s}button:active{transform:scale(.97)}.hidden{display:none!important}
 .top{display:flex;justify-content:space-between;align-items:center;direction:ltr}.date-btn,.menu{background:#fff;border:0;border-radius:16px;box-shadow:0 2px 6px #0001}.date-btn{padding:14px 16px;font-size:17px;font-weight:900;direction:rtl}.menu{width:50px;height:50px;font-size:24px;color:#2563eb}#datePicker{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .sync-status{position:fixed;top:48px;left:50%;transform:translateX(-50%);z-index:2000;font-size:12px;font-weight:900;padding:6px 10px;border-radius:999px;background:#dcfce7;color:#15803d;white-space:nowrap;box-shadow:0 2px 8px #0002;transition:opacity .3s}.sync-status.hide{opacity:0;pointer-events:none}.sync-status.pending{background:#fef3c7;color:#92400e}.sync-status.syncing{background:#dbeafe;color:#1d4ed8}.sync-status.offline{background:#fee2e2;color:#dc2626}
@@ -103,15 +103,17 @@ button,.mini,.emp-item{will-change:transform}
 <div id="appReport" class="hidden"><button class="back-btn" onclick="show('apps')">← رجوع</button><div class="form-title">تقرير الشهر 📊</div><div class="rep-tabs" id="reportTabs"></div><div class="report-head"><b>تقرير <span class="appsMonthLabel"></span></b><button class="report-print" onclick="printReport()">🖨️ طباعة التقرير</button></div><div id="reportList"></div></div>
 <script>
 const SUPA = supabase.createClient("https://udauosjovijmynmezxsf.supabase.co","sb_publishable_GVoB0inc0s45XgGWA1Uabg_r341ycov");
-let cloudReady=false, isPulling=false, pushTimer=null, empsShown=30, extOffset=0, _archiveAskedThisSession=false, _pushing=false, _syncHideTimer=null, _conflictShown={};
+let cloudReady=false, isPulling=false, pushTimer=null, empsShown=30, extOffset=0, _archiveAskedThisSession=false, _pushing=false, _syncHideTimer=null, _conflictShown={}, _lastPushAt=0;
 function setSyncState(s){ try{ let el=document.getElementById('syncStatus'); if(!el) return; clearTimeout(_syncHideTimer); el.className='sync-status '+(s==='pending'?'pending':s==='syncing'?'syncing':s==='offline'?'offline':''); el.innerText = s==='pending'?'● معلق - هيتبعت أول ما النت يرجع':s==='syncing'?'● جاري المزامنة...':s==='offline'?'● بدون اتصال':'● متزامن'; if(s==='synced'){ _syncHideTimer=setTimeout(()=>{ el.classList.add('hide'); }, 3000); } }catch(e){} }
+function _stableStr(o){ try{ if(o==null) return ''; if(typeof o!=='object') return String(o); if(Array.isArray(o)) return '['+o.map(_stableStr).join(',')+']'; return '{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+_stableStr(o[k])).join(',')+'}'; }catch(e){ return ''; } }
 function checkConflicts(localList, remoteList, label){
   try{
     (remoteList||[]).forEach(r=>{
       if(!r.uid) return;
       let l=(localList||[]).find(x=>x.uid===r.uid);
       if(!l) return;
-      if(Math.abs((r.updatedAt||0)-(l.updatedAt||0)) < 60000 && JSON.stringify(r)!==JSON.stringify(l) && !_conflictShown[r.uid]){
+      let lu=l.updatedAt||0, ru=r.updatedAt||0;
+      if(Math.abs(ru-lu) < 60000 && ru!==lu && _stableStr(r)!==_stableStr(l) && !_conflictShown[r.uid]){
         _conflictShown[r.uid]=1;
         toast('⚠️ '+label+' "'+(r.name||'')+'" اتعدل من حد تاني في نفس الدقيقة - راجع قبل ما تحفظ');
       }
@@ -147,9 +149,13 @@ function fmtWhen(d){
   try{
     let dt=d||new Date();
     let cp={}; new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(dt).forEach(x=>cp[x.type]=x.value);
-    let tp={}; new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit',hour12:true}).formatToParts(dt).forEach(x=>tp[x.type]=x.value);
+    let tp={}; new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit',hour12:false}).formatToParts(dt).forEach(x=>tp[x.type]=x.value);
     let pad=n=>String(n).padStart(2,'0');
-    return pad(cp.day)+'/'+pad(cp.month)+'/'+cp.year+' - '+tp.hour+':'+tp.minute+' '+(tp.dayPeriod==='PM'?'م':'ص');
+    let h24=+tp.hour;
+    if(h24===24) h24=0;
+    let h12=h24%12===0?12:h24%12;
+    let suffix=h24>=12?'م':'ص';
+    return pad(cp.day)+'/'+pad(cp.month)+'/'+cp.year+' - '+h12+':'+tp.minute+' '+suffix;
   }catch(e){ let pad=n=>String(n).padStart(2,'0'); let dd=d||new Date(); return pad(dd.getDate())+'/'+pad(dd.getMonth()+1)+'/'+dd.getFullYear()+' - '+pad(dd.getHours())+':'+pad(dd.getMinutes()); }
 }
 async function logActivity(action, detail){
@@ -620,7 +626,7 @@ function renderToday(){
     let tApps=arr(get('apps',[])).map((a,i)=>({...a,idx:i})).filter(a=>a.date===fmt(selectedDate));
     $('todayAppsInSagel').innerHTML=`<div class="app-sum"><div class="total"><b>إجمالي التطبيقات</b><span>${tApps.length} تطبيق</span></div></div>`+(tApps.map(a=>`<div class="app-item"><div><b>${esc(a.name)}</b><small>${esc(a.branch||'')}${a.notes?` - ${esc(a.notes)}`:''}</small></div><div style="display:flex;flex-direction:column;gap:6px"><button class="t-edit" onclick="editApp(${a.idx})">تعديل</button><button class="t-del" onclick="deleteApp(${a.idx})">حذف</button></div></div>`).join('')||'<div class="white">لا يوجد تطبيقات اليوم</div>');
   }catch(e){}
-      }
+                                                                                                                                                   }
   function getExternal(){ try{ let v=JSON.parse(localStorage.getItem('externalEmps')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
 function getExternalNames(){ try{ let v=JSON.parse(localStorage.getItem('externalNames')||'[]'); if(!Array.isArray(v)) v=[]; let fromData=[...new Set(getExternal().map(x=>(x.name||'').trim()).filter(Boolean))]; fromData.forEach(n=>{ if(!v.some(x=>norm(x)===norm(n))) v.push(n); }); return v; }catch(e){ return []; } }
 function showExternalDrop(){ filterExternalNames(); }
@@ -899,28 +905,22 @@ async function pushToCloud(){
   if(_pushing){
     try{ localStorage.setItem('pendingPush','1'); }catch(e){}
     setSyncState('pending');
-    setTimeout(()=>{ if(cloudReady && !isPulling && !_pushing) pushToCloud(); }, 800);
     return;
   }
   if(!cloudReady || isPulling){
     try{ localStorage.setItem('pendingPush','1'); }catch(e){}
     setSyncState('pending');
-    setTimeout(()=>{ if(cloudReady && !isPulling) pushToCloud(); }, 1000);
+    setTimeout(()=>{ if(cloudReady && !isPulling && !_pushing) pushToCloud(); }, 1000);
     return;
   }
   _pushing=true; setSyncState('syncing');
   try{
-    try{
-      let {data:chk} = await SUPA.from('app_state').select('updated_at').eq('id',1).single();
-      if(chk && chk.updated_at && chk.updated_at !== (localStorage.getItem('cloud_updated_at')||'')){
-        await pullFromCloud(true);
-      }
-    }catch(e){}
     const dump = {work: JSON.parse(localStorage.getItem('work')||'{"branches":[]}'), effects: JSON.parse(localStorage.getItem('effects')||'[]'), apps: JSON.parse(localStorage.getItem('apps')||'[]'), trash: JSON.parse(localStorage.getItem('trash')||'[]'), appBranches: JSON.parse(localStorage.getItem('appBranches')||'[]'), appNames: JSON.parse(localStorage.getItem('appNames')||'[]'), appUsers: JSON.parse(localStorage.getItem('appUsers')||'[]'), externalEmps: getExternal(), externalNames: getExternalNames(), deletedIds: getDeletedIds(), deletedTrashIds: getDeletedTrashIds(), activityClearedAt: localStorage.getItem('activityClearedAt')||''};
     let nowIso=new Date().toISOString();
     let payload={id:1, data:dump, updated_at:nowIso};
     const {error} = await SUPA.from('app_state').upsert(payload, {onConflict:'id'});
     if(error) throw error;
+    _lastPushAt=Date.now();
     try{ localStorage.setItem('cloud_updated_at', nowIso); localStorage.removeItem('pendingPush'); }catch(e){}
     setSyncState('synced');
   }catch(e){ try{ localStorage.setItem('pendingPush','1'); }catch(e2){} setSyncState('pending'); }
@@ -929,11 +929,13 @@ async function pushToCloud(){
 }
 async function pullFromCloud(force){
   if(isPulling) return;
+  if(_pushing && !force) return;
   try{
     const {data:row, error} = await SUPA.from('app_state').select('data, updated_at').eq('id',1).single();
     if(error) { cloudReady = true; isPulling = false; return; }
     if(!force && cloudReady && row && row.updated_at && row.updated_at === (localStorage.getItem('cloud_updated_at')||'') && localStorage.getItem('cloud_updated_at')){
-      setSyncState(localStorage.getItem('pendingPush')==='1'?'pending':'synced');
+      if(localStorage.getItem('pendingPush')==='1'){ setTimeout(pushToCloud, 300); }
+      else setSyncState('synced');
       return;
     }
     if(row && row.data && row.data.work){
@@ -985,17 +987,17 @@ async function pullFromCloud(force){
   autoCloudBackup();
 }
 let _origSet = set;
-set = function(k,v){ const r = _origSet(k,v); if(cloudReady && !isViewer()){ setSyncState('syncing'); clearTimeout(pushTimer); pushTimer = setTimeout(pushToCloud, 300); } return r; };
+set = function(k,v){ const r = _origSet(k,v); if(cloudReady && !isViewer() && !isPulling){ setSyncState('syncing'); clearTimeout(pushTimer); pushTimer = setTimeout(pushToCloud, 300); } return r; };
 let _origSave = save;
-save = function(){ const r = _origSave(); if(cloudReady && !isViewer()){ setSyncState('syncing'); clearTimeout(pushTimer); pushTimer = setTimeout(pushToCloud, 300); } return r; };
+save = function(){ const r = _origSave(); if(cloudReady && !isViewer() && !isPulling){ setSyncState('syncing'); clearTimeout(pushTimer); pushTimer = setTimeout(pushToCloud, 300); } return r; };
 let _pullTimer = null;
-function schedulePull(){ clearTimeout(_pullTimer); _pullTimer = setTimeout(()=>{ if(navigator.onLine && !isPulling) pullFromCloud(); }, 300); }
+function schedulePull(){ clearTimeout(_pullTimer); _pullTimer = setTimeout(()=>{ if(navigator.onLine && !isPulling && !_pushing) pullFromCloud(); }, 300); }
 (async ()=>{
   if(await checkAuth()){
     await pullFromCloud(true);
-    try{ SUPA.channel('sync').on('postgres_changes',{event:'*',schema:'public',table:'app_state'},()=>{ schedulePull(); }).subscribe(); }catch(e){}
+    try{ SUPA.channel('sync').on('postgres_changes',{event:'*',schema:'public',table:'app_state'},()=>{ if(Date.now()-_lastPushAt < 2000) return; schedulePull(); }).subscribe(); }catch(e){}
     try{ SUPA.channel('activity').on('postgres_changes',{event:'INSERT',schema:'public',table:'activity_log'},(payload)=>{ if(canSeeActivity() && payload.new && payload.new.role!=='admin'){ let dot=$('activityDot'); if(dot) dot.classList.remove('hidden'); toast('🔔 '+payload.new.name+' دخل / عمل نشاط جديد'); } }).subscribe(); }catch(e){}
-    setInterval(()=>{ if(navigator.onLine && !isPulling && cloudReady) pullFromCloud(); }, 10000);
+    setInterval(()=>{ if(navigator.onLine && !isPulling && !_pushing && cloudReady) pullFromCloud(); }, 10000);
     setInterval(()=>{ if(navigator.onLine && !isPulling && !_pushing && cloudReady && localStorage.getItem('pendingPush')==='1'){ pushToCloud(); } }, 30000);
     document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && navigator.onLine) schedulePull(); });
     window.addEventListener('focus', ()=>{ if(navigator.onLine) schedulePull(); });
