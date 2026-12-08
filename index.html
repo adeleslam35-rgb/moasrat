@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v14 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v15 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;background:#eef0ff;padding:12px}button{font-family:inherit;cursor:pointer;transition:transform .15s,background .15s}button:active{transform:scale(.97)}.hidden{display:none!important}
 .top{display:flex;justify-content:space-between;align-items:center;direction:ltr}.date-btn,.menu{background:#fff;border:0;border-radius:16px;box-shadow:0 2px 6px #0001}.date-btn{padding:14px 16px;font-size:17px;font-weight:900;direction:rtl}.menu{width:50px;height:50px;font-size:24px;color:#2563eb}#datePicker{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .sync-status{position:fixed;top:48px;left:50%;transform:translateX(-50%);z-index:2000;font-size:12px;font-weight:900;padding:6px 10px;border-radius:999px;background:#dcfce7;color:#15803d;white-space:nowrap;box-shadow:0 2px 8px #0002;transition:opacity .3s}.sync-status.hide{opacity:0;pointer-events:none}.sync-status.pending{background:#fef3c7;color:#92400e}.sync-status.syncing{background:#dbeafe;color:#1d4ed8}.sync-status.offline{background:#fee2e2;color:#dc2626}
@@ -103,7 +103,7 @@ button,.mini,.emp-item{will-change:transform}
 <div id="appReport" class="hidden"><button class="back-btn" onclick="show('apps')">← رجوع</button><div class="form-title">تقرير الشهر 📊</div><div class="rep-tabs" id="reportTabs"></div><div class="report-head"><b>تقرير <span class="appsMonthLabel"></span></b><button class="report-print" onclick="printReport()">🖨️ طباعة التقرير</button></div><div id="reportList"></div></div>
 <script>
 const SUPA = supabase.createClient("https://udauosjovijmynmezxsf.supabase.co","sb_publishable_GVoB0inc0s45XgGWA1Uabg_r341ycov");
-let cloudReady=false, isPulling=false, pushTimer=null, empsShown=30, extOffset=0, _archiveAskedThisSession=false, _pushing=false, _syncHideTimer=null, _conflictShown={}, _lastPushAt=0, _syncLastShown=0;
+let cloudReady=false, isPulling=false, pushTimer=null, empsShown=30, extOffset=0, _archiveAskedThisSession=false, _pushing=false, _syncHideTimer=null, _conflictShown={}, _lastPushAt=0, _syncLastShown=0, _inPushPull=false;
 function setSyncState(s){ try{ let el=document.getElementById('syncStatus'); if(!el) return; clearTimeout(_syncHideTimer); if(s==='syncing' && Date.now()-_syncLastShown<4000 && el.innerText.includes('جاري')) return; _syncLastShown=Date.now(); el.className='sync-status '+(s==='pending'?'pending':s==='syncing'?'syncing':s==='offline'?'offline':''); el.innerText = s==='pending'?'● معلق - هيتبعت أول ما النت يرجع':s==='syncing'?'● جاري المزامنة...':s==='offline'?'● بدون اتصال':'● متزامن'; if(s==='synced'){ _syncHideTimer=setTimeout(()=>{ el.classList.add('hide'); }, 3000); } }catch(e){} }
 function _stableStr(o){ try{ if(o==null) return ''; if(typeof o!=='object') return String(o); if(Array.isArray(o)) return '['+o.map(_stableStr).join(',')+']'; return '{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+_stableStr(o[k])).join(',')+'}'; }catch(e){ return ''; } }
 function checkConflicts(localList, remoteList, label){
@@ -543,7 +543,7 @@ function isEffectOverlap(name, from, to, ignoreIdx){
     }
     return null;
   }catch(e){ return null; }
-  }
+                                                                                                                                                                                                                                                                                                                                                               }
   function showBalanceDrop(){filterBalanceNames()}
 function hideBalanceDrop(){setTimeout(()=>$('balanceDrop').classList.remove('show'),200)}
 function clearBalanceName(){$('balanceName').value='';$('clearBalanceBtn').classList.add('hidden');renderBalance();showBalanceDrop();$('balanceName').focus()}
@@ -930,8 +930,10 @@ async function pushToCloud(){
     setTimeout(()=>{ if(cloudReady && !isPulling && !_pushing) pushToCloud(); }, 1000);
     return;
   }
-  // v14: اسحب الجديد الأول وادمجه قبل ما تبعت، عشان متبعتش قديم وتمسح شغل حد تاني
+  // v15: اسحب وادمج قبل ما تبعت، من غير ما يرجع ينده push تاني ويلف
+  _inPushPull=true;
   try{ await pullFromCloud(true); }catch(e){}
+  _inPushPull=false;
   if(_pushing) return;
   _pushing=true; setSyncState('syncing');
   try{
@@ -965,16 +967,13 @@ async function pullFromCloud(force){
       try{ localStorage.setItem('deletedIds', JSON.stringify(allDeleted)); }catch(e){}
       let allDeletedTrash=[...new Set([...getDeletedTrashIds(), ...(remote.deletedTrashIds||[])])];
       try{ localStorage.setItem('deletedTrashIds', JSON.stringify(allDeletedTrash)); }catch(e){}
-      // v13: لو الفرع / الموظف / فرع التطبيق موجود في Supabase يبقى مش محذوف، امسح حذفه القديم
+      // v15: الفينش - متشيلش حذف المؤثر / التطبيق / الخارجي لو لسه في السحابة، لأن الحذف لسه موصلش للسحابة. دي كانت بترجع المحذوف تاني
       try{
         (remote.work?.branches||[]).forEach(b=>{
           removeDeletedId('branch:'+norm(b.name));
           (b.emps||[]).forEach(e=>{ if(e.id!=null) removeDeletedId('emp:'+String(e.id)); });
         });
         (remote.appBranches||[]).forEach(b=>{ removeDeletedId('appBranch:'+norm(b)); });
-        (remote.effects||[]).forEach(x=>{ if(x.uid) removeDeletedId(x.uid); });
-        (remote.apps||[]).forEach(x=>{ if(x.uid) removeDeletedId(x.uid); });
-        (remote.externalEmps||[]).forEach(x=>{ if(x.uid) removeDeletedId(x.uid); });
       }catch(e){}
       let clearedAt=Math.max(+localStorage.getItem('activityClearedAt')||0, +remote.activityClearedAt||0);
       if(clearedAt) try{ localStorage.setItem('activityClearedAt', String(clearedAt)); }catch(e){}
@@ -1012,7 +1011,7 @@ async function pullFromCloud(force){
           renderActivity();
         }
       }catch(e){}
-      if(localStorage.getItem('pendingPush')==='1'){ try{ localStorage.removeItem('pendingPush'); }catch(e){} setTimeout(pushToCloud, 500); }
+      if(!_inPushPull && localStorage.getItem('pendingPush')==='1'){ try{ localStorage.removeItem('pendingPush'); }catch(e){} setTimeout(pushToCloud, 500); }
     }
   }catch(e){ isPulling = false; setSyncState('pending'); }
   cloudReady = true;
@@ -1025,9 +1024,26 @@ let _origSave = save;
 save = function(){ const r = _origSave(); if(cloudReady && !isViewer() && !isPulling){ setSyncState('syncing'); clearTimeout(pushTimer); pushTimer = setTimeout(pushToCloud, 300); } return r; };
 let _pullTimer = null;
 function schedulePull(){ clearTimeout(_pullTimer); _pullTimer = setTimeout(()=>{ if(navigator.onLine && !isPulling && !_pushing) pullFromCloud(); }, 300); }
+// v15: تحديث تلقائي - لو السيرفر فيه نسخة أجدد، امسح الكاش القديم وهات الجديد لوحدك، من غير ما تمسح بيانات المتصفح
+let _verCheckDone=false;
+async function checkAppVersion(){
+  if(_verCheckDone) return; _verCheckDone=true;
+  try{
+    let r=await fetch('./index.html?v='+Date.now(), {cache:'no-store'});
+    let txt=await r.text();
+    let m=txt.match(/APP_VERSION=(v[0-9.]+)/);
+    if(m && m[1] && m[1]!=='v15'){
+      try{ if('caches' in window){ let ks=await caches.keys(); for(let k of ks) await caches.delete(k); } }catch(e){}
+      try{ if('serviceWorker' in navigator){ let regs=await navigator.serviceWorker.getRegistrations(); for(let reg of regs) await reg.unregister(); } }catch(e){}
+      setTimeout(()=>location.reload(true), 300);
+    }
+  }catch(e){}
+}
 (async ()=>{
   if(await checkAuth()){
     await pullFromCloud(true);
+    checkAppVersion();
+    setInterval(checkAppVersion, 30000);
     try{ SUPA.channel('sync').on('postgres_changes',{event:'*',schema:'public',table:'app_state'},()=>{ if(Date.now()-_lastPushAt < 5000) return; schedulePull(); }).subscribe(); }catch(e){}
     try{ SUPA.channel('activity').on('postgres_changes',{event:'INSERT',schema:'public',table:'activity_log'},(payload)=>{ if(canSeeActivity() && payload.new && payload.new.role!=='admin'){ let dot=$('activityDot'); if(dot) dot.classList.remove('hidden'); toast('🔔 '+payload.new.name+' دخل / عمل نشاط جديد'); } }).subscribe(); }catch(e){}
     setInterval(()=>{ if(navigator.onLine && !isPulling && !_pushing && cloudReady) pullFromCloud(); }, 30000);
