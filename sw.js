@@ -1,9 +1,16 @@
-// APP_VERSION=v10 - غيّر الرقم هنا وفي <!-- APP_VERSION=v10 --> في index.html مع بعض
-const CACHE = 'moasrat-v10';
-const PRECACHE = ['./', './index.html', './manifest.json'];
+// APP_VERSION=v13 - غيّر الرقم هنا وفي <!-- APP_VERSION=v13 --> في index.html مع بعض
+const CACHE = 'moasrat-v13';
+const PRECACHE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE)).catch(()=>{}));
+  // v13: كل ملف لوحده، لو ملف ناقص الباقي يتحفظ عادي
+  e.waitUntil(
+    caches.open(CACHE).then(async (c) => {
+      for (const url of PRECACHE) {
+        try { await c.add(url); } catch (err) {}
+      }
+    }).catch(()=>{})
+  );
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(
