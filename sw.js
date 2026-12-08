@@ -1,5 +1,9 @@
-const CACHE = 'moasrat-v1';
-self.addEventListener('install', (e) => { self.skipWaiting(); });
+const CACHE = 'moasrat-v2';
+const PRECACHE = ['./', './index.html', './manifest.json'];
+self.addEventListener('install', (e) => {
+  self.skipWaiting();
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE)).catch(()=>{}));
+});
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then(keys => Promise.all(
@@ -10,7 +14,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/') {
-    e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+    e.respondWith(fetch(e.request).catch(() => caches.match(e.request)).then(res => res || caches.match('./index.html')));
     return;
   }
   e.respondWith(
