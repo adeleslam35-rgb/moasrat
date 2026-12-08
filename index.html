@@ -1,6 +1,7 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v8 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;background:#eef0ff;padding:12px}button{font-family:inherit;cursor:pointer;transition:transform .15s,background .15s}button:active{transform:scale(.97)}.hidden{display:none!important}
 .top{display:flex;justify-content:space-between;align-items:center;direction:ltr}.date-btn,.menu{background:#fff;border:0;border-radius:16px;box-shadow:0 2px 6px #0001}.date-btn{padding:14px 16px;font-size:17px;font-weight:900;direction:rtl}.menu{width:50px;height:50px;font-size:24px;color:#2563eb}#datePicker{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.sync-status{position:fixed;top:48px;left:50%;transform:translateX(-50%);z-index:2000;font-size:12px;font-weight:900;padding:6px 10px;border-radius:999px;background:#dcfce7;color:#15803d;white-space:nowrap;box-shadow:0 2px 8px #0002;transition:opacity .3s}.sync-status.hide{opacity:0;pointer-events:none}.sync-status.pending{background:#fef3c7;color:#92400e}.sync-status.syncing{background:#dbeafe;color:#1d4ed8}.sync-status.offline{background:#fee2e2;color:#dc2626}
 .card{position:relative;overflow:hidden;border-radius:22px;color:#fff;text-align:center;margin-top:14px;min-height:210px;display:flex;flex-direction:column;justify-content:center;padding:28px 12px}.card:active{transform:scale(.98)}.card h2{font-size:30px;margin:0}.card p{margin:28px 0 0;font-size:19px;font-weight:800}.card span{display:block;margin-top:10px;font-size:14px}.purple{background:linear-gradient(90deg,#9a7cf0,#c05cd6 55%,#ef5a94)}.blue{background:linear-gradient(90deg,#1d3fd8,#2663f0 60%,#2f7bff)}
 .page-full:not(.hidden){display:block;min-height:calc(100vh - 24px)}.back-btn{background:#1d4ed8;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-size:16px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;width:fit-content;flex-shrink:0}
 .hero,.apps-hero{position:relative;overflow:hidden;border-radius:22px;color:#fff;text-align:center;padding:28px 12px;margin-top:12px}.hero{padding:48px 12px}.hero h2,.apps-hero h2{font-size:28px;margin:0}.apps-hero{background:linear-gradient(90deg,#1d4ed8,#2563eb)}.apps-hero p{margin:16px 0 0;font-size:19px;font-weight:800}.apps-hero span{display:block;margin-top:8px;font-size:13px}
@@ -56,6 +57,7 @@ body.dark{background:#0f172a}.dark .card,.dark .mini,.dark .white,.dark .form-ca
 button,.mini,.emp-item{will-change:transform}
 </style></head><body>
 <div id="printArea"></div>
+<div id="syncStatus" class="sync-status hide">● متزامن</div>
 <div id="offlineOverlay" class="offline-overlay hidden"><div class="offline-card"><div class="o-ico">📶</div><h2>لا يوجد اتصال</h2><p>تحقق من اتصالك بالإنترنت<br>هنفتح لوحدنا أول ما النت يرجع</p><div class="offline-dots"><span></span><span></span><span></span></div><div class="o-wifi">جارى المحاولة تلقائياً...</div></div></div>
 <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
 <div class="side-menu" id="sideMenu">
@@ -76,6 +78,7 @@ button,.mini,.emp-item{will-change:transform}
   <button class="m-item" id="activityBtn" onclick="goMenu('activityPage')" style="position:relative"><span>📜</span> سجل النشاط <span id="activityDot" class="notif-dot hidden"></span></button>
   <button class="m-item" onclick="goMenu('trash')"><span>🗑️</span> سلة المهملات <span id="trashCount" style="margin-right:auto;background:#fef2f2;color:#dc2626;border-radius:999px;padding:2px 9px;font-size:13px"></span></button>
   <button class="m-item" onclick="toggleDark()"><span>🌙</span> الوضع الليلي</button>
+  <button class="m-item" id="logoutBtn" onclick="doLogout()"><span>🚪</span> تسجيل خروج</button>
   <div style="border-top:1px solid #eef2ff;margin-top:14px;padding-top:6px"><button class="m-item" id="exportBtn" onclick="exportBackup()"><span>💾</span> تصدير نسخة احتياطية</button><button class="m-item" id="importBtn" onclick="document.getElementById('importFile').click()"><span>📥</span> استيراد نسخة احتياطية</button><button class="m-item" id="backup2Btn" onclick="showBackup2()"><span>🛡️</span> النسخة الاحتياطية 2</button><input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importBackup(event)"></div>
 </div>
 <div id="home"><div class="top"><button class="date-btn" onclick="openCalendar()">اليوم: <span id="todayText"></span></button><button class="menu" onclick="openMenu()">☰</button></div><input type="date" id="datePicker" onchange="changeDate(this.value)"><div class="card purple" onclick="show('moasrat')"><h2>المؤثرات</h2><p>مؤثرات الموظفين</p><span id="homeYearText"></span></div><div class="card blue" onclick="show('apps')"><h2>التطبيقات</h2><p id="monthText"></p><span id="periodText"></span></div><div class="card" style="background:linear-gradient(90deg,#059669,#10b981 60%,#34d399)" onclick="show('externalEmps')"><h2>موظفين المواقع الخارجية</h2><p>تسجيل موظفين المواقع الخارجية</p></div></div>
@@ -100,7 +103,21 @@ button,.mini,.emp-item{will-change:transform}
 <div id="appReport" class="hidden"><button class="back-btn" onclick="show('apps')">← رجوع</button><div class="form-title">تقرير الشهر 📊</div><div class="rep-tabs" id="reportTabs"></div><div class="report-head"><b>تقرير <span class="appsMonthLabel"></span></b><button class="report-print" onclick="printReport()">🖨️ طباعة التقرير</button></div><div id="reportList"></div></div>
 <script>
 const SUPA = supabase.createClient("https://udauosjovijmynmezxsf.supabase.co","sb_publishable_GVoB0inc0s45XgGWA1Uabg_r341ycov");
-let cloudReady=false, isPulling=false, pushTimer=null, empsShown=30, extOffset=0, _archiveAskedThisSession=false;
+let cloudReady=false, isPulling=false, pushTimer=null, empsShown=30, extOffset=0, _archiveAskedThisSession=false, _pushing=false, _syncHideTimer=null, _conflictShown={};
+function setSyncState(s){ try{ let el=document.getElementById('syncStatus'); if(!el) return; clearTimeout(_syncHideTimer); el.className='sync-status '+(s==='pending'?'pending':s==='syncing'?'syncing':s==='offline'?'offline':''); el.innerText = s==='pending'?'● معلق - هيتبعت أول ما النت يرجع':s==='syncing'?'● جاري المزامنة...':s==='offline'?'● بدون اتصال':'● متزامن'; if(s==='synced'){ _syncHideTimer=setTimeout(()=>{ el.classList.add('hide'); }, 3000); } }catch(e){} }
+function checkConflicts(localList, remoteList, label){
+  try{
+    (remoteList||[]).forEach(r=>{
+      if(!r.uid) return;
+      let l=(localList||[]).find(x=>x.uid===r.uid);
+      if(!l) return;
+      if(Math.abs((r.updatedAt||0)-(l.updatedAt||0)) < 60000 && JSON.stringify(r)!==JSON.stringify(l) && !_conflictShown[r.uid]){
+        _conflictShown[r.uid]=1;
+        toast('⚠️ '+label+' "'+(r.name||'')+'" اتعدل من حد تاني في نفس الدقيقة - راجع قبل ما تحفظ');
+      }
+    });
+  }catch(e){}
+}
 function makeId(){ return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8); }
 function makeSalt(){ return Math.random().toString(36).slice(2,10)+Date.now().toString(36); }
 function normId(v){ let s=String(v==null?'':v).trim().replace(/^0+(?=\d)/,''); return s===''?'':s; }
@@ -111,15 +128,16 @@ function addDeletedId(id){ if(!id) return; try{ let l=getDeletedIds(); let k=Str
 function removeDeletedId(id){ if(!id) return; try{ let l=getDeletedIds().filter(x=>String(x)!==String(id)); localStorage.setItem('deletedIds', JSON.stringify(l)); }catch(e){} }
 function isDeletedId(id){ return id && getDeletedIds().includes(String(id)); }
 function getDeletedTrashIds(){ try{ let v=JSON.parse(localStorage.getItem('deletedTrashIds')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
-function addDeletedTrashId(id){ if(!id) return; try{ let l=getDeletedTrashIds(); let k=String(id); if(!l.includes(k)){ l.push(k); if(l.length>5000) l=l.slice(-5000); localStorage.setItem('deletedTrashIds', JSON.stringify(l)); } }catch(e){} try{ if(typeof cloudReady!=='undefined'&&cloudReady&&typeof pushToCloud==='function'){ clearTimeout(pushTimer); pushTimer=setTimeout(pushToCloud,800); } }catch(e){} }
+function addDeletedTrashId(id){ if(!id) return; try{ let l=getDeletedTrashIds(); let k=String(id); if(!l.includes(k)){ l.push(k); if(l.length>5000) l=l.slice(-5000); localStorage.setItem('deletedTrashIds', JSON.stringify(l)); } }catch(e){} }
 function dedupeExternal(list){ let seen=new Set(), out=[]; (list||[]).forEach(x=>{ let k=x.uid?('u:'+x.uid):('n:'+(typeof norm==='function'?norm(x.name):String(x.name||'').trim().toLowerCase())+'|'+(typeof toISO==='function'?toISO(x.date||''):String(x.date||''))); if(seen.has(k)) return; seen.add(k); out.push(x); }); return out; }
 let idleTimer=null, idleSetupDone=false;
-function resetIdleTimer(){ try{ clearTimeout(idleTimer); idleTimer=setTimeout(()=>{ try{ doLogout(); }catch(e){ location.reload(); } }, 120000); }catch(e){} }
+function resetIdleTimer(){ try{ clearTimeout(idleTimer); idleTimer=setTimeout(()=>{ try{ doLogout(); }catch(e){ location.reload(); } }, 600000); }catch(e){} }
 function setupIdle(){ if(idleSetupDone) return; idleSetupDone=true; ['mousemove','keydown','touchstart','click','scroll','wheel','pointerdown'].forEach(ev=>{ document.addEventListener(ev, resetIdleTimer, {passive:true}); }); document.addEventListener('visibilitychange', ()=>{ resetIdleTimer(); }); window.addEventListener('pagehide', ()=>{ try{ localStorage.setItem('leftAt', String(Date.now())); }catch(e){} }); resetIdleTimer(); }
 function ensureIds(){ let ch=false; let eff=arr(get('effects',[])); eff.forEach(x=>{ if(!x.uid){ x.uid=makeId(); ch=true; } if(!x.updatedAt){ x.updatedAt=Date.now(); ch=true; } }); if(ch) set('effects',eff); let apps=arr(get('apps',[])); apps.forEach(x=>{ if(!x.uid){ x.uid=makeId(); ch=true; } if(!x.updatedAt){ x.updatedAt=Date.now(); ch=true; } }); if(ch) set('apps',apps); let ext=getExternal(); let ch2=false; ext.forEach(x=>{ if(!x.uid){ x.uid=makeId(); ch2=true; } if(!x.updatedAt){ x.updatedAt=Date.now(); ch2=true; } }); if(ch2) set('externalEmps',dedupeExternal(ext)); }
 function isAdmin(){ try{ return localStorage.getItem('currentRole')==='admin'; }catch(e){ return false; } }
 function isViewer(){ try{ return localStorage.getItem('currentRole')==='viewer'; }catch(e){ return false; } }
 function canEdit(){ try{ let r=localStorage.getItem('currentRole'); return r==='admin'||r==='manager'||r==='supervisor'; }catch(e){ return false; } }
+function canBackup(){ try{ let r=localStorage.getItem('currentRole'); return r==='admin'||r==='manager'; }catch(e){ return false; } }
 function canSeeActivity(){ try{ let r=localStorage.getItem('currentRole'); return r==='admin'||r==='manager'; }catch(e){ return false; } }
 function roleLabel(r){ if(r==='admin') return 'أدمن'; if(r==='manager') return 'مدير'; if(r==='supervisor') return 'مشرف'; if(r==='viewer') return 'عرض فقط'; return r||''; }
 function currentUserName(){ try{ return JSON.parse(localStorage.getItem('currentUser')||'{}').name || ''; }catch(e){ return ''; } }
@@ -150,11 +168,11 @@ if(localStorage.getItem('darkMode')==='1') document.body.classList.add('dark');
 function checkLock(){ try{ let a=JSON.parse(localStorage.getItem('loginLock')||'{}'); let b=JSON.parse(localStorage.getItem('loginLock2')||'{}'); let until=Math.max(a.until||0,b.until||0); if(until && Date.now()<until) return Math.ceil((until-Date.now())/60000); return 0; }catch(e){ return 0; } }
 function bumpLock(){ try{ let l=JSON.parse(localStorage.getItem('loginLock')||'{"count":0}'); l.count=(l.count||0)+1; if(l.count>=3){ l.until=Date.now()+5*60*1000; l.count=0; } let s=JSON.stringify(l); localStorage.setItem('loginLock', s); try{ localStorage.setItem('loginLock2', s); }catch(e){} try{ sessionStorage.setItem('loginLockS', s); }catch(e){} }catch(e){} }
 function resetLock(){ try{ localStorage.removeItem('loginLock'); localStorage.removeItem('loginLock2'); }catch(e){} try{ sessionStorage.removeItem('loginLockS'); }catch(e){} }
-function showOffline(){ let o=document.getElementById('offlineOverlay'); if(o) o.classList.remove('hidden'); }
+function showOffline(){ let o=document.getElementById('offlineOverlay'); if(o) o.classList.remove('hidden'); setSyncState('offline'); }
 function hideOffline(){ let o=document.getElementById('offlineOverlay'); if(o) o.classList.add('hidden'); }
 function checkNet(){ if(!navigator.onLine){ showOffline(); return false; } hideOffline(); return true; }
 async function checkAuth(){
-  try{ let leftAt=+localStorage.getItem('leftAt')||0; if(leftAt && Date.now()-leftAt>120000){ try{ localStorage.removeItem('currentUser'); localStorage.removeItem('currentRole'); }catch(e){} } }catch(e){}
+  try{ let leftAt=+localStorage.getItem('leftAt')||0; if(leftAt && Date.now()-leftAt>600000){ try{ localStorage.removeItem('currentUser'); localStorage.removeItem('currentRole'); }catch(e){} } }catch(e){}
   try{ localStorage.removeItem('leftAt'); }catch(e){}
   const {data} = await SUPA.auth.getSession();
   if(data.session){
@@ -246,9 +264,9 @@ function addToTrash(tp,dat,txt,silent){let t=cleanupTrash();let it={};it.id=Date
 cleanupTrash(); ensureIds();
 function buildFullDump(){ return {v:1,exportedAt:new Date().toISOString(),work:data,effects:get('effects',[]),apps:get('apps',[]),trash:get('trash',[]),appBranches:get('appBranches',[]),appNames:get('appNames',[]),appUsers:getAppUsers(),deletedIds:getDeletedIds(),deletedTrashIds:getDeletedTrashIds(),activityClearedAt:localStorage.getItem('activityClearedAt')||'',externalEmps:getExternal(),externalNames:getExternalNames(),activityLog:getActivity()}; }
 function restoreFullDump(d){ if(!d||typeof d!=='object') return false; if(d.work)set('work',d.work); if(Array.isArray(d.effects))set('effects',d.effects); if(Array.isArray(d.apps))set('apps',d.apps); if(Array.isArray(d.trash))set('trash',d.trash); if(Array.isArray(d.appBranches))set('appBranches',d.appBranches); if(Array.isArray(d.appNames))set('appNames',d.appNames); if(Array.isArray(d.appUsers))set('appUsers',d.appUsers); if(Array.isArray(d.activityLog))set('activityLog',d.activityLog); if(Array.isArray(d.deletedIds))try{localStorage.setItem('deletedIds',JSON.stringify(d.deletedIds))}catch(e){} if(Array.isArray(d.deletedTrashIds))try{localStorage.setItem('deletedTrashIds',JSON.stringify(d.deletedTrashIds))}catch(e){} if(Array.isArray(d.externalEmps))set('externalEmps',dedupeExternal(d.externalEmps)); if(Array.isArray(d.externalNames))set('externalNames',d.externalNames); data=get('work',{branches:[]}); ensureIds(); render(); return true; }
-async function autoCloudBackup(){ try{ if(!isAdmin()) return; let last=localStorage.getItem('lastCloudBackup')||''; let today=cairoToday(); if(last===today) return; let dump=buildFullDump(); await SUPA.from('app_state').upsert({id:3, data:dump, updated_at:new Date().toISOString()}, {onConflict:'id'}); localStorage.setItem('lastCloudBackup', today); }catch(e){} }
+async function autoCloudBackup(){ try{ if(!canBackup()) return; let last=localStorage.getItem('lastCloudBackup')||''; let today=cairoToday(); if(last===today) return; let dump=buildFullDump(); await SUPA.from('app_state').upsert({id:2, data:dump, updated_at:new Date().toISOString()}, {onConflict:'id'}); localStorage.setItem('lastCloudBackup', today); }catch(e){} }
 async function showBackup2(){
-  if(!isAdmin()) return toast('النسخة الاحتياطية للأدمن بس');
+  if(!canBackup()) return toast('النسخة الاحتياطية للأدمن والمدير بس');
   closeMenu();
   try{
     let {data:row, error} = await SUPA.from('app_state').select('data, updated_at').eq('id',2).single();
@@ -261,7 +279,7 @@ async function showBackup2(){
   }catch(e){ popupOk('حصل خطأ','مش قادر أوصل للنسخة','⚠️'); }
 }
 async function restoreBackup2(){
-  if(!isAdmin()) return toast('النسخة الاحتياطية للأدمن بس');
+  if(!canBackup()) return toast('النسخة الاحتياطية للأدمن والمدير بس');
   popupConfirm('استرجاع النسخة 2','هترجع كل الداتا للنسخة الاحتياطية ؟\nالداتا الحالية هتتبدل كلها',async ok=>{
     if(!ok) return;
     try{
@@ -274,7 +292,7 @@ async function restoreBackup2(){
   });
 }
 async function deleteBackup2(){
-  if(!isAdmin()) return toast('النسخة الاحتياطية للأدمن بس');
+  if(!canBackup()) return toast('النسخة الاحتياطية للأدمن والمدير بس');
   popupConfirm('مسح النسخة 2','هتمسح النسخة الاحتياطية 2 نهائي من Supabase ؟',async ok=>{
     if(!ok) return;
     try{ await SUPA.from('app_state').delete().eq('id',2); toast('تم مسح النسخة 2 - هتتعمل تاني بكرة لوحدها'); }catch(e){ toast('فشل المسح'); }
@@ -402,22 +420,17 @@ function goToday(){selectedDate=cairoToday();try{localStorage.setItem('selectedD
 function openMenu(){ $('sideMenu').classList.add('open'); $('menuOverlay').classList.add('show'); updateWhoBox(); }
 function closeMenu(){ $('sideMenu').classList.remove('open'); $('menuOverlay').classList.remove('show'); }
 function goMenu(id){ closeMenu(); show(id); }
-function updateWhoBox(){ try{ let b=$('whoBox'); if(!b) return; if(isAdmin()) b.innerText='أدمن: '+currentUserName(); else b.innerText=roleLabel(localStorage.getItem('currentRole'))+' : '+currentUserName(); document.body.classList.toggle('view-only', isViewer()); let ub=$('usersBtn'); if(ub) ub.style.display = isAdmin() ? 'flex' : 'none'; let ap=$('adminPassBtn'); if(ap) ap.style.display = isAdmin() ? 'flex' : 'none'; let ab=$('activityBtn'); if(ab) ab.style.display = canSeeActivity() ? 'flex' : 'none'; let eb=$('exportBtn'); if(eb) eb.style.display = isAdmin() ? 'flex' : 'none'; let ib=$('importBtn'); if(ib) ib.style.display = isAdmin() ? 'flex' : 'none'; let b2=$('backup2Btn'); if(b2) b2.style.display = isAdmin() ? 'flex' : 'none'; }catch(e){} }
+function updateWhoBox(){ try{ let b=$('whoBox'); if(!b) return; if(isAdmin()) b.innerText='أدمن: '+currentUserName(); else b.innerText=roleLabel(localStorage.getItem('currentRole'))+' : '+currentUserName(); document.body.classList.toggle('view-only', isViewer()); let ub=$('usersBtn'); if(ub) ub.style.display = isAdmin() ? 'flex' : 'none'; let ap=$('adminPassBtn'); if(ap) ap.style.display = isAdmin() ? 'flex' : 'none'; let ab=$('activityBtn'); if(ab) ab.style.display = canSeeActivity() ? 'flex' : 'none'; let eb=$('exportBtn'); if(eb) eb.style.display = isAdmin() ? 'flex' : 'none'; let ib=$('importBtn'); if(ib) ib.style.display = isAdmin() ? 'flex' : 'none'; let b2=$('backup2Btn'); if(b2) b2.style.display = canBackup() ? 'flex' : 'none'; let lo=$('logoutBtn'); if(lo) lo.innerHTML='<span>🚪</span> تسجيل خروج ('+currentUserName()+')'; }catch(e){} }
 function goYear(y){let cur=cairoYear();yearNum=Math.max(cur-1,Math.min(cur,y));updateDates();let b=$('prevYearBtn');if(b){let dis=yearNum<=cur-1;b.disabled=dis;b.style.opacity=dis?'0.4':'1';b.style.pointerEvents=dis?'none':'auto'}renderYear()}
 function saveLastPage(id){ try{ if(id) localStorage.setItem('lastPage', id); }catch(e){} }
 window.addEventListener('online', ()=>{
-  hideOffline();
+  hideOffline(); setSyncState('syncing');
   toast('تم الاتصال');
   try{ if(localStorage.getItem('pendingPush')==='1'){ localStorage.removeItem('pendingPush'); pushToCloud(); } }catch(e){}
   try{ let last=localStorage.getItem('lastPage')||'home'; if(document.getElementById('home')) show(last); }catch(e){}
   try{ pullFromCloud(); }catch(e){}
 });
 window.addEventListener('offline', ()=>{ showOffline(); });
-setInterval(()=>{
-  if(document.hidden) return;
-  if(!navigator.onLine){ showOffline(); return; }
-  fetch('https://www.google.com/favicon.ico',{mode:'no-cors',cache:'no-store'}).then(()=>{ hideOffline(); }).catch(()=>{ showOffline(); });
-}, 15000);
   function resetTasgeel(){try{$('tName').value='';$('tId').value='';$('tBranch').value='';$('tStatus').value='راحة';$('tFrom').value='';$('tTo').value='';$('tNotes').value='';$('daysCount').innerText='-';$('nameDrop').classList.remove('show')}catch(e){}}
 function show(id){try{saveLastPage(id);['home','moasrat','yearPage','yearEmpDetail','tasgeel','forou','branchDetail','empDetail','employees','sagel','apps','appAdd','appToday','appBalance','appReport','trash','usersPage','activityPage','externalEmps'].forEach(x=>{let el=$(x);if(el)el.classList.toggle('hidden',x!==id)});if(id==='tasgeel')resetTasgeel();if(id==='usersPage'&&!isAdmin()){ toast('صفحة المستخدمين للأدمن بس'); show('home'); return; }if(id==='usersPage')renderUsers();if(id==='activityPage'&&!canSeeActivity()){ toast('سجل النشاط للأدمن والمدير بس'); show('home'); return; }if(id==='activityPage'){ try{ let dot=$('activityDot'); if(dot) dot.classList.add('hidden'); }catch(e){} renderActivity(); }if(id==='appAdd'&&$('appDate'))$('appDate').value=selectedDate;render()}catch(e){}}
 let save=()=>set('work',data),allEmps=()=>data.branches.flatMap((br,bi)=>(br.emps||[]).map((e,ei)=>({name:e.name,id:e.id,branch:br.name,bi,ei}))).sort((a,b)=>(parseInt(normId(a.id))||999999)-(parseInt(normId(b.id))||999999));
@@ -442,7 +455,7 @@ function exportActivityCSV(){
   setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); },1000);
   toast('تم تصدير السجل');
 }
-function clearActivity(){ if(!isAdmin()) return toast('مسح السجل للأدمن بس'); popupConfirm('مسح السجل','هتمسح سجل النشاط كله ؟ هنحفظ نسخة احتياطية الأول',async ok=>{ if(!ok) return; try{ localStorage.setItem('activityLogBackup', JSON.stringify(getActivity())); }catch(e){} let clearAt=Date.now(); try{ localStorage.setItem('activityClearedAt', String(clearAt)); }catch(e){} set('activityLog',[]); try{ await SUPA.from('activity_log').delete().neq('id',0); }catch(e){} try{ let {data:row}=await SUPA.from('app_state').select('data').eq('id',1).single(); if(row&&row.data){ row.data.activityLog=[]; row.data.activityClearedAt=clearAt; let payload={id:1,data:row.data, updated_at:new Date().toISOString()}; await SUPA.from('app_state').upsert(payload,{onConflict:'id'}); } }catch(e){} renderActivity(); toast('تم مسح السجل نهائي - مش هيرجع تاني'); }); }
+function clearActivity(){ if(!isAdmin()) return toast('مسح السجل للأدمن بس'); popupConfirm('مسح السجل','هتمسح سجل النشاط كله ؟ هنحفظ نسخة احتياطية الأول',async ok=>{ if(!ok) return; try{ localStorage.setItem('activityLogBackup', JSON.stringify(getActivity())); }catch(e){} let clearAt=Date.now(); try{ localStorage.setItem('activityClearedAt', String(clearAt)); }catch(e){} try{ localStorage.setItem('activityLog', JSON.stringify([])); }catch(e){} try{ await SUPA.from('activity_log').delete().neq('id',0); }catch(e){} renderActivity(); toast('تم مسح السجل نهائي - مش هيرجع تاني'); }); }
   function renderBranchEmps(){try{let list=[...(data.branches[currentBranch].emps||[])].map((e,j)=>({...e,_j:j})).sort((a,b)=>(parseInt(normId(a.id))||999999)-(parseInt(normId(b.id))||999999));$('branchEmpsList').innerHTML=list.map(e=>`<div class="emp-item" onclick="openEmp(${currentBranch},${e._j},'branchDetail')"><div><b>👤 ${esc(e.name)}</b><small>ID: ${esc(e.id)}</small></div><span>‹</span></div>`).join('')||'<div class="white">لا يوجد موظفين في الفرع ده</div>'}catch(e){}}
 function addEmpToBranch(){
   if(!canEdit()) return toast('حسابك عرض فقط');
@@ -516,7 +529,7 @@ function getBalanceData(){let n=$('balanceName')?$('balanceName').value.trim():'
 function renderBalance(){try{let d=getBalanceData();if(!d||!$('balanceList'))return;if(!d.n){$('balanceList').innerHTML='<div class="white">اختار اسم الموظف من فوق 👆</div>';return}let{n,list}=d;if(!list.length){$('balanceList').innerHTML='<div class="white">لا يوجد تطبيقات للموظف في الفترة دي</div>';return}let by={};list.forEach(a=>{let b=a.branch||'بدون فرع';if(!by[b])by[b]=new Set();by[b].add(toISO(a.date))});let total=new Set(list.map(a=>toISO(a.date))).size;$('balanceList').innerHTML=`<div class="bal-head"><b>👤 ${esc(n)}</b><button class="bal-print" onclick="printBalance()">🖨️ طباعة</button></div><div class="bal-table"><div class="bal-table-head"><span>الاسم</span><span>الفرع</span><span>التاريخ</span></div>${list.map(a=>`<div class="bal-row"><span>${esc(a.name)}</span><span class="br"><b>🏢 ${esc(a.branch||'')}</b>${a.notes?`<small>✏️ ${esc(a.notes)}</small>`:''}</span><span>📅 ${esc(toISO(a.date))}</span></div>`).join('')}</div><div class="bal-total-green"><b>الإجمالي (أيام مختلفة)</b><span>${total} يوم</span></div>${Object.keys(by).map(b=>`<div class="bal-branch"><b>🏢 ${esc(b)}</b><span>${by[b].size} يوم</span></div>`).join('')}`}catch(e){}}
 function printBalance(){let d=getBalanceData();if(!d||!d.list.length)return toast('اختار موظف عنده تطبيقات الأول');let{n,list,p}=d,by={};list.forEach(a=>{let b=a.branch||'بدون فرع';if(!by[b])by[b]=new Set();by[b].add(toISO(a.date))});let total=new Set(list.map(a=>toISO(a.date))).size;printDoc({title:'رصيد التطبيق',sub:'👤 '+n,badge:'رصيد التطبيق',info1:p.monthName,info2:p.short,head:['الاسم','الفرع','التاريخ','ملاحظات'],rows:list.map(a=>[a.name,a.branch||'',fmt(toISO(a.date)),a.notes||'-']),total:['الإجمالي (أيام مختلفة)',total+' يوم'],subs:Object.keys(by).map(b=>[ '🏢 '+b, by[b].size+' يوم'])})}
 function calcDays(){let a=$('tFrom').value,b=$('tTo').value;if(!a||!b){$('daysCount').innerText='-';return 1}if(b<a){$('daysCount').innerText='⚠️ من بعد إلى';return 1}let d=Math.round((new Date(b)-new Date(a))/864e5)+1;$('daysCount').innerText=d>0?d:'-';return d>0?d:1}
-function saveTasgeel(){if(!canEdit())return toast('حسابك عرض فقط');try{$('nameDrop').classList.remove('show');autoFill();let n=$('tName').value.trim();if(!n)return popupOk('اكتب الاسم','اكتب اسم الموظف الأول','⚠️');let emp=allEmps().find(e=>norm(e.name)===norm(n))||allEmps().find(e=>norm(e.name).includes(norm(n))||norm(n).includes(norm(e.name)));if(emp){ n=emp.name; $('tName').value=n; $('tId').value=emp.id; $('tBranch').value=emp.branch; }let br=$('tBranch').value||(emp?emp.branch:'');if(emp&&!$('tId').value)$('tId').value=emp.id;if(!br)return popupOk('اختر الفرع','الموظف ده مش موجود في أي فرع','⚠️');let st=$('tStatus').value||'راحة',notes=$('tNotes').value.trim();let from=$('tFrom').value,to=$('tTo').value||from;if(from&&to&&to<from)return popupOk('التاريخ غلط','تاريخ النهاية قبل البداية - اظبط التواريخ','⚠️');let days=1;if(from&&to){days=Math.round((new Date(to)-new Date(from))/864e5)+1;if(!(days>0))days=1}let effArr=arr(get('effects',[]));if(effArr.some(x=>norm(x.name)===norm(emp?emp.name:n)&&x.status===st&&String(x.from||'')===String(from||'')&&String(x.to||'')===String(to||'')))return popupOk('متسجل أصلاً','المؤثر ده متسجل للموظف ده بنفس الفترة أصلاً','⚠️');let newUid=makeId();effArr.unshift({uid:newUid,name:emp?emp.name:n,branch:br,status:st,days,from,to,notes,date:fmt(selectedDate),updatedAt:Date.now()});set('effects',effArr);logActivity('تسجيل مؤثر','سجل مؤثر '+st+' لـ '+n);resetTasgeel();render();popupOk('تم التسجيل','تم تسجيل مؤثر '+n)}catch(err){toast('حصل خطأ: '+err.message)}}
+function saveTasgeel(){if(!canEdit())return toast('حسابك عرض فقط');try{$('nameDrop').classList.remove('show');autoFill();let n=$('tName').value.trim();if(!n)return popupOk('اكتب الاسم','اكتب اسم الموظف الأول','⚠️');let emp=allEmps().find(e=>norm(e.name)===norm(n))||allEmps().find(e=>norm(e.name).includes(norm(n))||norm(n).includes(norm(e.name)));if(emp){ n=emp.name; $('tName').value=n; $('tId').value=emp.id; $('tBranch').value=emp.branch; }let br=$('tBranch').value||(emp?emp.branch:'');if(emp&&!$('tId').value)$('tId').value=emp.id;if(!br)return popupOk('اختر الفرع','الموظف ده مش موجود في أي فرع','⚠️');let st=$('tStatus').value||'راحة',notes=$('tNotes').value.trim();let from=$('tFrom').value,to=$('tTo').value||from;if(from&&to&&to<from)return popupOk('التاريخ غلط','تاريخ النهاية قبل البداية - اظبط التواريخ','⚠️');let days=1;if(from&&to){days=Math.round((new Date(to)-new Date(from))/864e5)+1;if(!(days>0))days=1}let effArr=arr(get('effects',[]));if(effArr.some(x=>norm(x.name)===norm(emp?emp.name:n)&&x.status===st&&String(x.from||'')===String(from||'')&&String(x.to||'')===String(to||'')))return popupOk('متسجل أصلاً','المؤثر ده متسجل للموظف ده بنفس الفترة أصلاً','⚠️');let newUid=makeId();effArr.unshift({uid:newUid,name:emp?emp.name:n,branch:br,status:st,days,from,to,notes,date:fmt(selectedDate),updatedAt:Date.now()});set('effects',effArr);setSyncState('syncing');logActivity('تسجيل مؤثر','سجل مؤثر '+st+' لـ '+n);resetTasgeel();render();popupOk('تم التسجيل','تم تسجيل مؤثر '+n)}catch(err){toast('حصل خطأ: '+err.message)}}
 function renderUsers(){ if(!isAdmin()) return; let list=getAppUsers(); if(!$('usersList')) return; $('usersList').innerHTML = !list.length ? '<div class="white">لسه مفيش مستخدمين</div>' : list.map((u,i)=>{ let r=u.role||'manager'; let cls=r==='viewer'?'viewer':(r==='manager'?'manager':''); return `<div class="user-row"><div><b>${esc(u.name)}</b> <span class="role-badge ${cls}">${roleLabel(r)}</span><small>الباسورد: ••••</small></div><div style="display:flex;gap:6px;flex-wrap:wrap"><select onchange="changeUserRole(${i},this.value)" style="padding:8px;border-radius:9px;border:1.5px solid #e2e8f0;font-weight:900"><option value="manager" ${r==='manager'?'selected':''}>مدير</option><option value="supervisor" ${r==='supervisor'?'selected':''}>مشرف</option><option value="viewer" ${r==='viewer'?'selected':''}>عرض فقط</option></select><button class="ab-edit" onclick="editAppUserPass(${i})">باسورد</button><button class="ab-del" onclick="deleteAppUser(${i})">حذف</button></div></div>`; }).join(''); }
 function addAppUser(){ if(!isAdmin()) return toast('للأدمن بس'); let name=$('newUserName').value.trim(), pass=$('newUserPass').value.trim(), role=$('newUserRole').value||'manager'; if(!name) return popupOk('اكتب الاسم','اكتب اسم المستخدم الأول','⚠️'); if(!pass || !/^\d{4}$/.test(pass)) return popupOk('الباسورد غلط','الباسورد لازم يكون أرقام','⚠️'); let list=getAppUsers(); if(list.some(u=>norm(u.name)===norm(name))) return popupOk('موجود','المستخدم ده موجود أصلاً','⚠️'); removeDeletedId('user:'+norm(name)); let salt=makeSalt(); list.push({name, pass:hashPass(pass,salt), salt:salt, role}); set('appUsers', list); $('newUserName').value=''; $('newUserPass').value=''; renderUsers(); popupOk('تم إضافة المستخدم','تم إضافة '+name+' - '+roleLabel(role)); }
 function changeUserRole(i, newRole){ if(!isAdmin()) return; let list=getAppUsers(); if(!list[i]) return; let old=list[i].role; list[i].role=newRole; set('appUsers',list); logActivity('تعديل دور','غيّر دور '+list[i].name+' - كان: '+roleLabel(old)+' | بقى: '+roleLabel(newRole)); renderUsers(); toast('تم تغيير دور '+list[i].name); }
@@ -607,7 +620,7 @@ function renderToday(){
     let tApps=arr(get('apps',[])).map((a,i)=>({...a,idx:i})).filter(a=>a.date===fmt(selectedDate));
     $('todayAppsInSagel').innerHTML=`<div class="app-sum"><div class="total"><b>إجمالي التطبيقات</b><span>${tApps.length} تطبيق</span></div></div>`+(tApps.map(a=>`<div class="app-item"><div><b>${esc(a.name)}</b><small>${esc(a.branch||'')}${a.notes?` - ${esc(a.notes)}`:''}</small></div><div style="display:flex;flex-direction:column;gap:6px"><button class="t-edit" onclick="editApp(${a.idx})">تعديل</button><button class="t-del" onclick="deleteApp(${a.idx})">حذف</button></div></div>`).join('')||'<div class="white">لا يوجد تطبيقات اليوم</div>');
   }catch(e){}
-  }
+      }
   function getExternal(){ try{ let v=JSON.parse(localStorage.getItem('externalEmps')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
 function getExternalNames(){ try{ let v=JSON.parse(localStorage.getItem('externalNames')||'[]'); if(!Array.isArray(v)) v=[]; let fromData=[...new Set(getExternal().map(x=>(x.name||'').trim()).filter(Boolean))]; fromData.forEach(n=>{ if(!v.some(x=>norm(x)===norm(n))) v.push(n); }); return v; }catch(e){ return []; } }
 function showExternalDrop(){ filterExternalNames(); }
@@ -883,25 +896,48 @@ function mergeWork(localW, remoteW){
 }
 async function pushToCloud(){
   if(isViewer()) return;
-  if(!cloudReady || isPulling){
+  if(_pushing){
     try{ localStorage.setItem('pendingPush','1'); }catch(e){}
-    setTimeout(()=>{ if(cloudReady && !isPulling) pushToCloud(); }, 1500);
+    setSyncState('pending');
+    setTimeout(()=>{ if(cloudReady && !isPulling && !_pushing) pushToCloud(); }, 800);
     return;
   }
+  if(!cloudReady || isPulling){
+    try{ localStorage.setItem('pendingPush','1'); }catch(e){}
+    setSyncState('pending');
+    setTimeout(()=>{ if(cloudReady && !isPulling) pushToCloud(); }, 1000);
+    return;
+  }
+  _pushing=true; setSyncState('syncing');
   try{
-    const dump = {work: JSON.parse(localStorage.getItem('work')||'{"branches":[]}'), effects: JSON.parse(localStorage.getItem('effects')||'[]'), apps: JSON.parse(localStorage.getItem('apps')||'[]'), trash: JSON.parse(localStorage.getItem('trash')||'[]'), appBranches: JSON.parse(localStorage.getItem('appBranches')||'[]'), appNames: JSON.parse(localStorage.getItem('appNames')||'[]'), appUsers: JSON.parse(localStorage.getItem('appUsers')||'[]'), activityLog: JSON.parse(localStorage.getItem('activityLog')||'[]'), externalEmps: getExternal(), externalNames: getExternalNames(), deletedIds: getDeletedIds(), deletedTrashIds: getDeletedTrashIds(), activityClearedAt: localStorage.getItem('activityClearedAt')||''};
-    let payload={id:1, data:dump, updated_at:new Date().toISOString()};
+    try{
+      let {data:chk} = await SUPA.from('app_state').select('updated_at').eq('id',1).single();
+      if(chk && chk.updated_at && chk.updated_at !== (localStorage.getItem('cloud_updated_at')||'')){
+        await pullFromCloud(true);
+      }
+    }catch(e){}
+    const dump = {work: JSON.parse(localStorage.getItem('work')||'{"branches":[]}'), effects: JSON.parse(localStorage.getItem('effects')||'[]'), apps: JSON.parse(localStorage.getItem('apps')||'[]'), trash: JSON.parse(localStorage.getItem('trash')||'[]'), appBranches: JSON.parse(localStorage.getItem('appBranches')||'[]'), appNames: JSON.parse(localStorage.getItem('appNames')||'[]'), appUsers: JSON.parse(localStorage.getItem('appUsers')||'[]'), externalEmps: getExternal(), externalNames: getExternalNames(), deletedIds: getDeletedIds(), deletedTrashIds: getDeletedTrashIds(), activityClearedAt: localStorage.getItem('activityClearedAt')||''};
+    let nowIso=new Date().toISOString();
+    let payload={id:1, data:dump, updated_at:nowIso};
     const {error} = await SUPA.from('app_state').upsert(payload, {onConflict:'id'});
     if(error) throw error;
-    try{ localStorage.removeItem('pendingPush'); }catch(e){}
-  }catch(e){ try{ localStorage.setItem('pendingPush','1'); }catch(e2){} }
+    try{ localStorage.setItem('cloud_updated_at', nowIso); localStorage.removeItem('pendingPush'); }catch(e){}
+    setSyncState('synced');
+  }catch(e){ try{ localStorage.setItem('pendingPush','1'); }catch(e2){} setSyncState('pending'); }
+  _pushing=false;
+  if(localStorage.getItem('pendingPush')==='1'){ setTimeout(pushToCloud, 500); }
 }
-async function pullFromCloud(){
+async function pullFromCloud(force){
+  if(isPulling) return;
   try{
     const {data:row, error} = await SUPA.from('app_state').select('data, updated_at').eq('id',1).single();
-    if(error) { cloudReady = true; return; }
+    if(error) { cloudReady = true; isPulling = false; return; }
+    if(!force && cloudReady && row && row.updated_at && row.updated_at === (localStorage.getItem('cloud_updated_at')||'') && localStorage.getItem('cloud_updated_at')){
+      setSyncState(localStorage.getItem('pendingPush')==='1'?'pending':'synced');
+      return;
+    }
     if(row && row.data && row.data.work){
-      isPulling = true;
+      isPulling = true; setSyncState('syncing');
       let remote=row.data;
       let allDeleted=[...new Set([...getDeletedIds(), ...(remote.deletedIds||[])])];
       try{ localStorage.setItem('deletedIds', JSON.stringify(allDeleted)); }catch(e){}
@@ -910,6 +946,9 @@ async function pullFromCloud(){
       let clearedAt=Math.max(+localStorage.getItem('activityClearedAt')||0, +remote.activityClearedAt||0);
       if(clearedAt) try{ localStorage.setItem('activityClearedAt', String(clearedAt)); }catch(e){}
       let local={work:get('work',{branches:[]}), effects:get('effects',[]), apps:get('apps',[]), trash:get('trash',[]), appBranches:get('appBranches',[]), appNames:get('appNames',[]), appUsers:getAppUsers(), activityLog:getActivity(), externalEmps:getExternal(), externalNames:getExternalNames()};
+      checkConflicts(local.effects, remote.effects||[], 'مؤثر');
+      checkConflicts(local.apps, remote.apps||[], 'تطبيق');
+      checkConflicts(local.externalEmps, remote.externalEmps||[], 'موظف موقع خارجي');
       let mergedWork=mergeWork(local.work, remote.work||{branches:[]});
       mergedWork.branches=mergedWork.branches.filter(b=>!isDeletedId('branch:'+norm(b.name)));
       mergedWork.branches.forEach(b=>{ b.emps=(b.emps||[]).filter(e=>!isDeletedId('emp:'+String(e.id))); });
@@ -921,16 +960,16 @@ async function pullFromCloud(){
       let mergedUsers=mergeArrays(local.appUsers, remote.appUsers||[], x=>norm(x.name)).filter(u=>!isDeletedId('user:'+norm(u.name)));
       let mergedExternal=dedupeExternal(mergeByUid(local.externalEmps, remote.externalEmps||[]).filter(x=>!isDeletedId(x.uid)));
       let mergedExternalNames=[...new Set([...local.externalNames, ...(remote.externalNames||[])])];
-      let filteredLocalActivity=local.activityLog.filter(x=>(x.ts||0)>clearedAt);
-      let filteredRemoteActivity=(remote.activityLog||[]).filter(x=>(x.ts||0)>clearedAt);
-      let mergedActivity=mergeArrays(filteredLocalActivity, filteredRemoteActivity, x=>(x.ts||0)+'-'+x.name+'-'+x.action);
-      let merged={work:mergedWork, effects:mergedEffects, apps:mergedApps, trash:mergedTrash, appBranches:mergedAppBranches, appNames:mergedAppNames, appUsers:mergedUsers, activityLog:mergedActivity, externalEmps:mergedExternal, externalNames:mergedExternalNames};
+      let merged={work:mergedWork, effects:mergedEffects, apps:mergedApps, trash:mergedTrash, appBranches:mergedAppBranches, appNames:mergedAppNames, appUsers:mergedUsers, externalEmps:mergedExternal, externalNames:mergedExternalNames};
       for(let k in merged){ try{localStorage.setItem(k, JSON.stringify(merged[k]))}catch(e){} }
       try{ localStorage.setItem('cloud_updated_at', row.updated_at||''); }catch(e){}
       data = get('work',{branches:[]});
-      isPulling = false; render();
+      isPulling = false; render(); setSyncState('synced');
       try{
-        let {data:logs}=await SUPA.from('activity_log').select('*').order('ts',{ascending:false}).limit(200);
+        let lastTs=0; try{ getActivity().forEach(x=>{ if((x.ts||0)>lastTs) lastTs=x.ts; }); }catch(e){}
+        let q=SUPA.from('activity_log').select('*').order('ts',{ascending:false}).limit(200);
+        if(lastTs) q=q.gt('ts', lastTs);
+        let {data:logs}=await q;
         if(logs && logs.length){
           let mapped=logs.map(r=>({name:r.name, role:r.role, action:r.action, detail:r.detail, when:r.when_text, ts:r.ts})).filter(x=>(x.ts||0)>clearedAt);
           let all=mergeArrays(getActivity(), mapped, x=>(x.ts||0)+'-'+x.name+'-'+x.action);
@@ -938,34 +977,30 @@ async function pullFromCloud(){
           renderActivity();
         }
       }catch(e){}
-      if(localStorage.getItem('pendingPush')==='1'){ try{ localStorage.removeItem('pendingPush'); }catch(e){} setTimeout(pushToCloud, 800); }
+      if(localStorage.getItem('pendingPush')==='1'){ try{ localStorage.removeItem('pendingPush'); }catch(e){} setTimeout(pushToCloud, 500); }
     }
-  }catch(e){}
+  }catch(e){ isPulling = false; setSyncState('pending'); }
   cloudReady = true;
+  isPulling = false;
   autoCloudBackup();
 }
 let _origSet = set;
-set = function(k,v){ const r = _origSet(k,v); if(cloudReady && !isViewer()){ clearTimeout(pushTimer); pushTimer = setTimeout(pushToCloud, 800); } return r; };
+set = function(k,v){ const r = _origSet(k,v); if(cloudReady && !isViewer()){ setSyncState('syncing'); clearTimeout(pushTimer); pushTimer = setTimeout(pushToCloud, 300); } return r; };
 let _origSave = save;
-save = function(){ const r = _origSave(); if(cloudReady && !isViewer()){ clearTimeout(pushTimer); pushTimer = setTimeout(pushToCloud, 800); } return r; };
+save = function(){ const r = _origSave(); if(cloudReady && !isViewer()){ setSyncState('syncing'); clearTimeout(pushTimer); pushTimer = setTimeout(pushToCloud, 300); } return r; };
+let _pullTimer = null;
+function schedulePull(){ clearTimeout(_pullTimer); _pullTimer = setTimeout(()=>{ if(navigator.onLine && !isPulling) pullFromCloud(); }, 300); }
 (async ()=>{
   if(await checkAuth()){
-    await pullFromCloud();
-    try{ SUPA.channel('sync').on('postgres_changes',{event:'*',schema:'public',table:'app_state'},()=>{ pullFromCloud(); }).subscribe(); }catch(e){}
+    await pullFromCloud(true);
+    try{ SUPA.channel('sync').on('postgres_changes',{event:'*',schema:'public',table:'app_state'},()=>{ schedulePull(); }).subscribe(); }catch(e){}
     try{ SUPA.channel('activity').on('postgres_changes',{event:'INSERT',schema:'public',table:'activity_log'},(payload)=>{ if(canSeeActivity() && payload.new && payload.new.role!=='admin'){ let dot=$('activityDot'); if(dot) dot.classList.remove('hidden'); toast('🔔 '+payload.new.name+' دخل / عمل نشاط جديد'); } }).subscribe(); }catch(e){}
-    setInterval(()=>{ if(!document.hidden && navigator.onLine && !isPulling && cloudReady) pullFromCloud(); }, 10000);
-    document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && navigator.onLine) pullFromCloud(); });
-    window.addEventListener('focus', ()=>{ if(navigator.onLine) pullFromCloud(); });
+    setInterval(()=>{ if(navigator.onLine && !isPulling && cloudReady) pullFromCloud(); }, 10000);
+    setInterval(()=>{ if(navigator.onLine && !isPulling && !_pushing && cloudReady && localStorage.getItem('pendingPush')==='1'){ pushToCloud(); } }, 30000);
+    document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && navigator.onLine) schedulePull(); });
+    window.addEventListener('focus', ()=>{ if(navigator.onLine) schedulePull(); });
     try{ let last=localStorage.getItem('lastPage'); if(last && document.getElementById(last)) show(last); }catch(e){}
     setTimeout(()=>{
-      const m=document.getElementById('sideMenu');
-      if(m && !document.getElementById('logoutBtn')){
-        let b=document.createElement('button');
-        b.id='logoutBtn'; b.className='m-item';
-        b.innerHTML='<span>🚪</span> تسجيل خروج ('+currentUserName()+')';
-        b.onclick=()=>{ doLogout(); };
-        m.appendChild(b);
-      }
       try{updateWhoBox();}catch(e){}
       checkNet();
     },500);
