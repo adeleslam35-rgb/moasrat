@@ -1,4 +1,4 @@
-const CACHE = 'moasrat-v2';
+const CACHE = 'moasrat-v3';
 const PRECACHE = ['./', './index.html', './manifest.json'];
 self.addEventListener('install', (e) => {
   self.skipWaiting();
