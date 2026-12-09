@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v25 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v26 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;background:#eef0ff;padding:12px}button{font-family:inherit;cursor:pointer;transition:transform .15s,background .15s}button:active{transform:scale(.97)}.hidden{display:none!important}
 .top{display:flex;justify-content:space-between;align-items:center;direction:ltr}.date-btn,.menu{background:#fff;border:0;border-radius:16px;box-shadow:0 2px 6px #0001}.date-btn{padding:14px 16px;font-size:17px;font-weight:900;direction:rtl}.menu{width:50px;height:50px;font-size:24px;color:#2563eb}#datePicker{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .sync-status{position:fixed;top:48px;left:50%;transform:translateX(-50%);z-index:2000;font-size:12px;font-weight:900;padding:6px 10px;border-radius:999px;background:#dcfce7;color:#15803d;white-space:nowrap;box-shadow:0 2px 8px #0002;transition:opacity .3s}.sync-status.hide{opacity:0;pointer-events:none}.sync-status.pending{background:#fef3c7;color:#92400e}.sync-status.syncing{background:#dbeafe;color:#1d4ed8}.sync-status.offline{background:#fee2e2;color:#dc2626}
@@ -78,6 +78,7 @@ button,.mini,.emp-item{will-change:transform}
   <button class="m-item" id="activityBtn" onclick="goMenu('activityPage')" style="position:relative"><span>📜</span> سجل النشاط <span id="activityDot" class="notif-dot hidden"></span></button>
   <button class="m-item" onclick="goMenu('trash')"><span>🗑️</span> سلة المهملات <span id="trashCount" style="margin-right:auto;background:#fef2f2;color:#dc2626;border-radius:999px;padding:2px 9px;font-size:13px"></span></button>
   <button class="m-item" onclick="toggleDark()"><span>🌙</span> الوضع الليلي</button>
+  <button class="m-item" onclick="forceSyncNow()"><span>🔄</span> مزامنة الآن</button>
   <button class="m-item" id="logoutBtn" onclick="doLogout()"><span>🚪</span> تسجيل خروج</button>
   <div style="border-top:1px solid #eef2ff;margin-top:14px;padding-top:6px"><button class="m-item" id="exportBtn" onclick="exportBackup()"><span>💾</span> تصدير نسخة احتياطية</button><button class="m-item" id="importBtn" onclick="document.getElementById('importFile').click()"><span>📥</span> استيراد نسخة احتياطية</button><button class="m-item" id="backup2Btn" onclick="showBackup2()"><span>🛡️</span> النسخة الاحتياطية 2</button><input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importBackup(event)"></div>
 </div>
@@ -105,7 +106,8 @@ button,.mini,.emp-item{will-change:transform}
 const SUPA = supabase.createClient("https://udauosjovijmynmezxsf.supabase.co","sb_publishable_GVoB0inc0s45XgGWA1Uabg_r341ycov");
 let cloudReady=false, isPulling=false, pushTimer=null, empsShown=30, extOffset=0, _archiveAskedThisSession=false, _pushing=false, _syncHideTimer=null, _conflictShown={}, _lastPushAt=0, _syncLastShown=0, _inPushPull=false, _syncRetry=0;
 function setSyncState(s){ try{ let el=document.getElementById('syncStatus'); if(!el) return; clearTimeout(_syncHideTimer); if(s==='syncing' && Date.now()-_syncLastShown<4000 && el.innerText.indexOf('جاري')>=0) return; _syncLastShown=Date.now(); el.className='sync-status '+(s==='pending'?'pending':s==='syncing'?'syncing':s==='offline'?'offline':''); el.innerText = s==='pending'?'● معلق - هيتبعت أول ما النت يرجع':s==='syncing'?'● جاري المزامنة...':s==='offline'?'● بدون اتصال':'● متزامن'; if(s==='synced'){ _syncHideTimer=setTimeout(()=>{ el.classList.add('hide'); }, 3000); } }catch(e){} }
-// v25 SYNC: أي حفظ لازم يعمل مزامنة - مفيش حفظ من غير push
+// v26 SYNC - لكل الموقع: مؤثرات + تطبيقات + مواقع خارجية + فروع + موظفين + سلة + مستخدمين
+// أي حفظ لازم يعمل مزامنة - مفيش حفظ من غير push
 function queuePush(force){
   try{ if(!isViewer()) localStorage.setItem('pendingPush','1'); }catch(e){}
   if(isViewer()) return;
@@ -115,7 +117,7 @@ function queuePush(force){
   clearTimeout(pushTimer);
   pushTimer=setTimeout(()=>{ pushToCloud(); }, 300);
 }
-// v25 SYNC: لو فشل الـ push، يعيد المحاولة لوحده 5 مرات
+// v26 SYNC: لو فشل الـ push، يعيد المحاولة لوحده 5 مرات
 function scheduleSyncRetry(){
   _syncRetry++;
   if(_syncRetry>5){ _syncRetry=0; setSyncState('pending'); return; }
@@ -152,7 +154,8 @@ function dedupeExternal(list){ let seen={}, out=[]; (list||[]).forEach(x=>{ let 
 let idleTimer=null, idleSetupDone=false;
 function resetIdleTimer(){ try{ clearTimeout(idleTimer); idleTimer=setTimeout(()=>{ try{ doLogout(); }catch(e){ location.reload(); } }, 600000); }catch(e){} }
 function setupIdle(){ if(idleSetupDone) return; idleSetupDone=true; ['mousemove','keydown','touchstart','click','scroll','wheel','pointerdown'].forEach(ev=>{ document.addEventListener(ev, resetIdleTimer, {passive:true}); }); document.addEventListener('visibilitychange', ()=>{ resetIdleTimer(); }); window.addEventListener('pagehide', ()=>{ try{ localStorage.setItem('leftAt', String(Date.now())); }catch(e){} }); resetIdleTimer(); }
-function ensureIds(){ let ch=false; let eff=arr(get('effects',[])); eff.forEach(x=>{ if(!x.uid){ x.uid=makeId(); ch=true; } if(!x.updatedAt){ x.updatedAt=Date.now(); ch=true; } }); if(ch) set('effects',eff); let apps=arr(get('apps',[])); apps.forEach(x=>{ if(!x.uid){ x.uid=makeId(); ch=true; } if(!x.updatedAt){ x.updatedAt=Date.now(); ch=true; } }); if(ch) set('apps',apps); let ext=getExternal(); let ch2=false; ext.forEach(x=>{ if(!x.uid){ x.uid=makeId(); ch2=true; } if(!x.updatedAt){ x.updatedAt=Date.now(); ch2=true; } }); if(ch2) set('externalEmps',dedupeExternal(ext)); }
+// v26 FIX: ensureIds بيكتب مباشرة في localStorage من غير ما يعمل push - عشان ميبعتش داتا قديمة فوق الجديدة قبل أول pull
+function ensureIds(){ let ch=false; let eff=arr(get('effects',[])); eff.forEach(x=>{ if(!x.uid){ x.uid=makeId(); ch=true; } if(!x.updatedAt){ x.updatedAt=Date.now(); ch=true; } }); if(ch) try{localStorage.setItem('effects', JSON.stringify(eff))}catch(e){} let apps=arr(get('apps',[])); let chA=false; apps.forEach(x=>{ if(!x.uid){ x.uid=makeId(); chA=true; } if(!x.updatedAt){ x.updatedAt=Date.now(); chA=true; } }); if(chA) try{localStorage.setItem('apps', JSON.stringify(apps))}catch(e){} let ext=getExternal(); let ch2=false; ext.forEach(x=>{ if(!x.uid){ x.uid=makeId(); ch2=true; } if(!x.updatedAt){ x.updatedAt=Date.now(); ch2=true; } }); if(ch2) try{localStorage.setItem('externalEmps', JSON.stringify(dedupeExternal(ext)))}catch(e){} }
 function isAdmin(){ try{ return localStorage.getItem('currentRole')==='admin'; }catch(e){ return false; } }
 function isViewer(){ try{ return localStorage.getItem('currentRole')==='viewer'; }catch(e){ return false; } }
 function canEdit(){ try{ let r=localStorage.getItem('currentRole'); return r==='admin'||r==='manager'||r==='supervisor'; }catch(e){ return false; } }
@@ -288,7 +291,7 @@ function cleanupTrash(){let t=arr(get('trash',[])),now=Date.now(),kept=t.filter(
 function markDeletedForTrash(tp,dat){ try{ if(!dat) return; if(tp==='effect'||tp==='app'||tp==='external'){ if(dat.uid) addDeletedId(dat.uid); } else if(tp==='emp'){ if(dat.emp&&dat.emp.id!=null) addDeletedId('emp:'+String(dat.emp.id)); } else if(tp==='branch'){ if(dat.name) addDeletedId('branch:'+norm(dat.name)); (dat.emps||[]).forEach(e=>{ if(e.id!=null) addDeletedId('emp:'+String(e.id)); }); } else if(tp==='appBranch'){ if(typeof dat==='string') addDeletedId('appBranch:'+norm(dat)); else if(dat&&dat.name) addDeletedId('appBranch:'+norm(dat.name)); } else if(tp==='groupEffect'||tp==='groupApp'||tp==='groupExternal'){ (dat.items||[]).forEach(d=>{ if(d.uid) addDeletedId(d.uid); }); } }catch(e){} }
 function addToTrash(tp,dat,txt,silent){let t=cleanupTrash();let it={};it.id=Date.now()+'-'+Math.random().toString(36).slice(2);it.type=tp;it.data=dat;it.txt=txt;it.ts=Date.now();t.unshift(it);try{ localStorage.setItem('trash', JSON.stringify(t)); }catch(e){}markDeletedForTrash(tp,dat);if(!silent)toast('اتنقل لسلة المهملات');return it.id}
 cleanupTrash(); ensureIds();
-// v25 FIX: التنظيف بيخلي الأحدث - لو اتكرر موظف بنفس الاسم، الجديد هو اللي يفضل
+// v26: التنظيف بيخلي الأحدث - لكل الأقسام
 function dedupeAllEmps(){
   try{
     let changed=false;
@@ -366,7 +369,6 @@ function exportBackup(){
 }
 function importBackup(ev){if(!isAdmin())return toast('الاستيراد للأدمن بس');let f=ev.target.files&&ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d||typeof d!=='object'||(!d.work&&!d.effects&&!d.apps&&!d.externalEmps))return toast('الملف مش نسخة احتياطية');popupConfirm('استيراد نسخة احتياطية','هتستبدل كل الداتا الحالية بالنسخة دي ؟',ok=>{if(!ok)return;restoreFullDump(d);toast('تم الاستيراد')})}catch(e){toast('الملف بايظ')}};r.readAsText(f);ev.target.value=''}
 function printDoc(o){let head=o.head.map(h=>`<th>${esc(h)}</th>`).join(''),rows=o.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');$('printArea').innerHTML=`<div class="p-wrap"><div class="p-top"><div><h1>${esc(o.title)}</h1><p>${esc(o.sub||'')}</p></div><div class="p-badge">${esc(o.badge||'نظام المؤثرات')}</div></div><div class="p-info"><span>${esc(o.info1||'')}</span><span>${esc(o.info2||'')}</span></div><table><tr>${head}</tr>${rows}</table>${o.total?`<div class="p-total"><span>${esc(o.total[0])}</span><span>${esc(o.total[1])}</span></div>`:''}${o.subs?o.subs.map(s=>`<div class="p-sub"><span>${esc(s[0])}</span><span>${esc(s[1])}</span></div>`).join(''):''}<div class="p-foot"><span>نظام المؤثرات والتطبيقات</span><span>تاريخ الطباعة: ${esc(fmt(cairoToday()))}</span></div></div>`;let done=false;let fin=()=>{if(done)return;done=true;$('printArea').innerHTML=''};window.addEventListener('afterprint',fin,{once:true});setTimeout(()=>{window.print();setTimeout(fin,2000)},100)}
-// v25: من غير علامة النقطة والاستفهام - بتكسر المتصفحات القديمة
 function openPopup(ico,title,text,mode,cb,o){popupMode=mode;popupCb=cb;o=o||{};$('pIco').innerText=ico;$('pTitle').innerText=title;$('pText').innerText=text||'';$('pInput').classList.toggle('hidden',!o.i1);if(o.i1){$('pInput').placeholder=o.p1||'';$('pInput').value=o.v1||''}$('pInput2').classList.toggle('hidden',!o.i2);if(o.i2){$('pInput2').placeholder=o.p2||'';$('pInput2').value=o.v2||''}$('pInput3').classList.toggle('hidden',!o.i3);if(o.i3){$('pInput3').value=o.v3||''}$('pInput4').classList.toggle('hidden',!o.i4);if(o.i4){$('pInput4').value=o.v4||''}$('pSelect').classList.toggle('hidden',!o.sel);if(o.sel){let opts=o.appSel?getAppBranches():o.extSel?data.branches.map(b=>b.name):STS;$('pSelect').innerHTML=opts.map(s=>`<option ${s===o.vSel?'selected':''}>${esc(s)}</option>`).join('')}$('pBranches').classList.toggle('hidden',!o.br);if(o.br){selBranch=null;let curBranchName=(currentEmp && currentEmp.branch)?currentEmp.branch:'';$('pBranches').innerHTML=data.branches.map((b,i)=>`<button class="p-branch ${b.name===curBranchName?'active':''}" onclick="pickBranch(${i},this)">🏢 ${esc(b.name)}</button>`).join('')}$('pCancel').classList.toggle('hidden',mode==='ok');$('pOk').innerText=mode==='confirm'?'تأكيد':mode==='ok'?'تمام':'حفظ';$('pOk').classList.toggle('p-del',mode==='confirm');$('overlay').classList.add('show')}
 function pickBranch(i,el){selBranch=i;document.querySelectorAll('.p-branch').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
 function closePopup(ok){$('overlay').classList.remove('show');let cb=popupCb;popupCb=null;if(!cb)return;if(popupMode==='prompt')cb(ok?$('pInput').value:null);else if(popupMode==='editEmp')cb(ok?{name:$('pInput').value,id:$('pInput2').value}:null);else if(popupMode==='editEffect')cb(ok?{status:$('pSelect').value,days:$('pInput').value,notes:$('pInput2').value,from:$('pInput3').value,to:$('pInput4').value}:null);else if(popupMode==='editApp')cb(ok?{name:$('pInput').value,notes:$('pInput2').value,date:$('pInput3').value,branch:$('pSelect').value}:null);else if(popupMode==='editExternal')cb(ok?{name:$('pInput').value,notes:$('pInput2').value,date:$('pInput3').value,branch:$('pSelect').value}:null);else if(popupMode==='move')cb(ok?selBranch:null);else if(popupMode==='confirm')cb(!!ok);else if(ok)cb()}
@@ -528,7 +530,7 @@ function autoFill(){let v=$('tName').value.trim();if(!v){$('tId').value='';$('tB
 function getAppBranches(){return arr(get('appBranches',[]))}
 function getAppNames(){return arr(get('appNames',[]))}
 function getAllAppNames(){let fromApps=[]; arr(get('apps',[])).forEach(a=>{ let nm=(a.name||'').trim(); if(nm && fromApps.indexOf(nm)<0) fromApps.push(nm); });let all=[].concat(getAppNames());fromApps.forEach(n=>{if(!all.some(x=>norm(x)===norm(n)))all.push(n)});return all}
-// v25: السنة = مؤثرات بس - اللي عنده تطبيق بس مش هيظهر
+// v26: السنة = مؤثرات بس - اللي عنده تطبيق بس مش هيظهر
 function getYearNames(){
   let s={};
   arr(get('effects',[])).forEach(x=>{
@@ -574,7 +576,7 @@ function isEffectOverlap(name, from, to, ignoreIdx){
 function renderEmpEffectsHTML(list, year){
   if(!list.length) return '<div class="white">لا يوجد مؤثرات للموظف ده في سنة '+year+' (1 يناير - 31 ديسمبر)</div>';
   return list.map(x=>`<div class="effect"><div class="e-info"><b>${esc(x.status)}</b><small>${esc(fmtRange(x.from,x.to))}</small>${x.notes?`<span class="note">${esc(x.notes)}</span>`:''}</div><div class="e-days"><div class="badge">${x.days} يوم</div></div><div class="e-actions"><button class="e-edit" onclick="editEffect(${x.idx})">تعديل</button><button class="e-del" onclick="deleteEffect(${x.idx})">حذف</button></div></div>`).join('');
-                  }
+  }
   function showBalanceDrop(){filterBalanceNames()}
 function hideBalanceDrop(){setTimeout(()=>$('balanceDrop').classList.remove('show'),200)}
 function clearBalanceName(){$('balanceName').value='';$('clearBalanceBtn').classList.add('hidden');renderBalance();showBalanceDrop();$('balanceName').focus()}
@@ -601,8 +603,8 @@ function getEmpEffectsForYear(n,year){ return getEmpEffects(n).filter(x=>isEffec
 function refreshEmpDetail(){if(!currentEmp)return;let ei=-1;let emps=data.branches[currentEmp.bi].emps||[];for(let i=0;i<emps.length;i++){ if(emps[i].name===currentEmp.name){ ei=i; break; } }if(ei>=0)openEmp(currentEmp.bi,ei,empBack)}
 function openEmp(bi,ei,back){let e=data.branches[bi].emps[ei];if(!e)return;currentEmp={bi:bi,ei:ei,name:e.name,id:e.id,branch:data.branches[bi].name};empBack=back||'branchDetail';show('empDetail');let y=(back==='yearPage'||back==='yearEmpDetail')?yearNum:cairoYear();$('empName').innerText='👤 '+currentEmp.name+' - '+y;$('empId').innerText='ID: '+currentEmp.id;if($('empYearRange')) $('empYearRange').innerText='من 1 يناير إلى 31 ديسمبر '+y;$('empEffects').innerHTML=renderEmpEffectsHTML(getEmpEffectsForYear(currentEmp.name,y), y)}
 function printEmp(){if(!currentEmp)return;let y=(empBack==='yearPage'||empBack==='yearEmpDetail')?yearNum:cairoYear(),eff=getEmpEffectsForYear(currentEmp.name,y);let annual=eff.filter(x=>x.status==='سنوى').reduce((s,x)=>s+x.days,0);printDoc({title:'مؤثرات الموظف',sub:'👤 '+currentEmp.name+' - ID: '+currentEmp.id+' - سنة '+y+' (1 يناير - 31 ديسمبر)',badge:'المؤثرات',info1:'فرع '+currentEmp.branch,info2:'عدد المؤثرات: '+eff.length+' - من 1 يناير إلى 31 ديسمبر '+y,head:['المؤثر','الفترة','الأيام','ملاحظات'],rows:eff.map(x=>[x.status,fmtRange(x.from,x.to),x.days+' يوم',x.notes||'-']),total:['إجمالي السنوى',annual+' يوم']})}
-function moveEmp(){if(!canEdit())return toast('حسابك عرض فقط');if(!currentEmp)return;if(data.branches.length<2)return popupOk('لا يوجد فروع أخرى','ضيف فرع تاني الأول','⚠️');openPopup('🔄','نقل الموظف','اختار الفرع اللي هتنقل ليه '+currentEmp.name,'move',bi=>{if(bi==null||bi===currentEmp.bi)return toast('الموظف في الفرع ده أصلاً');let nw=data.branches[bi].name,nm=currentEmp.name,oldBranch=currentEmp.branch,emp=data.branches[currentEmp.bi].emps.splice(currentEmp.ei,1)[0];data.branches[bi].emps.push(emp);let eff=arr(get('effects',[]));eff.forEach(x=>{if(norm(x.name)===norm(nm)){x.branch=nw;x.updatedAt=Date.now();}});set('effects',eff);save();logActivity('نقل موظف','نقل '+nm+' - كان: '+oldBranch+' | بقى: '+nw);currentEmp.bi=bi;currentEmp.ei=data.branches[bi].emps.length-1;currentEmp.branch=nw;render();toast('تم نقل '+nm+' لفرع '+nw);refreshEmpDetail()},{br:true})}
-// v25 FIX: التعديل بيسجل وقت التعديل - والأحدث هو اللي بيكسب في المزامنة، القديم مش هيرجع
+function moveEmp(){if(!canEdit())return toast('حسابك عرض فقط');if(!currentEmp)return;if(data.branches.length<2)return popupOk('لا يوجد فروع أخرى','ضيف فرع تاني الأول','⚠️');openPopup('🔄','نقل الموظف','اختار الفرع اللي هتنقل ليه '+currentEmp.name,'move',bi=>{if(bi==null||bi===currentEmp.bi)return toast('الموظف في الفرع ده أصلاً');let nw=data.branches[bi].name,nm=currentEmp.name,oldBranch=currentEmp.branch,emp=data.branches[currentEmp.bi].emps.splice(currentEmp.ei,1)[0];emp.updatedAt=Date.now();data.branches[bi].emps.push(emp);let eff=arr(get('effects',[]));eff.forEach(x=>{if(norm(x.name)===norm(nm)){x.branch=nw;x.updatedAt=Date.now();}});set('effects',eff);save();logActivity('نقل موظف','نقل '+nm+' - كان: '+oldBranch+' | بقى: '+nw);currentEmp.bi=bi;currentEmp.ei=data.branches[bi].emps.length-1;currentEmp.branch=nw;render();toast('تم نقل '+nm+' لفرع '+nw);refreshEmpDetail()},{br:true})}
+// v26 FIX: التعديل بيسجل وقت التعديل - والأحدث هو اللي بيكسب في المزامنة، القديم مش هيرجع - لكل الأقسام
 function editEmp(){if(!canEdit())return toast('حسابك عرض فقط');if(!currentEmp)return;openPopup('✏️','تعديل الموظف','عدّل الاسم والـ ID','editEmp',v=>{if(!v||!v.name)return;let old=currentEmp.name;let oldId=currentEmp.id;let newName=v.name.trim();let newId=(v.id||'').trim();if(allEmps().some(e=>e.name!==old&&normId(e.id)===normId(newId)&&newId))return popupOk('الـ ID موجود','الـ ID ده مستخدم عند موظف تاني','⚠️');if(oldId && newId && normId(oldId)!==normId(newId)){ addDeletedId('emp:'+String(oldId)); }if(newName!==old){ let dupIdx=-1; let emps=data.branches[currentEmp.bi].emps||[]; for(let i=0;i<emps.length;i++){ if(i!==currentEmp.ei && norm(emps[i].name)===norm(newName)){ dupIdx=i; break; } } if(dupIdx>=0){ emps.splice(dupIdx,1); if(dupIdx<currentEmp.ei) currentEmp.ei--; } }data.branches[currentEmp.bi].emps[currentEmp.ei]={name:newName,id:newId,updatedAt:Date.now()};currentEmp.name=newName;currentEmp.id=newId;let eff=arr(get('effects',[]));eff.forEach(x=>{if(norm(x.name)===norm(old)){x.name=newName;x.updatedAt=Date.now();}});set('effects',eff);save();try{ dedupeAllEmps(); }catch(e){}logActivity('تعديل موظف','عدّل موظف - كان: '+old+' | بقى: '+newName);render();refreshEmpDetail();toast('تم تعديل الموظف')},{i1:true,p1:'اسم الموظف',v1:currentEmp.name,i2:true,p2:'ID الموظف',v2:currentEmp.id})}
 function deleteEmp(){if(!canEdit())return toast('حسابك عرض فقط');if(!currentEmp)return;popupConfirm('نقل للسلة','هتنقل '+currentEmp.name+' لسلة المهملات ؟',ok=>{if(!ok)return;addToTrash('emp',{emp:JSON.parse(JSON.stringify(data.branches[currentEmp.bi].emps[currentEmp.ei])),branch:data.branches[currentEmp.bi].name},'موظف: '+currentEmp.name+' - '+currentEmp.branch);data.branches[currentEmp.bi].emps.splice(currentEmp.ei,1);save();logActivity('حذف موظف','نقل موظف '+currentEmp.name+' للسلة');render();goBack();toast('اتنقل لسلة المهملات')})}
 function editEffect(idx){if(!canEdit())return toast('حسابك عرض فقط');let eff=arr(get('effects',[]))[idx];if(!eff)return;let orig={}; for(let k in eff) orig[k]=eff[k]; let origFrom=eff.from,origTo=eff.to,origDays=eff.days;openPopup('✏️','تعديل المؤثر','عدّل نوع المؤثر والفترة','editEffect',v=>{if(!v)return;let newFrom=v.from||eff.from, newTo=v.to||eff.to||newFrom;if(!newFrom) return popupOk('اختار التاريخ','اختار تاريخ البداية الأول - مينفعش مؤثر من غير تاريخ','⚠️');if(newFrom&&newTo&&newTo<newFrom)return popupOk('التاريخ غلط','تاريخ النهاية قبل البداية','⚠️');let ov=isEffectOverlap(eff.name, newFrom, newTo, idx);if(ov) return popupOk('فيه تداخل','الموظف ده عنده مؤثر '+ov.status+' من '+fmt(ov.from)+' إلى '+fmt(ov.to||ov.from)+' - الفترات دي متداخلة','⚠️');eff.status=v.status;eff.notes=v.notes;eff.from=newFrom;eff.to=newTo;if(eff.from===origFrom&&eff.to===origTo){eff.days=+v.days||origDays}else if(eff.from&&eff.to){let d=Math.round((new Date(eff.to)-new Date(eff.from))/864e5)+1;eff.days=d>0?d:(+v.days||origDays)}else eff.days=+v.days||origDays;if(!eff.uid) eff.uid=makeId();eff.updatedAt=Date.now();let all=arr(get('effects',[]));all[idx]=eff;set('effects',all);queuePush(true);logActivity('تعديل مؤثر','عدّل مؤثر '+eff.name+' - كان: '+orig.status+' / '+orig.days+' يوم / '+fmtRange(orig.from,orig.to)+' | بقى: '+eff.status+' / '+eff.days+' يوم / '+fmtRange(eff.from,eff.to));render();refreshEmpDetail();toast('تم تعديل المؤثر')},{sel:true,vSel:eff.status,i1:true,p1:'عدد الأيام',v1:eff.days,i2:true,p2:'ملاحظات',v2:eff.notes||'',i3:true,v3:eff.from||'',i4:true,v4:eff.to||''})}
@@ -919,12 +921,14 @@ function render(){
   if(_renderQueued){ _renderQueued=false; render(); }
 }
 try{ updateDates(); render(); promptAutoArchive(); }catch(e){}
-  // v25 SYNC - القواعد:
-// 1) push بيعمل pull الاول ويدمج، فمفيش جهاز يمسح شغل التاني
+  // v26 SYNC - القواعد لكل الموقع:
+// 1) push بيعمل pull الاول ويدمج، فمفيش جهاز يمسح شغل التاني - مؤثرات + تطبيقات + خارجي + فروع + موظفين + سلة
 // 2) الدمج بالاحدث updatedAt - الاحدث بيكسب
-// 3) اي حذف بيتسجل في deletedIds فمش بيرجع تاني من جهاز تاني
-// 4) لو فشل، pendingPush=1 وبيعاود لوحده + اول ما النت يرجع + كل 30 ثانية
-// 5) v25: الموظف بيتفرق بالاسم + updatedAt - تعديل الـ ID الجديد هو اللي بيكسب، القديم مش هيرجع
+// 3) اي حذف بيتسجل في deletedIds فمش بيرجع تاني من جهاز تاني - بس لو رجع في السحابة، بنشيله من deletedIds
+// 4) لو فشل، pendingPush=1 وبيعاود لوحده + اول ما النت يرجع + كل 30 ثانية + زرار مزامنة الآن
+// 5) v26 FIX: شيلنا الـ early return اللي كان بيخلي الجهاز يقول متزامن وهو مش متزامن
+// 6) v26 FIX: شيلنا حاجز الـ 5 ثواني في Realtime - أي تغيير في السحابة يسحب فوراً
+// 7) v26 FIX: ensureIds مش بيعمل push قبل أول pull
 function mergeArrays(local, remote, keyFn){
   let map={};
   let order=[];
@@ -949,7 +953,7 @@ function mergeByUid(local, remote){
   });
   return order.map(k=>map[k]);
 }
-// v25 FIX: لو نفس الاسم بس ID مختلف، الأحدث updatedAt هو اللي بيكسب - القديم مش هيكتب فوق الجديد
+// v26: لو نفس الاسم بس ID مختلف، الأحدث updatedAt هو اللي بيكسب - القديم مش هيكتب فوق الجديد - لكل الأقسام
 function mergeWork(localW, remoteW){
   let out={branches:[]};
   let all=[].concat(localW.branches||[]).concat(remoteW.branches||[]);
@@ -959,7 +963,7 @@ function mergeWork(localW, remoteW){
     else { (b.emps||[]).forEach(e=>{
       let byId=-1, byName=-1;
       for(let i=0;i<ex.emps.length;i++){ if(normId(ex.emps[i].id)===normId(e.id)) byId=i; if(norm(ex.emps[i].name)===norm(e.name)) byName=i; }
-      if(byId>=0){ ex.emps[byId]=e; }
+      if(byId>=0){ let oldT=ex.emps[byId].updatedAt||0; let newT=e.updatedAt||0; if(newT>=oldT) ex.emps[byId]=e; }
       else if(byName>=0){
         let oldT=ex.emps[byName].updatedAt||0;
         let newT=e.updatedAt||0;
@@ -1012,11 +1016,8 @@ async function pullFromCloud(force){
     const res = await SUPA.from('app_state').select('data, updated_at').eq('id',1).single();
     let row=res.data, error=res.error;
     if(error) { cloudReady = true; isPulling = false; return; }
-    if(!force && cloudReady && row && row.updated_at && row.updated_at === (localStorage.getItem('cloud_updated_at')||'') && localStorage.getItem('cloud_updated_at')){
-      if(localStorage.getItem('pendingPush')==='1'){ setTimeout(pushToCloud, 300); }
-      else setSyncState('synced');
-      return;
-    }
+    // v26 FIX: مفيش early return - دايماً ندمج، حتى لو updated_at متساوي
+    // ده اللي كان بيخلي الجهاز التاني يقول متزامن وهو مش متزامن، وبيضيع التطبيقات والمؤثرات والمواقع الخارجية
     if(row && row.data && row.data.work){
       isPulling = true; setSyncState('syncing');
       let remote=row.data;
@@ -1025,12 +1026,17 @@ async function pullFromCloud(force){
       let allDeletedTrash=[]; getDeletedTrashIds().forEach(x=>{ if(allDeletedTrash.indexOf(x)<0) allDeletedTrash.push(x); }); (remote.deletedTrashIds||[]).forEach(x=>{ if(allDeletedTrash.indexOf(x)<0) allDeletedTrash.push(x); });
       try{ localStorage.setItem('deletedTrashIds', JSON.stringify(allDeletedTrash)); }catch(e){}
       try{
+        // v26 FIX: لو الحاجة رجعت في السحابة، نشيلها من deletedIds - لكل الأقسام مش الفروع بس
         let remoteBranches=(remote.work && remote.work.branches)?remote.work.branches:[];
         remoteBranches.forEach(b=>{
           removeDeletedId('branch:'+norm(b.name));
           (b.emps||[]).forEach(e=>{ if(e.id!=null) removeDeletedId('emp:'+String(e.id)); });
         });
         (remote.appBranches||[]).forEach(b=>{ removeDeletedId('appBranch:'+norm(b)); });
+        (remote.effects||[]).forEach(x=>{ if(x.uid) removeDeletedId(x.uid); });
+        (remote.apps||[]).forEach(x=>{ if(x.uid) removeDeletedId(x.uid); });
+        (remote.externalEmps||[]).forEach(x=>{ if(x.uid) removeDeletedId(x.uid); });
+        (remote.appUsers||[]).forEach(u=>{ if(u.name) removeDeletedId('user:'+norm(u.name)); });
       }catch(e){}
       let clearedAt=Math.max(+localStorage.getItem('activityClearedAt')||0, +remote.activityClearedAt||0);
       if(clearedAt) try{ localStorage.setItem('activityClearedAt', String(clearedAt)); }catch(e){}
@@ -1054,7 +1060,7 @@ async function pullFromCloud(force){
       let mergedExternal=dedupeExternal(mergeByUid(local.externalEmps, remote.externalEmps||[]).filter(x=>!isDeletedId(x.uid)));
       let mergedExternalNames=[]; local.externalNames.forEach(b=>{ if(mergedExternalNames.indexOf(b)<0) mergedExternalNames.push(b); }); (remote.externalNames||[]).forEach(b=>{ if(mergedExternalNames.indexOf(b)<0) mergedExternalNames.push(b); });
       let merged={work:mergedWork, effects:mergedEffects, apps:mergedApps, trash:mergedTrash, appBranches:mergedAppBranches, appNames:mergedAppNames, appUsers:mergedUsers, externalEmps:mergedExternal, externalNames:mergedExternalNames};
-      // v25 SYNC: نكتب الدمج مباشرة من غير ما نعدي على set عشان منعملهاش loop مزامنة
+      // v26 SYNC: نكتب الدمج مباشرة من غير ما نعدي على set عشان منعملهاش loop مزامنة
       for(let k in merged){ try{localStorage.setItem(k, JSON.stringify(merged[k]))}catch(e){} }
       try{ localStorage.setItem('cloud_updated_at', row.updated_at||''); }catch(e){}
       data = get('work',{branches:[]});
@@ -1081,13 +1087,23 @@ async function pullFromCloud(force){
   isPulling = false;
   autoCloudBackup();
 }
-// v25 SYNC: set و save بيستخدموا queuePush واحد - مفيش حفظ من غير مزامنة
+// v26 SYNC: set و save بيستخدموا queuePush واحد - مفيش حفظ من غير مزامنة - لكل الأقسام
 let _origSet = set;
 set = function(k,v){ const r = _origSet(k,v); queuePush(); return r; };
 let _origSave = save;
 save = function(){ const r = _origSave(); queuePush(); return r; };
 let _pullTimer = null;
 function schedulePull(){ clearTimeout(_pullTimer); _pullTimer = setTimeout(()=>{ if(navigator.onLine && !isPulling && !_pushing) pullFromCloud(); }, 300); }
+// v26: مزامنة يدوية - تمسح وقت السحابة وتجبر سحب كامل لكل الأقسام
+async function forceSyncNow(){
+  try{ closeMenu(); }catch(e){}
+  try{ localStorage.removeItem('cloud_updated_at'); }catch(e){}
+  toast('جارى المزامنة اليدوية...');
+  setSyncState('syncing');
+  try{ await pullFromCloud(true); }catch(e){}
+  try{ if(localStorage.getItem('pendingPush')==='1') await pushToCloud(); }catch(e){}
+  toast('تمت المزامنة - مؤثرات + تطبيقات + مواقع خارجية + فروع + موظفين + سلة');
+}
 let _verCheckDone=false;
 async function checkAppVersion(){
   if(_verCheckDone) return; _verCheckDone=true;
@@ -1095,7 +1111,7 @@ async function checkAppVersion(){
     let r=await fetch('./index.html?v='+Date.now(), {cache:'no-store'});
     let txt=await r.text();
     let m=txt.match(/APP_VERSION=(v[0-9.]+)/);
-    if(m && m[1] && m[1]!=='v25'){
+    if(m && m[1] && m[1]!=='v26'){
       try{ if('caches' in window){ let ks=await caches.keys(); for(let k of ks) await caches.delete(k); } }catch(e){}
       try{ if('serviceWorker' in navigator){ let regs=await navigator.serviceWorker.getRegistrations(); for(let reg of regs) await reg.unregister(); } }catch(e){}
       setTimeout(()=>location.reload(true), 300);
@@ -1107,8 +1123,9 @@ async function checkAppVersion(){
     await pullFromCloud(true);
     checkAppVersion();
     setInterval(checkAppVersion, 30000);
-    // v25 SYNC: realtime + pull كل 30 ثانية + pull اول ما ترجع للصفحة + push للمعلق كل 30 ثانية
-    try{ SUPA.channel('sync').on('postgres_changes',{event:'*',schema:'public',table:'app_state'},()=>{ if(Date.now()-_lastPushAt < 5000) return; schedulePull(); }).subscribe(); }catch(e){}
+    // v26 SYNC: realtime + pull كل 30 ثانية + pull اول ما ترجع للصفحة + push للمعلق كل 30 ثانية - لكل الأقسام
+    // v26 FIX: شيلنا حاجز الـ 5 ثواني - أي تغيير في السحابة يسحب فوراً
+    try{ SUPA.channel('sync').on('postgres_changes',{event:'*',schema:'public',table:'app_state'},()=>{ schedulePull(); }).subscribe(); }catch(e){}
     try{ SUPA.channel('activity').on('postgres_changes',{event:'INSERT',schema:'public',table:'activity_log'},(payload)=>{ if(canSeeActivity() && payload.new && payload.new.role!=='admin'){ let dot=$('activityDot'); if(dot) dot.classList.remove('hidden'); toast('🔔 '+payload.new.name+' دخل / عمل نشاط جديد'); } }).subscribe(); }catch(e){}
     setInterval(()=>{ if(navigator.onLine && !isPulling && !_pushing && cloudReady) pullFromCloud(); }, 30000);
     setInterval(()=>{ if(navigator.onLine && !isPulling && !_pushing && cloudReady && localStorage.getItem('pendingPush')==='1'){ pushToCloud(); } }, 30000);
