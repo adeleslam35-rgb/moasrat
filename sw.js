@@ -1,5 +1,5 @@
-// APP_VERSION=v30 - غير الرقم هنا وفي APP_VERSION في index.html مع بعض
-const CACHE = 'moasrat-v30';
+// APP_VERSION=v31 - غير الرقم هنا وفي APP_VERSION في index.html مع بعض
+const CACHE = 'moasrat-v31';
 const PRECACHE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', (e) => {
   self.skipWaiting();
