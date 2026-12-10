@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v32 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v31 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;background:#eef0ff;padding:12px}button{font-family:inherit;cursor:pointer;transition:transform .15s,background .15s}button:active{transform:scale(.97)}.hidden{display:none!important}
 .top{display:flex;justify-content:space-between;align-items:center;direction:ltr}.date-btn,.menu{background:#fff;border:0;border-radius:16px;box-shadow:0 2px 6px #0001}.date-btn{padding:14px 16px;font-size:17px;font-weight:900;direction:rtl}.menu{width:50px;height:50px;font-size:24px;color:#2563eb}#datePicker{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .sync-status{position:fixed;top:48px;left:50%;transform:translateX(-50%);z-index:2000;font-size:12px;font-weight:900;padding:6px 10px;border-radius:999px;background:#dcfce7;color:#15803d;white-space:nowrap;box-shadow:0 2px 8px #0002;transition:opacity .3s}.sync-status.hide{opacity:0;pointer-events:none}.sync-status.pending{background:#fef3c7;color:#92400e}.sync-status.syncing{background:#dbeafe;color:#1d4ed8}.sync-status.offline{background:#fee2e2;color:#dc2626}
@@ -94,19 +94,19 @@ button,.mini,.emp-item{will-change:transform}
 <div id="employees" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><h2>قائمة الموظفين</h2><div class="name-wrap search"><span class="person">👤</span><input class="f-inp" id="empSearch" placeholder="اسم الموظف - اكتب للبحث" autocomplete="off" oninput="empsShown=30;filterEmpSearchDrop();renderEmpsOnly()" onfocus="showEmpDrop()" onblur="hideEmpDrop()"><div class="drop" id="empDrop"></div></div><div id="empsList"></div><button class="f-btn" id="empsMoreBtn" onclick="empsShown+=30;renderEmpsOnly()">عرض المزيد</button></div>
 <div id="trash" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">سلة المهملات 🗑️</div><div class="name-wrap search"><span class="person">🔍</span><input class="f-inp" id="trashSearch" placeholder="ابحث في السلة" autocomplete="off" oninput="renderTrash()"></div><div class="b-actions"><button class="b-edit" onclick="manualArchive()">📦 أرشفة القديم</button><button class="b-edit" onclick="restoreAllTrash()">استرجاع الكل</button><button class="b-del" onclick="emptyTrash()">تفريغ السلة نهائي</button></div><div id="trashList"></div></div>
 <div id="usersPage" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">إدارة المستخدمين 🔑</div><div class="form-card"><input class="f-inp" id="newUserName" placeholder="اسم المستخدم"><input class="f-inp" id="newUserPass" placeholder="الباسورد" inputmode="numeric" maxlength="4"><div class="arrow-wrap"><select class="f-inp" id="newUserRole"><option value="manager">مدير</option><option value="supervisor">مشرف</option><option value="viewer">عرض فقط</option></select></div><button class="f-btn" onclick="addAppUser()">+ إضافة مستخدم</button></div><div id="usersList"></div></div>
-<div id="activityPage" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">سجل النشاط 📜</div><div class="form-card"><div class="f-row"><input class="f-inp" type="date" id="actFrom" onchange="renderActivity()"><input class="f-inp" type="date" id="actTo" onchange="renderActivity()"></div><div class="arrow-wrap"><select class="f-inp" id="actPerson" onchange="renderActivity()"><option value="">كل الأشخاص</option></select></div><div class="arrow-wrap"><select class="f-inp" id="actType" onchange="renderActivity()"><option value="">كل الأعمال</option><option value="دخل مدير">دخل مدير</option><option value="دخل مشرف">دخل مشرف</option><option value="دخل عرض">دخل عرض</option><option value="تسجيل مؤثر">تسجيل مؤثر</option><option value="تسجيل تطبيق">تسجيل تطبيق</option><option value="إضافة">إضافة</option><option value="تعديل">تعديل</option><option value="حذف">حذف</option><option value="نقل">نقل</option></select></div><input class="f-inp" id="activitySearch" placeholder="ابحث باسم أو بعمل" autocomplete="off" oninput="renderActivity()"></div><div class="b-actions"><button class="b-edit" onclick="printActivity()">🖨️ طباعة</button><button class="b-edit" onclick="exportActivityCSV()">📥 تصدير Excel</button><button class="b-del" onclick="clearActivity()">مسح السجل</button></div><div id="activityList"></div></div>
+<div id="activityPage" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">سجل النشاط 📜</div><div class="form-card"><div class="f-row"><input class="f-inp" type="date" id="actFrom" onchange="renderActivity()"><input class="f-inp" type="date" id="actTo" onchange="renderActivity()"></div><div class="arrow-wrap"><select class="f-inp" id="actPerson" onchange="renderActivity()"><option value="">كل الأشخاص</option></select></div><div class="arrow-wrap"><select class="f-inp" id="actType" onchange="renderActivity()"><option value="">كل الأعمال</option><option value="تسجيل دخول">تسجيل دخول</option><option value="تسجيل مؤثر">تسجيل مؤثر</option><option value="تسجيل تطبيق">تسجيل تطبيق</option><option value="إضافة">إضافة</option><option value="تعديل">تعديل</option><option value="حذف">حذف</option><option value="نقل">نقل</option></select></div><input class="f-inp" id="activitySearch" placeholder="ابحث باسم أو بعمل" autocomplete="off" oninput="renderActivity()"></div><div class="b-actions"><button class="b-edit" onclick="printActivity()">🖨️ طباعة</button><button class="b-edit" onclick="exportActivityCSV()">📥 تصدير Excel</button><button class="b-del" onclick="clearActivity()">مسح السجل</button></div><div id="activityList"></div></div>
 <div id="sagel" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="day-card"><div class="lbl">اليوم</div><div class="day-input"><input type="date" id="sagelDate" onchange="changeDate(this.value)"></div></div><button class="f-btn" style="margin-top:10px" onclick="goToday()">ارجع للنهارده</button><div class="sagel-title-card"><b>سجل اليوم</b><span id="sagelDateText"></span></div><div id="todaySummary"></div><div class="sec-title">مؤثرات اليوم</div><div id="saved"></div><div class="sec-title">تطبيقات اليوم ⚡</div><div id="todayAppsInSagel"></div></div>
 <div id="apps" class="hidden page-full"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="apps-hero"><h2>التطبيقات</h2><p id="appsMonth"></p><span id="appsPeriod2"></span></div><div class="grid"><div class="mini" style="border-top-color:#2563eb" onclick="show('appAdd')"><div class="ico">👤</div><b>تسجيل التطبيق</b></div><div class="mini" style="border-top-color:#f59e0b" onclick="show('appToday')"><div class="ico">⚡</div><b>تطبيقات اليوم</b><small id="todayAppsCount">0</small></div><div class="mini" style="border-top-color:#7c3aed" onclick="show('appBalance')"><div class="ico">💰</div><b>رصيد التطبيق</b></div><div class="mini" style="border-top-color:#16a34a" onclick="show('appReport')"><div class="ico">📊</div><b>تقرير الشهر</b></div></div></div>
 <div id="appAdd" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">تسجيل التطبيق 👤</div><div class="form-card"><div class="name-wrap"><span class="person">👤</span><input class="f-inp" id="appEmp" placeholder="اسم الموظف - اكتب للبحث" autocomplete="off" oninput="filterAppNames()" onfocus="showAppDrop()" onblur="hideAppDrop()"><div class="drop" id="appDrop"></div></div><div class="arrow-wrap"><input class="f-inp" type="date" id="appDate"></div><div class="arrow-wrap"><select class="f-inp" id="appBranch"></select></div><textarea class="f-inp" id="appNotes" placeholder="ملاحظات"></textarea><button type="button" class="f-btn" onclick="saveApp()">حفظ</button></div><div class="form-card"><div class="sec-title" style="margin:0">فروع التطبيقات 🏢</div><div class="branch-add-row"><input id="newAppBranch" placeholder="اسم فرع جديد للتطبيقات"><button class="add-btn" onclick="addAppBranch()">+ إضافة فرع</button></div><div id="appBranchesList"></div></div></div>
 <div id="appToday" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><h2>تطبيقات اليوم ⚡ - <span class="dateLabel"></span></h2><div id="todayAppsList"></div></div>
 <div id="appBalance" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">رصيد التطبيق 💰</div><div class="balance-card"><b>رصيد التطبيق</b><span id="balancePeriod">من 10 إلى 9</span></div><div class="form-card"><div class="name-wrap search-wrap"><span class="person search-ico" onclick="document.getElementById('balanceName').focus();showBalanceDrop()">👤</span><input class="f-inp" id="balanceName" placeholder="اسم الموظف - اكتب للبحث" autocomplete="off" oninput="filterBalanceNames()" onfocus="showBalanceDrop()" onblur="hideBalanceDrop()" onclick="showBalanceDrop()"><button class="clear-btn hidden" id="clearBalanceBtn" onclick="clearBalanceName()">✕</button><div class="drop" id="balanceDrop"></div></div></div><div id="balanceList"></div></div>
 <div id="externalEmps" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">موظفين المواقع الخارجية 🏗️</div><div class="form-card"><div class="name-wrap"><span class="person">👤</span><input class="f-inp" id="extName" placeholder="اسم الموظف - اكتب للبحث" autocomplete="off" oninput="filterExternalNames()" onfocus="showExternalDrop()" onblur="hideExternalDrop()"><div class="drop" id="extDrop"></div></div><div class="arrow-wrap"><input class="f-inp" type="date" id="extDate"></div><div class="arrow-wrap"><select class="f-inp" id="extBranch"></select></div><textarea class="f-inp" id="extNotes" placeholder="ملاحظات (اختياري)"></textarea><button type="button" class="f-btn" onclick="saveExternal()">حفظ</button></div><div class="rep-tabs" id="externalTabs"></div><div id="externalReportList"></div><div class="sec-title">تفاصيل وملاحظات الشهر 📋</div><div id="externalList"></div></div>
-<div id="appReport" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">تقرير الشهر 📊</div><div class="rep-tabs" id="reportTabs"></div><div class="report-head"><b>تقرير <span class="appsMonthLabel"></span></b><button class="report-print" onclick="printReport()">🖨️ طباعة التقرير</button></div><div id="reportList"></div></div>
-<script>
+<div id="appReport" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">تقرير الشهر 📊</div><div class="rep-tabs" id="reportTabs"></div><div class="report-head"><b>تقرير <span class="appsMonthLabel"></span></b><button class="report-print" onclick="printReport()">🖨️ طباعة التقرير</button></div><div id="reportList"></div></div>accesskey
+  <script>
 const SUPA = supabase.createClient("https://udauosjovijmynmezxsf.supabase.co","sb_publishable_GVoB0inc0s45XgGWA1Uabg_r341ycov");
 let cloudReady=false, isPulling=false, pushTimer=null, empsShown=30, extOffset=0, _archiveAskedThisSession=false, _pushing=false, _syncHideTimer=null, _conflictShown={}, _lastPushAt=0, _syncLastShown=0, _inPushPull=false, _syncRetry=0;
 function setSyncState(s){ try{ let el=document.getElementById('syncStatus'); if(!el) return; clearTimeout(_syncHideTimer); if(s==='syncing' && Date.now()-_syncLastShown<4000 && el.innerText.indexOf('جاري')>=0) return; _syncLastShown=Date.now(); el.className='sync-status '+(s==='pending'?'pending':s==='syncing'?'syncing':s==='offline'?'offline':''); el.innerText = s==='pending'?'● معلق - هيتبعت أول ما النت يرجع':s==='syncing'?'● جاري المزامنة...':s==='offline'?'● بدون اتصال':'● متزامن'; if(s==='synced'){ _syncHideTimer=setTimeout(()=>{ el.classList.add('hide'); }, 3000); } }catch(e){} }
-// v32 SYNC - لكل الموقع: مؤثرات + تطبيقات + مواقع خارجية + فروع + موظفين + سلة + مستخدمين + سجل النشاط
+// v31 SYNC - لكل الموقع: مؤثرات + تطبيقات + مواقع خارجية + فروع + موظفين + سلة + مستخدمين + سجل النشاط
 // أي حفظ لازم يعمل مزامنة - مفيش حفظ من غير push
 function queuePush(force){
   try{ if(!isViewer()) localStorage.setItem('pendingPush','1'); }catch(e){}
@@ -117,7 +117,7 @@ function queuePush(force){
   clearTimeout(pushTimer);
   pushTimer=setTimeout(()=>{ pushToCloud(); }, 300);
 }
-// v32 SYNC: لو فشل الـ push، يعيد المحاولة لوحده 5 مرات
+// v31 SYNC: لو فشل الـ push، يعيد المحاولة لوحده 5 مرات
 function scheduleSyncRetry(){
   _syncRetry++;
   if(_syncRetry>5){ _syncRetry=0; setSyncState('pending'); return; }
@@ -154,7 +154,7 @@ function dedupeExternal(list){ let seen={}, out=[]; (list||[]).forEach(x=>{ let 
 let idleTimer=null, idleSetupDone=false;
 function resetIdleTimer(){ try{ clearTimeout(idleTimer); idleTimer=setTimeout(()=>{ try{ doLogout(); }catch(e){ location.reload(); } }, 600000); }catch(e){} }
 function setupIdle(){ if(idleSetupDone) return; idleSetupDone=true; ['mousemove','keydown','touchstart','click','scroll','wheel','pointerdown'].forEach(ev=>{ document.addEventListener(ev, resetIdleTimer, {passive:true}); }); document.addEventListener('visibilitychange', ()=>{ resetIdleTimer(); }); window.addEventListener('pagehide', ()=>{ try{ localStorage.setItem('leftAt', String(Date.now())); }catch(e){} }); resetIdleTimer(); }
-// v32 FIX: ensureIds بيكتب مباشرة في localStorage من غير ما يعمل push - عشان ميبعتش داتا قديمة فوق الجديدة قبل أول pull
+// v31 FIX: ensureIds بيكتب مباشرة في localStorage من غير ما يعمل push - عشان ميبعتش داتا قديمة فوق الجديدة قبل أول pull
 function ensureIds(){ let ch=false; let eff=arr(get('effects',[])); eff.forEach(x=>{ if(!x.uid){ x.uid=makeId(); ch=true; } if(!x.updatedAt){ x.updatedAt=Date.now(); ch=true; } }); if(ch) try{localStorage.setItem('effects', JSON.stringify(eff))}catch(e){} let apps=arr(get('apps',[])); let chA=false; apps.forEach(x=>{ if(!x.uid){ x.uid=makeId(); chA=true; } if(!x.updatedAt){ x.updatedAt=Date.now(); chA=true; } }); if(chA) try{localStorage.setItem('apps', JSON.stringify(apps))}catch(e){} let ext=getExternal(); let ch2=false; ext.forEach(x=>{ if(!x.uid){ x.uid=makeId(); ch2=true; } if(!x.updatedAt){ x.updatedAt=Date.now(); ch2=true; } }); if(ch2) try{localStorage.setItem('externalEmps', JSON.stringify(dedupeExternal(ext)))}catch(e){} }
 function isAdmin(){ try{ return localStorage.getItem('currentRole')==='admin'; }catch(e){ return false; } }
 function isViewer(){ try{ return localStorage.getItem('currentRole')==='viewer'; }catch(e){ return false; } }
@@ -178,45 +178,22 @@ function fmtWhen(d){
     return pad(cp.day)+'/'+pad(cp.month)+'/'+cp.year+' - '+h12+':'+tp.minute+' '+suffix;
   }catch(e){ let pad=n=>String(n).padStart(2,'0'); let dd=d||new Date(); return pad(dd.getDate())+'/'+pad(dd.getMonth()+1)+'/'+dd.getFullYear()+' - '+pad(dd.getHours())+':'+pad(dd.getMinutes()); }
 }
-// v32 - اسم فعل الدخول حسب الدور: دخل مدير / دخل مشرف / دخل عرض
-// الأدمن زي ما هو - مش بيتسجل خالص
-function loginActionForRole(r){ if(r==='manager') return 'دخل مدير'; if(r==='supervisor') return 'دخل مشرف'; if(r==='viewer') return 'دخل عرض'; return 'تسجيل دخول'; }
-function isLoginAction(a){ return a==='تسجيل دخول' || (typeof a==='string' && a.indexOf('دخل ')===0); }
-// v32 - تسجيل الدخول مرة واحدة في اليوم لكل شخص + دور
-// لو فضل فاتح وماعملش خروج، هيتسجل مرة واحدة بس في اليوم ده - وتاني يوم لما يفتح هيتسجل تاني
-// force=true معناها دخول جديد فعلي (كتب الاسم والباسورد) - يتسجل حتى لو اتسجل النهاردة قبل كده
-async function logDailyLogin(force){
-  try{
-    let name=currentUserName(); if(!name) return false;
-    let role=localStorage.getItem('currentRole')||'';
-    if(role==='admin') return false;
-    let day=''; try{ day=cairoToday(); }catch(e){ let d=new Date(); day=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
-    let key=day+'|'+name+'|'+role;
-    if(!force){
-      try{ if(localStorage.getItem('lastLoginLog')===key) return false; }catch(e){}
-    }
-    try{ localStorage.setItem('lastLoginLog', key); }catch(e){}
-    await logActivity(loginActionForRole(role), 'دخل الموقع');
-    return true;
-  }catch(e){ return false; }
-}
-// v32 FIX - سجل النشاط:
-// 1) الأدمن ميتسجلش دخوله ولا أي نشاط دخول - الكل ماعدا الأدمن - زي ما هو
-// 2) المدير / المشرف: أي حاجة يعملها بتتزامن فوراً عن طريق queuePush + جدول activity_log - فبتظهر عند كل اللي معاهم صلاحية المدير
-// 3) العرض: مبيعرفش يعمل push كامل (عشان ميبوظش الداتا) - بس دخوله بيتسجل في جدول activity_log لوحده، والمدير بيسحبه في كل pull - فدخوله هيبان برضه
-// 4) v32: الدخول بيتبعت بـ await pushToCloud قبل الـ reload في doUnifiedLogin - وإلا كان بيضيع
+// v31 FIX - سجل النشاط:
+// 1) الأدمن ميتسجلش دخوله - الكل ماعدا الأدمن
+// 2) المستخدم العادي كان مش بيتسجل لأن Supabase بيرفضه (من غير حساب) - دلوقتي بيتزامن مع باقي الداتا عن طريق app_state
+// 3) queuePush بعد كل نشاط - فالدخول هيوصل للكل لوحده من غير زرار مزامنة
+// 4) v31: الدخول بيتبعت بـ await pushToCloud قبل الـ reload في doUnifiedLogin - وإلا كان بيضيع
 async function logActivity(action, detail){
   try{
     let name=currentUserName(); if(!name) return;
     let role=localStorage.getItem('currentRole')||'';
-    if(role==='admin' && isLoginAction(action)) return;
+    if(role==='admin' && action==='تسجيل دخول') return;
     let item={name:name, role:role, action:action, detail:detail||'', when:fmtWhen(new Date()), ts:Date.now()};
     let list=getActivity(); list.unshift(item); if(list.length>500) list=list.slice(0,500);
     try{ localStorage.setItem('activityLog', JSON.stringify(list)); }catch(e){}
     try{ queuePush(); }catch(e){}
-    // العرض والمدير والمشرف كلهم بيحاولوا يكتبوا في جدول النشاط - ده الطريق اللي بيوصل الدخول للكل حتى لو الـ push الكامل مقفول للعرض
     try{ await SUPA.from('activity_log').insert({name:name, role:role, action:action, detail:detail||'', when_text:item.when, ts:item.ts}); }catch(e){}
-    if(canSeeActivity() && isLoginAction(action) && role!=='admin'){ try{ let dot=$('activityDot'); if(dot) dot.classList.remove('hidden'); }catch(e){} }
+    if(canSeeActivity() && action==='تسجيل دخول' && role!=='admin'){ try{ let dot=$('activityDot'); if(dot) dot.classList.remove('hidden'); }catch(e){} }
   }catch(e){}
 }
 function toggleDark(){ document.body.classList.toggle('dark'); try{ localStorage.setItem('darkMode', document.body.classList.contains('dark')?'1':'0'); }catch(e){} }
@@ -233,14 +210,11 @@ async function checkAuth(){
   const res = await SUPA.auth.getSession();
   let data=res.data;
   if(data.session){
-    // الأدمن زي ما هو - مفيش تسجيل دخول ولا نشاط
     try{ localStorage.setItem('currentRole','admin'); localStorage.setItem('currentUser', JSON.stringify({name: data.session.user.email, role:'admin'})); }catch(e){}
     setupIdle();
     return true;
   }
-  // v32: اللي راجع فاتح من غير ما يسجل خروج - سجّل دخوله مرة واحدة في اليوم ده
-  // ده اللي كان ناقص قبل كده: كان بيدخل من غير ما يتكتب إنه دخل
-  try{ let u=JSON.parse(localStorage.getItem('currentUser')||'{}'); if(u && u.role && u.role!=='admin' && u.name){ localStorage.setItem('currentRole',u.role); setupIdle(); try{ logDailyLogin(false); }catch(e){} return true; } }catch(e){}
+  try{ let u=JSON.parse(localStorage.getItem('currentUser')||'{}'); if(u && u.role && u.role!=='admin' && u.name){ localStorage.setItem('currentRole',u.role); setupIdle(); return true; } }catch(e){}
   document.body.style.background='linear-gradient(160deg,#1d4ed8 0%,#7c3aed 55%,#ec4899 100%)';
   document.body.style.minHeight='100vh';
   document.body.innerHTML = `<div id="offlineOverlay" class="offline-overlay hidden"><div class="offline-card"><div class="o-ico">📶</div><h2>لا يوجد اتصال</h2><p>تحقق من اتصالك بالإنترنت<br>هنفتح لوحدنا أول ما النت يرجع</p><div class="offline-dots"><span></span><span></span><span></span></div><div class="o-wifi">جارى المحاولة تلقائياً...</div></div></div><div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Arial;direction:rtl"><div style="width:100%;max-width:380px;background:#fff;border-radius:28px;padding:32px 24px 26px;box-shadow:0 25px 60px rgba(0,0,0,.35);text-align:center"><div style="width:76px;height:76px;margin:0 auto;background:linear-gradient(135deg,#1d4ed8,#7c3aed);border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 10px 25px rgba(29,78,216,.35)">📋</div><h2 style="margin:16px 0 4px;font-size:26px;color:#111">قسم أ</h2><p style="margin:0 0 22px;color:#94a3b8;font-size:14px">أهلاً بيك، سجل دخول للمتابعة</p><div style="text-align:right"><label style="font-size:13px;font-weight:900;color:#334155">اسم المستخدم</label><input id="uName" placeholder="اسم المستخدم" style="width:100%;padding:15px 14px;margin:8px 0 14px;border-radius:14px;border:1.5px solid #e2e8f0;font-size:16px;outline:0;background:#f8fafc"><label style="font-size:13px;font-weight:900;color:#334155">الباسورد</label><input id="uPass" placeholder="الباسورد" type="password" onkeydown="if(event.key==='Enter')doUnifiedLogin()" style="width:100%;padding:15px 14px;margin:8px 0 18px;border-radius:14px;border:1.5px solid #e2e8f0;font-size:16px;outline:0;background:#f8fafc"><button onclick="doUnifiedLogin()" style="width:100%;padding:16px;background:linear-gradient(90deg,#1d4ed8,#7c3aed);color:#fff;border:0;border-radius:14px;font-weight:900;font-size:17px;box-shadow:0 8px 20px rgba(29,78,216,.3)">دخول</button></div><p id="lMsg" style="color:#dc2626;font-size:14px;font-weight:800;min-height:20px;margin:12px 0 0"></p><p style="margin:18px 0 0;color:#cbd5e1;font-size:12px">نظام إدارة المؤثرات والتطبيقات</p></div></div>`;
@@ -264,12 +238,10 @@ async function doUnifiedLogin(){
       resetLock();
       let role=found.role||'manager';
       try{ localStorage.setItem('currentUser', JSON.stringify({name:found.name, role:role})); localStorage.setItem('currentRole',role); }catch(e){}
-      // v32: دخول فعلي - يتسجل بالدور بتاعه: دخل مدير / دخل مشرف / دخل عرض - حتى لو اتسجل النهاردة قبل كده
-      await logDailyLogin(true);
-      // v32 FIX: لازم نستنى الـ push يتبعت قبل الـ reload - وإلا الدخول هيضيع ومش هيوصل للجهاز التاني
-      // العرض مبيعرفش يعمل push كامل - دخوله بيوصل عن طريق جدول activity_log اللي اتكتب فوق
+      await logActivity('تسجيل دخول','دخل الموقع');
+      // v31 FIX: لازم نستنى الـ push يتبعت قبل الـ reload - وإلا الدخول هيضيع ومش هيوصل للجهاز التاني
       document.getElementById('lMsg').innerText='جارى تسجيل الدخول...';
-      try{ if(!isViewer()){ cloudReady=true; await pushToCloud(); } }catch(e){}
+      try{ cloudReady=true; await pushToCloud(); }catch(e){}
       location.reload();
       return;
     }
@@ -279,7 +251,7 @@ async function doUnifiedLogin(){
     if(!res1.error){
       resetLock();
       try{ localStorage.setItem('currentRole','admin'); localStorage.setItem('currentUser', JSON.stringify({name:email, role:'admin'})); }catch(e){}
-      // الأدمن ميتسجلش دخوله - زي ما اتفقنا - مش هلمسه
+      // الأدمن ميتسجلش دخوله - زي ما اتفقنا
       location.reload();
       return;
     }
@@ -312,7 +284,7 @@ function changeAdminPass(){
     }catch(e){ popupOk('فشل التغيير','حصل خطأ حاول تانى','⚠️'); }
   });
 }
-  const $=id=>document.getElementById(id);
+    const $=id=>document.getElementById(id);
 function set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 const months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],STS=['راحة','غياب','سنوى','دعم','عودة','بدون راتب','منحة','مخالفة','بدل راحة','اول يوم عمل','استقالة','استدعاء','إصابة عمل'];
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
@@ -328,7 +300,7 @@ function cleanupTrash(){let t=arr(get('trash',[])),now=Date.now(),kept=t.filter(
 function markDeletedForTrash(tp,dat){ try{ if(!dat) return; if(tp==='effect'||tp==='app'||tp==='external'){ if(dat.uid) addDeletedId(dat.uid); } else if(tp==='emp'){ if(dat.emp&&dat.emp.id!=null) addDeletedId('emp:'+String(dat.emp.id)); } else if(tp==='branch'){ if(dat.name) addDeletedId('branch:'+norm(dat.name)); (dat.emps||[]).forEach(e=>{ if(e.id!=null) addDeletedId('emp:'+String(e.id)); }); } else if(tp==='appBranch'){ if(typeof dat==='string') addDeletedId('appBranch:'+norm(dat)); else if(dat&&dat.name) addDeletedId('appBranch:'+norm(dat.name)); } else if(tp==='groupEffect'||tp==='groupApp'||tp==='groupExternal'){ (dat.items||[]).forEach(d=>{ if(d.uid) addDeletedId(d.uid); }); } }catch(e){} }
 function addToTrash(tp,dat,txt,silent){let t=cleanupTrash();let it={};it.id=Date.now()+'-'+Math.random().toString(36).slice(2);it.type=tp;it.data=dat;it.txt=txt;it.ts=Date.now();t.unshift(it);try{ localStorage.setItem('trash', JSON.stringify(t)); }catch(e){}markDeletedForTrash(tp,dat);if(!silent)toast('اتنقل لسلة المهملات');return it.id}
 cleanupTrash(); ensureIds();
-// v32: التنظيف بيخلي الأحدث - لكل الأقسام
+// v31: التنظيف بيخلي الأحدث - لكل الأقسام
 function dedupeAllEmps(){
   try{
     let changed=false;
@@ -450,7 +422,7 @@ function manualArchive(){
   popupConfirm('أرشفة تلقائية','فيه '+nEff+' مؤثر قديم و '+nApp+' تطبيق قديم و '+nExt+' موقع خارجي قديم. ننقلهم لسلة المهملات ؟\nهيفضلوا في السلة 60 يوم وبعدها يتمسحوا نهائي',ok=>{ if(ok) doAutoArchive(); });
 }
 function promptAutoArchive(){try{if(_archiveAskedThisSession) return; let nEff=arr(get('effects',[])).filter(isOldEffect).length,nApp=arr(get('apps',[])).filter(isOldApp).length,nExt=getExternal().filter(isOldExternal).length;if(!nEff&&!nApp&&!nExt)return;_archiveAskedThisSession=true;setTimeout(()=>{try{let dump=buildFullDump();localStorage.setItem('backupAuto',JSON.stringify(dump));localStorage.setItem('backupAutoDate',new Date().toISOString())}catch(e){}popupConfirm('أرشفة تلقائية','فيه '+nEff+' مؤثر قديم و '+nApp+' تطبيق قديم و '+nExt+' موقع خارجي قديم. ننقلهم لسلة المهملات ؟\nهيفضلوا في السلة 60 يوم وبعدها يتمسحوا نهائي',ok=>{if(ok)doAutoArchive();else toast('تم إلغاء الأرشفة - هسألك تاني المرة الجاية')})},800)}catch(e){}}
-  function updateDates(){try{let d=new Date(selectedDate+'T00:00:00'),p=getPeriod(d);if($('todayText'))$('todayText').innerText=fmt(selectedDate);document.querySelectorAll('.dateLabel').forEach(e=>e.innerText=fmt(selectedDate));if($('monthText'))$('monthText').innerText=p.monthName;if($('appsMonth'))$('appsMonth').innerText=p.monthName;if($('periodText'))$('periodText').innerText=p.period;if($('appsPeriod2'))$('appsPeriod2').innerText=p.period;document.querySelectorAll('.appsMonthLabel').forEach(e=>e.innerText=getReportPeriod().monthName);if($('balancePeriod'))$('balancePeriod').innerText=p.short;if($('yearNum'))$('yearNum').innerText=yearNum;if($('yearCardNum'))$('yearCardNum').innerText=cairoYear();if($('homeYearText'))$('homeYearText').innerText='السنة: '+d.getFullYear()+' (1 يناير - 31 ديسمبر)';if($('datePicker'))$('datePicker').value=selectedDate;if($('sagelDate'))$('sagelDate').value=selectedDate;if($('sagelDateText'))$('sagelDateText').innerText=selectedDate;if($('appDate'))$('appDate').value=selectedDate}catch(e){}}
+    function updateDates(){try{let d=new Date(selectedDate+'T00:00:00'),p=getPeriod(d);if($('todayText'))$('todayText').innerText=fmt(selectedDate);document.querySelectorAll('.dateLabel').forEach(e=>e.innerText=fmt(selectedDate));if($('monthText'))$('monthText').innerText=p.monthName;if($('appsMonth'))$('appsMonth').innerText=p.monthName;if($('periodText'))$('periodText').innerText=p.period;if($('appsPeriod2'))$('appsPeriod2').innerText=p.period;document.querySelectorAll('.appsMonthLabel').forEach(e=>e.innerText=getReportPeriod().monthName);if($('balancePeriod'))$('balancePeriod').innerText=p.short;if($('yearNum'))$('yearNum').innerText=yearNum;if($('yearCardNum'))$('yearCardNum').innerText=cairoYear();if($('homeYearText'))$('homeYearText').innerText='السنة: '+d.getFullYear()+' (1 يناير - 31 ديسمبر)';if($('datePicker'))$('datePicker').value=selectedDate;if($('sagelDate'))$('sagelDate').value=selectedDate;if($('sagelDateText'))$('sagelDateText').innerText=selectedDate;if($('appDate'))$('appDate').value=selectedDate}catch(e){}}
 const openCalendar=()=>{let p=$('datePicker');if(p.showPicker) p.showPicker(); else p.click();};
 function changeDate(v){if(!v)return;selectedDate=v;try{localStorage.setItem('selectedDate',v)}catch(e){}updateDates();render()}
 function goToday(){selectedDate=cairoToday();try{localStorage.setItem('selectedDate',selectedDate)}catch(e){}updateDates();render()}
@@ -478,7 +450,7 @@ window.addEventListener('online', ()=>{
   try{ pullFromCloud(); }catch(e){}
 });
 window.addEventListener('offline', ()=>{ showOffline(); });
-  function resetTasgeel(){try{$('tName').value='';$('tId').value='';$('tBranch').value='';$('tStatus').value='راحة';$('tFrom').value='';$('tTo').value='';$('tNotes').value='';$('daysCount').innerText='-';$('nameDrop').classList.remove('show')}catch(e){}}
+    function resetTasgeel(){try{$('tName').value='';$('tId').value='';$('tBranch').value='';$('tStatus').value='راحة';$('tFrom').value='';$('tTo').value='';$('tNotes').value='';$('daysCount').innerText='-';$('nameDrop').classList.remove('show')}catch(e){}}
 function show(id, opts){
   try{
     opts=opts||{};
@@ -507,8 +479,8 @@ function deleteSelectedBranch(){if(!canEdit())return toast('حسابك عرض ف
 function openSelectedBranch(){if(!data.branches.length)return popupOk('لا يوجد فروع','ضيف فرع الأول','⚠️');openBranch(selIdx())}
 function openBranch(i){currentBranch=i;show('branchDetail');$('branchDetailTitle').innerText='🏢 '+data.branches[i].name;renderBranchEmps()}
 function getFilteredActivity(){ let list=getActivity(); let q=norm($('activitySearch')?$('activitySearch').value:''); let person=$('actPerson')?$('actPerson').value:''; let type=$('actType')?$('actType').value:''; let from=$('actFrom')?$('actFrom').value:''; let to=$('actTo')?$('actTo').value:''; if(q) list=list.filter(x=>norm(x.name).indexOf(q)>=0||norm(x.action).indexOf(q)>=0||norm(x.detail).indexOf(q)>=0); if(person) list=list.filter(x=>x.name===person); if(type) list=list.filter(x=>norm(x.action).indexOf(norm(type))>=0); if(from||to){ list=list.filter(x=>{ let d=x.when||''; let m=d.match(/(\d+)\/(\d+)\/(\d+)/); if(!m) return true; let iso=m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'); if(from && iso<from) return false; if(to && iso>to) return false; return true; }); } return list; }
-// v32: كل رسائل الفراغ بقت "لا يوجد" بس - أشيك
-function renderActivity(){ if(!canSeeActivity()) return; let list=getActivity(); let sel=$('actPerson'); if(sel){ let names=[]; list.forEach(x=>{ if(names.indexOf(x.name)<0) names.push(x.name); }); let cur=sel.value; sel.innerHTML='<option value="">كل الأشخاص</option>'+names.map(n=>`<option ${n===cur?'selected':''}>${esc(n)}</option>`).join(''); } let f=getFilteredActivity(); if(!$('activityList')) return; $('activityList').innerHTML = !f.length ? '<div class="white">لا يوجد</div>' : f.map(x=>{ let ico=isLoginAction(x.action)?'🔑':x.action.indexOf('حذف')>=0?'🗑️':x.action.indexOf('تعديل')>=0?'✏️':x.action.indexOf('إضافة')>=0?'➕':'📝'; return `<div class="log-item"><div class="log-ico">${ico}</div><div><b>${esc(x.name)}</b> <span class="role-badge ${x.role==='viewer'?'viewer':x.role==='manager'?'manager':''}">${roleLabel(x.role)}</span><small>${esc(x.action)} - ${esc(x.detail)}</small></div><div class="log-time">${esc(x.when)}</div></div>`; }).join(''); }
+// v31: كل رسائل الفراغ بقت "لا يوجد" بس - أشيك
+function renderActivity(){ if(!canSeeActivity()) return; let list=getActivity(); let sel=$('actPerson'); if(sel){ let names=[]; list.forEach(x=>{ if(names.indexOf(x.name)<0) names.push(x.name); }); let cur=sel.value; sel.innerHTML='<option value="">كل الأشخاص</option>'+names.map(n=>`<option ${n===cur?'selected':''}>${esc(n)}</option>`).join(''); } let f=getFilteredActivity(); if(!$('activityList')) return; $('activityList').innerHTML = !f.length ? '<div class="white">لا يوجد</div>' : f.map(x=>{ let ico=x.action.indexOf('دخول')>=0?'🔑':x.action.indexOf('حذف')>=0?'🗑️':x.action.indexOf('تعديل')>=0?'✏️':x.action.indexOf('إضافة')>=0?'➕':'📝'; return `<div class="log-item"><div class="log-ico">${ico}</div><div><b>${esc(x.name)}</b> <span class="role-badge ${x.role==='viewer'?'viewer':x.role==='manager'?'manager':''}">${roleLabel(x.role)}</span><small>${esc(x.action)} - ${esc(x.detail)}</small></div><div class="log-time">${esc(x.when)}</div></div>`; }).join(''); }
 function printActivity(){ let f=getFilteredActivity(); if(!f.length) return toast('لا يوجد'); printDoc({title:'سجل النشاط', sub:'عدد السجلات: '+f.length, badge:'سجل النشاط', info1:'', info2:'', head:['الشخص','الدور','العمل','التفاصيل','التاريخ والوقت'], rows:f.map(x=>[x.name, roleLabel(x.role), x.action, x.detail, x.when])}); }
 function exportActivityCSV(){
   let f=getFilteredActivity();
@@ -523,7 +495,7 @@ function exportActivityCSV(){
   toast('تم تصدير السجل');
 }
 function clearActivity(){ if(!isAdmin()) return toast('مسح السجل للأدمن بس'); popupConfirm('مسح السجل','هتمسح سجل النشاط كله ؟ هنحفظ نسخة احتياطية الأول',async ok=>{ if(!ok) return; try{ localStorage.setItem('activityLogBackup', JSON.stringify(getActivity())); }catch(e){} let clearAt=Date.now(); try{ localStorage.setItem('activityClearedAt', String(clearAt)); }catch(e){} try{ localStorage.setItem('activityLog', JSON.stringify([])); }catch(e){} try{ await SUPA.from('activity_log').delete().neq('id',0); }catch(e){} queuePush(true); renderActivity(); toast('تم مسح السجل نهائي - مش هيرجع تاني'); }); }
-  function renderBranchEmps(){try{let list=[].concat(data.branches[currentBranch].emps||[]).map((e,j)=>{ let c={}; for(let k in e) c[k]=e[k]; c._j=j; return c; }).sort((a,b)=>(parseInt(normId(a.id))||999999)-(parseInt(normId(b.id))||999999));$('branchEmpsList').innerHTML=list.map(e=>`<div class="emp-item" onclick="openEmp(${currentBranch},${e._j},'branchDetail')"><div><b>👤 ${esc(e.name)}</b><small>ID: ${esc(e.id)}</small></div><span>‹</span></div>`).join('')||'<div class="white">لا يوجد</div>'}catch(e){}}
+    function renderBranchEmps(){try{let list=[].concat(data.branches[currentBranch].emps||[]).map((e,j)=>{ let c={}; for(let k in e) c[k]=e[k]; c._j=j; return c; }).sort((a,b)=>(parseInt(normId(a.id))||999999)-(parseInt(normId(b.id))||999999));$('branchEmpsList').innerHTML=list.map(e=>`<div class="emp-item" onclick="openEmp(${currentBranch},${e._j},'branchDetail')"><div><b>👤 ${esc(e.name)}</b><small>ID: ${esc(e.id)}</small></div><span>‹</span></div>`).join('')||'<div class="white">لا يوجد</div>'}catch(e){}}
 function addEmpToBranch(){
   if(!canEdit()) return toast('حسابك عرض فقط');
   let n=$('newEmpName').value.trim(), id=$('newEmpId').value.trim();
@@ -568,7 +540,7 @@ function autoFill(){let v=$('tName').value.trim();if(!v){$('tId').value='';$('tB
 function getAppBranches(){return arr(get('appBranches',[]))}
 function getAppNames(){return arr(get('appNames',[]))}
 function getAllAppNames(){let fromApps=[]; arr(get('apps',[])).forEach(a=>{ let nm=(a.name||'').trim(); if(nm && fromApps.indexOf(nm)<0) fromApps.push(nm); });let all=[].concat(getAppNames());fromApps.forEach(n=>{if(!all.some(x=>norm(x)===norm(n)))all.push(n)});return all}
-// v32: السنة = مؤثرات بس - اللي عنده تطبيق بس مش هيظهر
+// v31: السنة = مؤثرات بس - اللي عنده تطبيق بس مش هيظهر
 function getYearNames(){
   let s={};
   arr(get('effects',[])).forEach(x=>{
@@ -614,8 +586,8 @@ function isEffectOverlap(name, from, to, ignoreIdx){
 function renderEmpEffectsHTML(list, year){
   if(!list.length) return '<div class="white">لا يوجد</div>';
   return list.map(x=>`<div class="effect"><div class="e-info"><b>${esc(x.status)}</b><small>${esc(fmtRange(x.from,x.to))}</small>${x.notes?`<span class="note">${esc(x.notes)}</span>`:''}</div><div class="e-days"><div class="badge">${x.days} يوم</div></div><div class="e-actions"><button class="e-edit" onclick="editEffect(${x.idx})">تعديل</button><button class="e-del" onclick="deleteEffect(${x.idx})">حذف</button></div></div>`).join('');
-  }
-  function showBalanceDrop(){filterBalanceNames()}
+    }
+    function showBalanceDrop(){filterBalanceNames()}
 function hideBalanceDrop(){setTimeout(()=>$('balanceDrop').classList.remove('show'),200)}
 function clearBalanceName(){$('balanceName').value='';$('clearBalanceBtn').classList.add('hidden');renderBalance();showBalanceDrop();$('balanceName').focus()}
 function filterBalanceNames(){let q=norm($('balanceName').value);let names=getAllAppNames().filter(n=>!q||norm(n).indexOf(q)>=0);$('balanceDrop').innerHTML=appDropHTML(names,'bal');$('balanceDrop').classList.toggle('show',!!$('balanceDrop').innerHTML)}
@@ -627,8 +599,12 @@ function getBalanceCalc(list){
   return { total:total, by:byOut };
 }
 function getBalanceData(){let n=$('balanceName')?$('balanceName').value.trim():'',p=getPeriod(new Date(selectedDate+'T00:00:00'));if(!n)return null;let list=arr(get('apps',[])).filter(a=>norm(a.name)===norm(n)&&a.period===p.key).sort((a,b)=>toISO(a.date)<toISO(b.date)?-1:1);return{ n:n,p:p,list:list,calc:getBalanceCalc(list)}}
+// v31: كل رسائل الفراغ بقت "لا يوجد" بس - أشيك - والشرح الطويل اللي كان في الصورة اتشال خالص
+// زرار حذف الاسم لسه موجود فوق، جنب الاسم
 function renderBalance(){try{let d=getBalanceData();if(!d||!$('balanceList'))return;if(!d.n){$('balanceList').innerHTML='<div class="white">لا يوجد</div>';return}let n=d.n,list=d.list,calc=d.calc;if(!list.length){
 $('balanceList').innerHTML=`<div class="bal-head"><b>👤 ${esc(n)}</b><div style="display:flex;gap:6px"><button class="bal-print" style="background:#dc2626" onclick="deleteBalanceName()">🗑️ حذف الاسم</button></div></div><div class="white">لا يوجد</div>`;return}$('balanceList').innerHTML=`<div class="bal-head"><b>👤 ${esc(n)}</b><div style="display:flex;gap:6px"><button class="bal-print" onclick="printBalance()">🖨️ طباعة</button><button class="bal-print" style="background:#dc2626" onclick="deleteBalanceName()">🗑️ حذف الاسم</button></div></div><div class="bal-table"><div class="bal-table-head"><span>الاسم</span><span>الفرع</span><span>التاريخ</span></div>${list.map(a=>`<div class="bal-row"><span>${esc(a.name)}</span><span class="br"><b>🏢 ${esc(a.branch||'')}</b>${a.notes?`<small>✏️ ${esc(a.notes)}</small>`:''}</span><span>📅 ${esc(toISO(a.date))}</span></div>`).join('')}</div><div class="bal-total-green"><b>الإجمالي (أيام مختلفة)</b><span>${calc.total} يوم</span></div>${Object.keys(calc.by).map(b=>`<div class="bal-branch"><b>🏢 ${esc(b)}</b><span>${calc.by[b].size} يوم</span></div>`).join('')}`}catch(e){}}
+// v31: حذف الاسم من رصيد التطبيق - بيمسح الاسم من قايمة التطبيقات + كل تطبيقاته في كل الشهور، وبيوديها السلة عشان لو حبيتي ترجعيها
+// مش بيمسح الموظف من المؤثرات ولا من قائمة الموظفين - زي ما اتفقنا
 function deleteBalanceName(){
   if(!canEdit()) return toast('حسابك عرض فقط');
   let n=$('balanceName')?$('balanceName').value.trim():'';
@@ -637,8 +613,10 @@ function deleteBalanceName(){
   let mine=allApps.filter(a=>norm(a.name)===norm(n));
   popupConfirm('حذف الاسم من التطبيقات','هتمسحي اسم '+n+' من التطبيقات خالص ؟\n\n- هيتشال من قايمة البحث في التطبيقات\n- وهيتمسح ليه '+mine.length+' تطبيق (هيروحوا سلة المهملات وتقدري ترجعيهم)\n- مش هيتمسح من المؤثرات ولا من قائمة الموظفين',ok=>{
     if(!ok) return;
+    // 1 - امسحي الاسم من قايمة الأسماء المحفوظة
     let names=getAppNames().filter(x=>norm(x)!==norm(n));
     set('appNames', names);
+    // 2 - انقلي كل تطبيقاته للسلة في مجموعة واحدة
     if(mine.length){
       let t=cleanupTrash();
       t.unshift({id:'grp-app-del-'+Date.now(), type:'groupApp', data:{period:'all', label:'تطبيقات محذوفة', items:JSON.parse(JSON.stringify(mine))}, txt:'📦 تطبيقات محذوفة: '+n+' - '+mine.length+' تطبيق', ts:Date.now()});
@@ -648,6 +626,7 @@ function deleteBalanceName(){
       set('apps', rest);
     }
     logActivity('حذف اسم تطبيق','حذفت اسم '+n+' من التطبيقات - '+mine.length+' تطبيق راح السلة');
+    // 3 - امسحي الاسم من خانة البحث وحدّثي
     $('balanceName').value='';
     if($('clearBalanceBtn')) $('clearBalanceBtn').classList.add('hidden');
     if($('balanceDrop')) $('balanceDrop').classList.remove('show');
@@ -664,13 +643,13 @@ async function addAppUser(){ if(!isAdmin()) return toast('للأدمن بس'); l
 async function changeUserRole(i, newRole){ if(!isAdmin()) return; let list=getAppUsers(); if(!list[i]) return; let old=list[i].role; list[i].role=newRole; list[i].updatedAt=Date.now(); list[i].uAt=list[i].updatedAt; set('appUsers',list); logActivity('تعديل دور','غيّر دور '+list[i].name+' - كان: '+roleLabel(old)+' | بقى: '+roleLabel(newRole)); renderUsers(); toast('تم تغيير دور '+list[i].name); try{ clearTimeout(pushTimer); await pushToCloud(); }catch(e){} }
 function editAppUserPass(i){ if(!isAdmin()) return; let list=getAppUsers(), u=list[i]; if(!u) return; popupPrompt('تغيير الباسورد','غيّر باسورد '+u.name,'باسورد جديد','',async v=>{ if(!v) return; v=v.trim(); if(!/^\d{4}$/.test(v)) return popupOk('الباسورد غلط','لازم 4 أرقام','⚠️'); let salt=makeSalt(); let cur=getAppUsers(); if(!cur[i]) return; cur[i].pass=hashPass(v,salt); cur[i].salt=salt; cur[i].updatedAt=Date.now(); cur[i].uAt=cur[i].updatedAt; set('appUsers',cur); renderUsers(); toast('تم تغيير باسورد '+u.name); try{ clearTimeout(pushTimer); await pushToCloud(); }catch(e){} }); }
 function deleteAppUser(i){ if(!isAdmin()) return; let list=getAppUsers(), u=list[i]; if(!u) return; popupConfirm('حذف مستخدم','هتمسح '+u.name+' ؟',async ok=>{ if(!ok) return; addDeletedId('user:'+norm(u.name)); let cur=getAppUsers(); cur.splice(i,1); set('appUsers',cur); renderUsers(); toast('تم حذف '+u.name); try{ clearTimeout(pushTimer); await pushToCloud(); }catch(e){} }); }
-  function getEmpEffects(n){ return arr(get('effects',[])).map((e,i)=>{ let c={}; for(let k in e) c[k]=e[k]; c.idx=i; return c; }).filter(e=>norm(e.name)===norm(n)); }
+    function getEmpEffects(n){ return arr(get('effects',[])).map((e,i)=>{ let c={}; for(let k in e) c[k]=e[k]; c.idx=i; return c; }).filter(e=>norm(e.name)===norm(n)); }
 function getEmpEffectsForYear(n,year){ return getEmpEffects(n).filter(x=>isEffectInYear(x, year)); }
 function refreshEmpDetail(){if(!currentEmp)return;let ei=-1;let emps=data.branches[currentEmp.bi].emps||[];for(let i=0;i<emps.length;i++){ if(emps[i].name===currentEmp.name){ ei=i; break; } }if(ei>=0)openEmp(currentEmp.bi,ei,empBack)}
 function openEmp(bi,ei,back){let e=data.branches[bi].emps[ei];if(!e)return;currentEmp={bi:bi,ei:ei,name:e.name,id:e.id,branch:data.branches[bi].name};empBack=back||'branchDetail';show('empDetail');let y=(back==='yearPage'||back==='yearEmpDetail')?yearNum:cairoYear();$('empName').innerText='👤 '+currentEmp.name+' - '+y;$('empId').innerText='ID: '+currentEmp.id;if($('empYearRange')) $('empYearRange').innerText='من 1 يناير إلى 31 ديسمبر '+y;$('empEffects').innerHTML=renderEmpEffectsHTML(getEmpEffectsForYear(currentEmp.name,y), y)}
 function printEmp(){if(!currentEmp)return;let y=(empBack==='yearPage'||empBack==='yearEmpDetail')?yearNum:cairoYear(),eff=getEmpEffectsForYear(currentEmp.name,y);let annual=eff.filter(x=>x.status==='سنوى').reduce((s,x)=>s+x.days,0);printDoc({title:'مؤثرات الموظف',sub:'👤 '+currentEmp.name+' - ID: '+currentEmp.id+' - سنة '+y+' (1 يناير - 31 ديسمبر)',badge:'المؤثرات',info1:'فرع '+currentEmp.branch,info2:'عدد المؤثرات: '+eff.length+' - من 1 يناير إلى 31 ديسمبر '+y,head:['المؤثر','الفترة','الأيام','ملاحظات'],rows:eff.map(x=>[x.status,fmtRange(x.from,x.to),x.days+' يوم',x.notes||'-']),total:['إجمالي السنوى',annual+' يوم']})}
 function moveEmp(){if(!canEdit())return toast('حسابك عرض فقط');if(!currentEmp)return;if(data.branches.length<2)return popupOk('لا يوجد فروع أخرى','ضيف فرع تاني الأول','⚠️');openPopup('🔄','نقل الموظف','اختار الفرع اللي هتنقل ليه '+currentEmp.name,'move',bi=>{if(bi==null||bi===currentEmp.bi)return toast('الموظف في الفرع ده أصلاً');let nw=data.branches[bi].name,nm=currentEmp.name,oldBranch=currentEmp.branch,emp=data.branches[currentEmp.bi].emps.splice(currentEmp.ei,1)[0];emp.updatedAt=Date.now();data.branches[bi].emps.push(emp);let eff=arr(get('effects',[]));eff.forEach(x=>{if(norm(x.name)===norm(nm)){x.branch=nw;x.updatedAt=Date.now();}});set('effects',eff);save();logActivity('نقل موظف','نقل '+nm+' - كان: '+oldBranch+' | بقى: '+nw);currentEmp.bi=bi;currentEmp.ei=data.branches[bi].emps.length-1;currentEmp.branch=nw;render();toast('تم نقل '+nm+' لفرع '+nw);refreshEmpDetail()},{br:true})}
-// v32 FIX: التعديل بيسجل وقت التعديل - والأحدث هو اللي بيكسب في المزامنة، القديم مش هيرجع - لكل الأقسام
+// v31 FIX: التعديل بيسجل وقت التعديل - والأحدث هو اللي بيكسب في المزامنة، القديم مش هيرجع - لكل الأقسام
 function editEmp(){if(!canEdit())return toast('حسابك عرض فقط');if(!currentEmp)return;openPopup('✏️','تعديل الموظف','عدّل الاسم والـ ID','editEmp',v=>{if(!v||!v.name)return;let old=currentEmp.name;let oldId=currentEmp.id;let newName=v.name.trim();let newId=(v.id||'').trim();if(allEmps().some(e=>e.name!==old&&normId(e.id)===normId(newId)&&newId))return popupOk('الـ ID موجود','الـ ID ده مستخدم عند موظف تاني','⚠️');if(oldId && newId && normId(oldId)!==normId(newId)){ addDeletedId('emp:'+String(oldId)); }if(newName!==old){ let dupIdx=-1; let emps=data.branches[currentEmp.bi].emps||[]; for(let i=0;i<emps.length;i++){ if(i!==currentEmp.ei && norm(emps[i].name)===norm(newName)){ dupIdx=i; break; } } if(dupIdx>=0){ emps.splice(dupIdx,1); if(dupIdx<currentEmp.ei) currentEmp.ei--; } }data.branches[currentEmp.bi].emps[currentEmp.ei]={name:newName,id:newId,updatedAt:Date.now()};currentEmp.name=newName;currentEmp.id=newId;let eff=arr(get('effects',[]));eff.forEach(x=>{if(norm(x.name)===norm(old)){x.name=newName;x.updatedAt=Date.now();}});set('effects',eff);save();try{ dedupeAllEmps(); }catch(e){}logActivity('تعديل موظف','عدّل موظف - كان: '+old+' | بقى: '+newName);render();refreshEmpDetail();toast('تم تعديل الموظف')},{i1:true,p1:'اسم الموظف',v1:currentEmp.name,i2:true,p2:'ID الموظف',v2:currentEmp.id})}
 function deleteEmp(){if(!canEdit())return toast('حسابك عرض فقط');if(!currentEmp)return;popupConfirm('نقل للسلة','هتنقل '+currentEmp.name+' لسلة المهملات ؟',ok=>{if(!ok)return;addToTrash('emp',{emp:JSON.parse(JSON.stringify(data.branches[currentEmp.bi].emps[currentEmp.ei])),branch:data.branches[currentEmp.bi].name},'موظف: '+currentEmp.name+' - '+currentEmp.branch);data.branches[currentEmp.bi].emps.splice(currentEmp.ei,1);save();logActivity('حذف موظف','نقل موظف '+currentEmp.name+' للسلة');render();goBack();toast('اتنقل لسلة المهملات')})}
 function editEffect(idx){if(!canEdit())return toast('حسابك عرض فقط');let eff=arr(get('effects',[]))[idx];if(!eff)return;let orig={}; for(let k in eff) orig[k]=eff[k]; let origFrom=eff.from,origTo=eff.to,origDays=eff.days;openPopup('✏️','تعديل المؤثر','عدّل نوع المؤثر والفترة','editEffect',v=>{if(!v)return;let newFrom=v.from||eff.from, newTo=v.to||eff.to||newFrom;if(!newFrom) return popupOk('اختار التاريخ','اختار تاريخ البداية الأول - مينفعش مؤثر من غير تاريخ','⚠️');if(newFrom&&newTo&&newTo<newFrom)return popupOk('التاريخ غلط','تاريخ النهاية قبل البداية','⚠️');let ov=isEffectOverlap(eff.name, newFrom, newTo, idx);if(ov) return popupOk('فيه تداخل','الموظف ده عنده مؤثر '+ov.status+' من '+fmt(ov.from)+' إلى '+fmt(ov.to||ov.from)+' - الفترات دي متداخلة','⚠️');eff.status=v.status;eff.notes=v.notes;eff.from=newFrom;eff.to=newTo;if(eff.from===origFrom&&eff.to===origTo){eff.days=+v.days||origDays}else if(eff.from&&eff.to){let d=Math.round((new Date(eff.to)-new Date(eff.from))/864e5)+1;eff.days=d>0?d:(+v.days||origDays)}else eff.days=+v.days||origDays;if(!eff.uid) eff.uid=makeId();eff.updatedAt=Date.now();let all=arr(get('effects',[]));all[idx]=eff;set('effects',all);queuePush(true);logActivity('تعديل مؤثر','عدّل مؤثر '+eff.name+' - كان: '+orig.status+' / '+orig.days+' يوم / '+fmtRange(orig.from,orig.to)+' | بقى: '+eff.status+' / '+eff.days+' يوم / '+fmtRange(eff.from,eff.to));render();refreshEmpDetail();toast('تم تعديل المؤثر')},{sel:true,vSel:eff.status,i1:true,p1:'عدد الأيام',v1:eff.days,i2:true,p2:'ملاحظات',v2:eff.notes||'',i3:true,v3:eff.from||'',i4:true,v4:eff.to||''})}
@@ -680,7 +659,7 @@ function openYearEmp(bi,ei){let e=data.branches[bi].emps[ei];show('yearEmpDetail
 function saveApp(){if(!canEdit())return toast('حسابك عرض فقط');let n=$('appEmp').value.trim(),br=$('appBranch').value,dt=$('appDate').value||selectedDate,notes=$('appNotes').value.trim();if(!n)return popupOk('اكتب الاسم','اكتب اسم الموظف الأول','⚠️');if(!br)return popupOk('اختر الفرع','ضيف فرع جديد من تحت الأول','⚠️');let a=arr(get('apps',[]));if(a.some(x=>norm(x.name)===norm(n)&&toISO(x.date||'')===toISO(dt)&&norm(x.branch||'')===norm(br)))return popupOk('متسجل أصلاً','التطبيق ده متسجل للموظف ده في نفس اليوم ونفس الفرع','⚠️');let newUid=makeId();a.unshift({uid:newUid,date:fmt(dt),name:n,branch:br,notes:notes,period:getPeriod(new Date(dt+'T00:00:00')).key,updatedAt:Date.now()});set('apps',a);queuePush(true);logActivity('تسجيل تطبيق','سجل تطبيق لـ '+n+' في فرع '+br+' - يوم '+fmt(dt));let an=getAppNames();if(!an.some(x=>norm(x)===norm(n))){an.push(n);set('appNames',an)}$('appEmp').value='';$('appNotes').value='';updateDates();render();$('appBranch').value=br;popupOk('تم إضافة التطبيق','تم إضافة تطبيق '+n)}
 function editApp(idx){if(!canEdit())return toast('حسابك عرض فقط');let apps=arr(get('apps',[])),a=apps[idx];if(!a)return;let orig={}; for(let k in a) orig[k]=a[k]; openPopup('✏️','تعديل التطبيق','عدّل بيانات تطبيق '+a.name,'editApp',v=>{if(!v||!v.name)return;a.name=v.name.trim();a.branch=v.branch||a.branch;a.notes=v.notes;if(v.date){a.date=fmt(v.date);a.period=getPeriod(new Date(v.date+'T00:00:00')).key}if(!a.uid) a.uid=makeId();a.updatedAt=Date.now();let all=arr(get('apps',[]));all[idx]=a;set('apps',all);queuePush(true);logActivity('تعديل تطبيق','عدّل تطبيق - كان: '+orig.name+' / '+orig.branch+' / '+orig.date+' | بقى: '+a.name+' / '+a.branch+' / '+a.date);render();toast('تم تعديل التطبيق')},{sel:true,appSel:true,vSel:a.branch,i1:true,p1:'اسم الموظف',v1:a.name,i2:true,p2:'ملاحظات',v2:a.notes||'',i3:true,v3:toISO(a.date)})}
 function deleteApp(idx){if(!canEdit())return toast('حسابك عرض فقط');let apps=arr(get('apps',[])),a=apps[idx];if(!a)return;popupConfirm('نقل للسلة','هتنقل تطبيق '+a.name+' في يوم '+a.date+' لسلة المهملات ؟',ok=>{if(!ok)return;addToTrash('app',JSON.parse(JSON.stringify(a)),'تطبيق: '+a.name+' - '+a.date);apps.splice(idx,1);set('apps',apps);queuePush(true);logActivity('حذف تطبيق','نقل تطبيق '+a.name+' للسلة');render()})}
-  function getReportPeriod(){
+    function getReportPeriod(){
   let base=getPeriod(new Date(selectedDate+'T00:00:00'));
   let y=+base.key.split('-')[0], m=+base.key.split('-')[1];
   return getPeriod(new Date(y,m-1+reportOffset,15));
@@ -751,8 +730,8 @@ function renderToday(){
     let tApps=arr(get('apps',[])).map((a,i)=>{ let c={}; for(let k in a) c[k]=a[k]; c.idx=i; return c; }).filter(a=>a.date===fmt(selectedDate));
     $('todayAppsInSagel').innerHTML=`<div class="app-sum"><div class="total"><b>إجمالي التطبيقات</b><span>${tApps.length} تطبيق</span></div></div>`+(tApps.map(a=>`<div class="app-item"><div><b>${esc(a.name)}</b><small>${esc(a.branch||'')}${a.notes?` - ${esc(a.notes)}`:''}</small></div><div style="display:flex;flex-direction:column;gap:6px"><button class="t-edit" onclick="editApp(${a.idx})">تعديل</button><button class="t-del" onclick="deleteApp(${a.idx})">حذف</button></div></div>`).join('')||'<div class="white">لا يوجد</div>');
   }catch(e){}
-  }
-  function getExternal(){ try{ let v=JSON.parse(localStorage.getItem('externalEmps')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+       }
+    function getExternal(){ try{ let v=JSON.parse(localStorage.getItem('externalEmps')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
 function getExternalNames(){ try{ let v=JSON.parse(localStorage.getItem('externalNames')||'[]'); if(!Array.isArray(v)) v=[]; let fromData=[]; getExternal().forEach(x=>{ let nm=(x.name||'').trim(); if(nm && fromData.indexOf(nm)<0) fromData.push(nm); }); fromData.forEach(n=>{ if(!v.some(x=>norm(x)===norm(n))) v.push(n); }); return v; }catch(e){ return []; } }
 function showExternalDrop(){ filterExternalNames(); }
 function hideExternalDrop(){ setTimeout(()=>{ if($('extDrop')) $('extDrop').classList.remove('show'); },180); }
@@ -795,6 +774,7 @@ function renderExternalTabs(){
   let curLast=new Date(curD.getFullYear(),curD.getMonth()+1,0).getDate(), prevLast=new Date(prevD.getFullYear(),prevD.getMonth()+1,0).getDate();
   $('externalTabs').innerHTML=`<div class="rep-tab ${extOffset===0?'active':''}" onclick="setExtOffset(0)"><b>الشهر الحالي</b><span>${esc(months[curD.getMonth()]+' '+curD.getFullYear())}</span><small>من 1 إلى ${curLast} ${esc(months[curD.getMonth()])}</small></div><div class="rep-tab ${extOffset===-1?'active':''}" onclick="setExtOffset(-1)"><b>الشهر السابق</b><span>${esc(months[prevD.getMonth()]+' '+prevD.getFullYear())}</span><small>من 1 إلى ${prevLast} ${esc(months[prevD.getMonth()])}</small></div>`;
 }
+// v31: كل رسائل الفراغ بقت "لا يوجد" بس
 function renderExternal(){
   try{
     let all=dedupeExternal(getExternal());
@@ -987,16 +967,15 @@ function render(){
   if(_renderQueued){ _renderQueued=false; render(); }
 }
 try{ updateDates(); render(); promptAutoArchive(); }catch(e){}
-  // v32 SYNC - القواعد لكل الموقع:
+    // v31 SYNC - القواعد لكل الموقع:
 // 1) push مبيعملش pull قبله - الـ pull بيتعمل لوحده كل 30 ثانية + realtime - كده مفيش حلقة push -> pull -> push
 // 2) الدمج بالاحدث updatedAt - الاحدث بيكسب - مؤثرات + تطبيقات + خارجي + فروع + موظفين + سلة + سجل النشاط
 // 3) اي حذف بيتسجل في deletedIds فمش بيرجع تاني من جهاز تاني - بس لو رجع في السحابة، بنشيله من deletedIds
 // 4) لو فشل، pendingPush=1 وبيعاود لوحده + اول ما النت يرجع + كل 30 ثانية + زرار مزامنة الآن
-// 5) v32: سجل النشاط بقى في app_state + جدول activity_log - المدير والمشرف بيتزامنوا بالطريقتين، والعرض بيتكتب في جدول activity_log بس، والمدير بيسحبه في كل pull - فدخوله هيبان
-// 6) v32: دخول المدير = "دخل مدير"، المشرف = "دخل مشرف"، العرض = "دخل عرض" - مرة واحدة في اليوم حتى لو فضل فاتح من غير خروج
-// 7) v32: الأدمن زي ما هو - ميتسجلش دخوله ولا أي فعل دخول - مش هلمسه
-// 8) v32: الدخول بيتبعت بـ await pushToCloud قبل الـ reload - وإلا كان بيضيع
-// 9) v32: _pushing بيرجع false في finally حتى لو حصل خطأ - وإلا كل push بعد كده هيرجع "معلق" على طول
+// 5) v31 FIX: سجل النشاط بقى في app_state - المستخدم العادي (من غير حساب Supabase) دخوله بيتسجل ويوصل للكل
+// 6) v31 FIX: الأدمن ميتسجلش دخوله - الكل ماعدا الأدمن
+// 7) v31 FIX: الدخول بيتبعت بـ await pushToCloud قبل الـ reload - وإلا كان بيضيع
+// 8) v31 FIX: _pushing بيرجع false في finally حتى لو حصل خطأ - وإلا كل push بعد كده هيرجع "معلق" على طول
 function mergeArrays(local, remote, keyFn){
   let map={};
   let order=[];
@@ -1021,6 +1000,7 @@ function mergeByUid(local, remote){
   });
   return order.map(k=>map[k]);
 }
+// v31: لو نفس الاسم بس ID مختلف، الأحدث updatedAt هو اللي بيكسب - القديم مش هيكتب فوق الجديد - لكل الأقسام
 function mergeWork(localW, remoteW){
   let out={branches:[]};
   let all=[].concat(localW.branches||[]).concat(remoteW.branches||[]);
@@ -1029,7 +1009,7 @@ function mergeWork(localW, remoteW){
     if(!ex) out.branches.push({name:b.name, emps:[].concat(b.emps||[])});
     else { (b.emps||[]).forEach(e=>{
       let byId=-1, byName=-1;
-      for(let i=0;i<ex.emps.length;i++){ if(norm(ex.emps[i].id)===normId(e.id)) byId=i; if(norm(ex.emps[i].name)===norm(e.name)) byName=i; }
+      for(let i=0;i<ex.emps.length;i++){ if(normId(ex.emps[i].id)===normId(e.id)) byId=i; if(norm(ex.emps[i].name)===norm(e.name)) byName=i; }
       if(byId>=0){ let oldT=ex.emps[byId].updatedAt||0; let newT=e.updatedAt||0; if(newT>=oldT) ex.emps[byId]=e; }
       else if(byName>=0){
         let oldT=ex.emps[byName].updatedAt||0;
@@ -1060,6 +1040,7 @@ async function pushToCloud(){
   if(!cloudReady || isPulling){ try{ localStorage.setItem('pendingPush','1'); }catch(e){} setSyncState('pending'); setTimeout(()=>{ if(cloudReady && !isPulling && !_pushing) pushToCloud(); }, 1000); return; }
   _pushing=true; setSyncState('syncing');
   try{
+    // v31 FIX: الـ push مبيعملش pull قبله - الـ pull بيتعمل لوحده كل 30 ثانية
     const dump = {work: JSON.parse(localStorage.getItem('work')||'{"branches":[]}'), effects: JSON.parse(localStorage.getItem('effects')||'[]'), apps: JSON.parse(localStorage.getItem('apps')||'[]'), trash: JSON.parse(localStorage.getItem('trash')||'[]'), appBranches: JSON.parse(localStorage.getItem('appBranches')||'[]'), appNames: JSON.parse(localStorage.getItem('appNames')||'[]'), appUsers: JSON.parse(localStorage.getItem('appUsers')||'[]'), externalEmps: getExternal(), externalNames: getExternalNames(), deletedIds: getDeletedIds(), deletedTrashIds: getDeletedTrashIds(), activityClearedAt: localStorage.getItem('activityClearedAt')||'', activityLog: getActivity()};
     let nowIso=new Date().toISOString();
     let payload={id:1, data:dump, updated_at:nowIso};
@@ -1070,6 +1051,7 @@ async function pushToCloud(){
     setSyncState('synced');
   }catch(e){ try{ localStorage.setItem('pendingPush','1'); }catch(e2){} scheduleSyncRetry(); }
   finally{
+    // v31 FIX: لازم _pushing يرجع false حتى لو حصل خطأ - وإلا كل push بعد كده هيرجع "معلق" على طول
     _pushing=false;
     _inPushPull=false;
   }
@@ -1122,11 +1104,11 @@ async function pullFromCloud(force){
       let mergedExternal=dedupeExternal(mergeByUid(local.externalEmps, remote.externalEmps||[]).filter(x=>!isDeletedId(x.uid)));
       let mergedExternalNames=[]; local.externalNames.forEach(b=>{ if(mergedExternalNames.indexOf(b)<0) mergedExternalNames.push(b); }); (remote.externalNames||[]).forEach(b=>{ if(mergedExternalNames.indexOf(b)<0) mergedExternalNames.push(b); });
       let merged={work:mergedWork, effects:mergedEffects, apps:mergedApps, trash:mergedTrash, appBranches:mergedAppBranches, appNames:mergedAppNames, appUsers:mergedUsers, externalEmps:mergedExternal, externalNames:mergedExternalNames};
-      // v32: دمج سجل النشاط من السحابة - عشان دخول المستخدم يظهر عند الكل
-      // الأدمن ميتسجلش دخوله - بنفلتر أي فعل دخول للأدمن، سواء كان "تسجيل دخول" القديم أو "دخل مدير / مشرف / عرض" الجديد
+      // v31: دمج سجل النشاط من السحابة - عشان دخول المستخدم العادي يظهر عند الكل
+      // الأدمن ميتسجلش دخوله - بنفلتر أي دخول أدمن قديم
       try{
         let remoteLog = remote.activityLog || [];
-        let mergedLog = mergeArrays(getActivity(), remoteLog, x=>(x.ts||0)+'-'+x.name+'-'+x.action).filter(x=>(x.ts||0)>clearedAt).filter(x=>!(x.role==='admin' && isLoginAction(x.action)));
+        let mergedLog = mergeArrays(getActivity(), remoteLog, x=>(x.ts||0)+'-'+x.name+'-'+x.action).filter(x=>(x.ts||0)>clearedAt).filter(x=>!(x.role==='admin' && x.action==='تسجيل دخول'));
         merged.activityLog = mergedLog.slice(0,500);
       }catch(e){}
       for(let k in merged){ try{localStorage.setItem(k, JSON.stringify(merged[k]))}catch(e){} }
@@ -1142,8 +1124,7 @@ async function pullFromCloud(force){
         let res2=await q;
         let logs=res2.data;
         if(logs && logs.length){
-          // v32: ده الطريق اللي بيوصل "دخل عرض" للمدير - العرض مبيعرفش يعمل push كامل، فدخوله بييجي من هنا
-          let mapped=logs.map(r=>({name:r.name, role:r.role, action:r.action, detail:r.detail, when:r.when_text, ts:r.ts})).filter(x=>(x.ts||0)>clearedAt).filter(x=>!(x.role==='admin' && isLoginAction(x.action)));
+          let mapped=logs.map(r=>({name:r.name, role:r.role, action:r.action, detail:r.detail, when:r.when_text, ts:r.ts})).filter(x=>(x.ts||0)>clearedAt).filter(x=>!(x.role==='admin' && x.action==='تسجيل دخول'));
           let all=mergeArrays(getActivity(), mapped, x=>(x.ts||0)+'-'+x.name+'-'+x.action);
           localStorage.setItem('activityLog', JSON.stringify(all.slice(0,500)));
           renderActivity();
@@ -1156,12 +1137,14 @@ async function pullFromCloud(force){
   isPulling = false;
   autoCloudBackup();
 }
+// v31 SYNC: set و save بيستخدموا queuePush واحد - مفيش حفظ من غير مزامنة - لكل الأقسام + سجل النشاط
 let _origSet = set;
 set = function(k,v){ const r = _origSet(k,v); queuePush(); return r; };
 let _origSave = save;
 save = function(){ const r = _origSave(); queuePush(); return r; };
 let _pullTimer = null;
 function schedulePull(){ clearTimeout(_pullTimer); _pullTimer = setTimeout(()=>{ if(navigator.onLine && !isPulling && !_pushing) pullFromCloud(); }, 300); }
+// v31 SYNC: مزامنة يدوية - تمسح وقت السحابة وتجبر سحب كامل لكل الأقسام + سجل النشاط
 async function forceSyncNow(){
   try{ closeMenu(); }catch(e){}
   try{ localStorage.removeItem('cloud_updated_at'); }catch(e){}
@@ -1178,7 +1161,7 @@ async function checkAppVersion(){
     let r=await fetch('./index.html?v='+Date.now(), {cache:'no-store'});
     let txt=await r.text();
     let m=txt.match(/APP_VERSION=(v[0-9.]+)/);
-    if(m && m[1] && m[1]!=='v32'){
+    if(m && m[1] && m[1]!=='v31'){
       try{ if('caches' in window){ let ks=await caches.keys(); for(let k of ks) await caches.delete(k); } }catch(e){}
       try{ if('serviceWorker' in navigator){ let regs=await navigator.serviceWorker.getRegistrations(); for(let reg of regs) await reg.unregister(); } }catch(e){}
       setTimeout(()=>location.reload(true), 300);
@@ -1190,8 +1173,8 @@ async function checkAppVersion(){
     await pullFromCloud(true);
     checkAppVersion();
     setInterval(checkAppVersion, 30000);
+    // v31 SYNC: realtime + pull كل 30 ثانية + pull اول ما ترجع للصفحة + push للمعلق كل 30 ثانية - لكل الأقسام + سجل النشاط
     try{ SUPA.channel('sync').on('postgres_changes',{event:'*',schema:'public',table:'app_state'},()=>{ schedulePull(); }).subscribe(); }catch(e){}
-    // v32: لو حد دخل (مدير / مشرف / عرض) - المدير اللي فاتح هيجيله تنبيه - الأدمن لأ
     try{ SUPA.channel('activity').on('postgres_changes',{event:'INSERT',schema:'public',table:'activity_log'},(payload)=>{ if(canSeeActivity() && payload.new && payload.new.role!=='admin'){ let dot=$('activityDot'); if(dot) dot.classList.remove('hidden'); toast('🔔 '+payload.new.name+' دخل / عمل نشاط جديد'); } }).subscribe(); }catch(e){}
     setInterval(()=>{ if(navigator.onLine && !isPulling && !_pushing && cloudReady) pullFromCloud(); }, 30000);
     setInterval(()=>{ if(navigator.onLine && !isPulling && !_pushing && cloudReady && localStorage.getItem('pendingPush')==='1'){ pushToCloud(); } }, 30000);
