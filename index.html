@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v38 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v39 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;background:#eef0ff;padding:12px}button{font-family:inherit;cursor:pointer;transition:transform .15s,background .15s}button:active{transform:scale(.97)}.hidden{display:none!important}
 .top{display:flex;justify-content:space-between;align-items:center;direction:ltr}.date-btn,.menu{background:#fff;border:0;border-radius:16px;box-shadow:0 2px 6px #0001}.date-btn{padding:14px 16px;font-size:17px;font-weight:900;direction:rtl}.menu{width:50px;height:50px;font-size:24px;color:#2563eb}#datePicker{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .sync-status{position:fixed;top:48px;left:50%;transform:translateX(-50%);z-index:2000;font-size:12px;font-weight:900;padding:6px 10px;border-radius:999px;background:#dcfce7;color:#15803d;white-space:nowrap;box-shadow:0 2px 8px #0002;transition:opacity .3s}.sync-status.hide{opacity:0;pointer-events:none}.sync-status.pending{background:#fef3c7;color:#92400e}.sync-status.syncing{background:#dbeafe;color:#1d4ed8}.sync-status.offline{background:#fee2e2;color:#dc2626}
@@ -305,7 +305,7 @@ function changeAdminPass(){
       popupOk('تم التغيير','تم تغيير باسورد الأدمن - ادخل بيه المرة الجاية');
     }catch(e){ popupOk('فشل التغيير','حصل خطأ حاول تانى','⚠️'); }
   });
-  }
+      }
   const $=id=>document.getElementById(id);
 function set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 const months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],STS=['راحة','غياب','سنوى','مرضى','دعم','عودة','بدون راتب','منحة','مخالفة','بدل راحة','اول يوم عمل','استقالة','استدعاء','إصابة عمل'];
@@ -324,20 +324,23 @@ function addToTrash(tp,dat,txt,silent){let t=cleanupTrash();let it={};it.id=Date
 cleanupTrash(); ensureIds();
 function dedupeAllEmps(){
   try{
+    let best={};
+    data.branches.forEach(br=>{
+      (br.emps||[]).forEach(e=>{
+        let k=norm(e.name)+'|'+normId(e.id);
+        if(!best[k] || (e.updatedAt||0)>(best[k].emp.updatedAt||0)) best[k]={emp:e,branch:br.name};
+      });
+    });
     let changed=false;
     data.branches.forEach(br=>{
-      let map={}; let kept=[];
+      let seen={}; let kept=[];
       (br.emps||[]).forEach(e=>{
-        let k=norm(e.name);
-        if(map[k]!=null){
-          changed=true;
-          let idx=map[k];
-          if((e.updatedAt||0)>(kept[idx].updatedAt||0)) kept[idx]=e;
-          return;
-        }
-        map[k]=kept.length; kept.push(e);
+        let k=norm(e.name)+'|'+normId(e.id);
+        if(!best[k] || best[k].branch!==br.name){ changed=true; return; }
+        if(seen[k]){ changed=true; return; }
+        seen[k]=1; kept.push(best[k].emp);
       });
-      br.emps=kept;
+      if(JSON.stringify(kept)!==JSON.stringify(br.emps)){ br.emps=kept; changed=true; }
     });
     if(changed){ try{ localStorage.setItem('work', JSON.stringify(data)); }catch(e){} }
   }catch(e){}
@@ -801,7 +804,7 @@ function renderToday(){
     let tApps=arr(get('apps',[])).map((a,i)=>{ let c={}; for(let k in a) c[k]=a[k]; c.idx=i; return c; }).filter(a=>a.date===fmt(selectedDate));
     $('todayAppsInSagel').innerHTML=`<div class="app-sum"><div class="total"><b>إجمالي التطبيقات</b><span>${tApps.length} تطبيق</span></div></div>`+(tApps.map(a=>`<div class="app-item"><div><b>${esc(a.name)}</b><small>${esc(a.branch||'')}${a.notes?` - ${esc(a.notes)}`:''}</small></div><div style="display:flex;flex-direction:column;gap:6px"><button class="t-edit" onclick="editApp(${a.idx})">تعديل</button><button class="t-del" onclick="deleteApp(${a.idx})">حذف</button></div></div>`).join('')||'<div class="white">لا يوجد</div>');
   }catch(e){}
-  }
+}
   function getExternal(){ try{ let v=JSON.parse(localStorage.getItem('externalEmps')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
 function getExternalNames(){ try{ let v=JSON.parse(localStorage.getItem('externalNames')||'[]'); if(!Array.isArray(v)) v=[]; let fromData=[]; getExternal().forEach(x=>{ let nm=(x.name||'').trim(); if(nm && fromData.indexOf(nm)<0) fromData.push(nm); }); fromData.forEach(n=>{ if(!v.some(x=>norm(x)===norm(n))) v.push(n); }); return v; }catch(e){ return []; } }
 function showExternalDrop(){ filterExternalNames(); }
@@ -904,7 +907,7 @@ function deleteExternal(i){
     renderExternal();
     toast('اتنقل لسلة المهملات');
   });
-  }
+           }
   function trashDaysLeft(it){ let d=Math.ceil((trashExpiry(it.type)*864e5-(Date.now()-it.ts))/864e5); return d<0?0:d; }
 function trashMatches(x,q){
   if(!q) return true;
@@ -1035,7 +1038,7 @@ function render(){
   }catch(e){}
   _renderBusy=false;
   if(_renderQueued){ _renderQueued=false; render(); }
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            }
+  }
   function mergeArrays(local, remote, keyFn){
   let map={};
   let order=[];
@@ -1078,16 +1081,19 @@ function mergeWork(localW, remoteW){
       else ex.emps.push(e);
     }); }
   });
+  let best={};
+  out.branches.forEach(br=>{
+    (br.emps||[]).forEach(e=>{
+      let k=norm(e.name)+'|'+normId(e.id);
+      if(!best[k] || (e.updatedAt||0)>(best[k].emp.updatedAt||0)) best[k]={emp:e,branch:br.name};
+    });
+  });
   out.branches.forEach(br=>{
     let seen={}; let kept=[];
-    br.emps.forEach(e=>{
-      let k=norm(e.name);
-      if(seen[k]){
-        let idx=kept.findIndex(x=>norm(x.name)===k);
-        if(idx>=0 && (e.updatedAt||0)>(kept[idx].updatedAt||0)) kept[idx]=e;
-        return;
-      }
-      seen[k]=1; kept.push(e);
+    (br.emps||[]).forEach(e=>{
+      let k=norm(e.name)+'|'+normId(e.id);
+      if(!best[k] || best[k].branch!==br.name) return;
+      if(seen[k]) return; seen[k]=1; kept.push(best[k].emp);
     });
     br.emps=kept;
   });
@@ -1221,7 +1227,7 @@ async function checkAppVersion(){
     let r=await fetch('./index.html?v='+Date.now(), {cache:'no-store'});
     let txt=await r.text();
     let m=txt.match(/APP_VERSION=(v[0-9.]+)/);
-    if(m && m[1] && m[1]!=='v38'){
+    if(m && m[1] && m[1]!=='v39'){
       try{ if('caches' in window){ let ks=await caches.keys(); for(let k of ks) await caches.delete(k); } }catch(e){}
       try{ if('serviceWorker' in navigator){ let regs=await navigator.serviceWorker.getRegistrations(); for(let reg of regs) await reg.unregister(); } }catch(e){}
       setTimeout(()=>location.reload(true), 300);
