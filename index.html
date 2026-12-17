@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v46 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v47 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;background:#eef0ff;padding:12px}button{font-family:inherit;cursor:pointer;transition:transform .15s,background .15s}button:active{transform:scale(.97)}.hidden{display:none!important}
 .top{display:flex;justify-content:space-between;align-items:center;direction:ltr}.date-btn,.menu{background:#fff;border:0;border-radius:16px;box-shadow:0 2px 6px #0001}.date-btn{padding:14px 16px;font-size:17px;font-weight:900;direction:rtl}.menu{width:50px;height:50px;font-size:24px;color:#2563eb}#datePicker{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .sync-status{position:fixed;top:48px;left:50%;transform:translateX(-50%);z-index:2000;font-size:12px;font-weight:900;padding:6px 10px;border-radius:999px;background:#dcfce7;color:#15803d;white-space:nowrap;box-shadow:0 2px 8px #0002;transition:opacity .3s}.sync-status.hide{opacity:0;pointer-events:none}.sync-status.pending{background:#fef3c7;color:#92400e}.sync-status.syncing{background:#dbeafe;color:#1d4ed8}.sync-status.offline{background:#fee2e2;color:#dc2626}
@@ -86,7 +86,7 @@ button,.mini,.emp-item{will-change:transform}
 <div id="moasrat" class="hidden page-full"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="hero purple"><h2>المؤثرات</h2></div><div class="grid"><div class="mini" style="border-top-color:#ec4899" onclick="show('tasgeel')"><div class="ico">🗂️</div><b>تسجيل المؤثر</b></div><div class="mini" style="border-top-color:#0284c7" onclick="show('forou')"><div class="ico">🏢</div><b>الفروع</b></div><div class="mini" style="border-top-color:#7c3aed" onclick="show('employees')"><div class="ico">👥</div><b>قائمة الموظفين</b></div><div class="mini" style="border-top-color:#16a34a" onclick="show('sagel')"><div class="ico">📋</div><b>سجل اليوم</b></div></div><div class="year-card" onclick="goYear(cairoYear());show('yearPage')"><div class="y1"><span id="yearCardNum"></span><small>◂ عرض الكل</small></div><div class="y2"><b>مؤثرات السنة</b><div>1 يناير - 31 ديسمبر</div></div><div class="cal">🗓️</div></div></div>
 <div id="yearPage" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="year-hero"><button onclick="goYear(cairoYear())">السنة الحالية</button><div class="center"><small>السنة</small><b id="yearNum"></b><span>1 يناير - 31 ديسمبر</span></div><button class="ghost" id="prevYearBtn" onclick="goYear(yearNum-1)">‹ السنة السابقة</button></div><div class="name-wrap search"><span class="person">👤</span><input class="f-inp" id="searchInput" placeholder="اسم الموظف - اكتب للبحث" autocomplete="off" oninput="filterYearDrop();renderYear()" onfocus="showYearDrop()" onblur="hideYearDrop()"><div class="drop" id="yearDrop"></div></div><div id="yearList"></div></div>
 <div id="yearEmpDetail" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="emp-head"><div class="nm" id="yearEmpName"></div><div class="emp-id" id="yearEmpId"></div></div><div class="sec-title">مؤثرات السنة <span id="yearEmpYear"></span> 📋 <small id="yearEmpRange" style="display:block;color:#94a3b8;font-size:12px;margin-top:3px">1 يناير - 31 ديسمبر</small></div><div id="yearEmpEffects"></div></div>
-<div id="tasgeel" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">تسجيل المؤثر 🗂️</div><div class="form-card"><div class="name-wrap"><span class="person">👤</span><input class="f-inp" id="tName" placeholder="اسم الموظف - اكتب للبحث" autocomplete="off" oninput="filterNames();autoFill()" onfocus="showDrop()" onblur="hideDrop()"><div class="drop" id="nameDrop"></div></div><input class="f-inp" id="tId" placeholder="ID الموظف" readonly><div class="arrow-wrap"><select class="f-inp" id="tBranch"><option value="" selected>اختر الفرع</option></select></div><div class="arrow-wrap"><select class="f-inp" id="tStatus"><option>راحة</option><option>غياب</option><option>سنوى</option><option>مرضى</option><option>دعم</option><option>عودة</option><option>بدون راتب</option><option>منحة</option><option>مخالفة</option><option>بدل راحة</option><option>اول يوم عمل</option><option>استقالة</option><option>استدعاء</option><option>إصابة عمل</option></select></div><div class="f-row"><input class="f-inp" type="date" id="tFrom" onchange="calcDays()"><input class="f-inp" type="date" id="tTo" onchange="calcDays()"></div><div class="days-label">عدد الأيام: <span id="daysCount">-</span></div><textarea class="f-inp" id="tNotes" placeholder="ملاحظات (اختياري)"></textarea><button type="button" class="f-btn" onclick="saveTasgeel()">تسجيل</button></div></div>
+<div id="tasgeel" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">تسجيل المؤثر 🗂️</div><div class="form-card"><div class="name-wrap"><span class="person">👤</span><input class="f-inp" id="tName" placeholder="اسم الموظف - اكتب للبحث" autocomplete="off" oninput="filterNames();autoFill()" onfocus="showDrop()" onblur="hideDrop()"><div class="drop" id="nameDrop"></div></div><input class="f-inp" id="tId" placeholder="ID الموظف" readonly><div class="arrow-wrap"><select class="f-inp" id="tBranch"><option value="" selected>اختر الفرع</option></select></div><div class="arrow-wrap"><select class="f-inp" id="tStatus"><option>راحة</option><option>غياب</option><option>سنوى</option><option>مرضى</option><option>دعم</option><option>عودة</option><option>بدون راتب</option><option>مأمورية</option><option>منحة</option><option>مخالفة</option><option>بدل راحة</option><option>اول يوم عمل</option><option>استقالة</option><option>استدعاء</option><option>إصابة عمل</option></select></div><div class="f-row"><input class="f-inp" type="date" id="tFrom" onchange="calcDays()"><input class="f-inp" type="date" id="tTo" onchange="calcDays()"></div><div class="days-label">عدد الأيام: <span id="daysCount">-</span></div><textarea class="f-inp" id="tNotes" placeholder="ملاحظات (اختياري)"></textarea><button type="button" class="f-btn" onclick="saveTasgeel()">تسجيل</button></div></div>
 <div id="forou" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">الفروع 🏢</div><div class="form-card"><div class="arrow-wrap"><select class="branch-select" id="branchSelect"></select></div><button class="open-btn" onclick="openSelectedBranch()">دخول الفرع ←</button><div class="b-actions"><button class="b-edit" onclick="editSelectedBranch()">تعديل الفرع</button><button class="b-del" onclick="deleteSelectedBranch()">حذف الفرع</button></div><div class="branch-add-row"><input id="newBranchName" placeholder="اسم فرع جديد"><button class="add-btn" onclick="addBranch()">+ إضافة</button></div></div></div>
 <div id="branchDetail" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title" id="branchDetailTitle"></div><div class="form-card"><div class="name-wrap"><span class="person">👤</span><input class="f-inp" id="newEmpName" placeholder="اسم الموظف الجديد"></div><input class="f-inp" id="newEmpId" placeholder="ID الموظف"><button class="f-btn" onclick="addEmpToBranch()">+ إضافة موظف</button></div><div id="branchEmpsList"></div></div>
 <div id="empDetail" class="hidden"><button class="back-btn" id="empBackBtn" onclick="goBack()">← رجوع</button><div class="emp-head"><div class="nm" id="empName"></div><div class="emp-id" id="empId"></div></div><div class="emp-actions"><button class="a-print" onclick="printEmp()">🖨️ طباعة</button><button class="a-move" onclick="moveEmp()">🔄 نقل</button><button class="a-edit" onclick="editEmp()">✏️ تعديل</button><button class="a-del2" onclick="deleteEmp()">🗑️ حذف</button></div><div class="sec-title">مؤثرات الموظف 📋 <small id="empYearRange" style="display:block;color:#94a3b8;font-size:12px;margin-top:3px"></small></div><div id="empEffects"></div></div>
@@ -348,10 +348,10 @@ function changeAdminPass(){
       popupOk('تم التغيير','تم تغيير باسورد الأدمن - ادخل بيه المرة الجاية');
     }catch(e){ popupOk('فشل التغيير','حصل خطأ حاول تانى','⚠️'); }
   });
-      }
+    }
     const $=id=>document.getElementById(id);
 function set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
-const months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],STS=['راحة','غياب','سنوى','مرضى','دعم','عودة','بدون راتب','منحة','مخالفة','بدل راحة','اول يوم عمل','استقالة','استدعاء','إصابة عمل'];
+const months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],STS=['راحة','غياب','سنوى','مرضى','دعم','عودة','بدون راتب','مأمورية','منحة','مخالفة','بدل راحة','اول يوم عمل','استقالة','استدعاء','إصابة عمل'];
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function get(k,d){try{let v=JSON.parse(localStorage.getItem(k));if(v==null)return JSON.parse(JSON.stringify(d));if(Array.isArray(d))return Array.isArray(v)?v:d;if(d&&typeof d==='object')return(v&&typeof v==='object'&&!Array.isArray(v))?v:d;return v}catch(e){return JSON.parse(JSON.stringify(d))}}
 function arr(v){return Array.isArray(v)?v:[]}
@@ -604,7 +604,7 @@ async function clearActivity(){
     renderActivity(true);
     toast('تم مسح السجل من كل الموبايلات - مش هيرجع تاني');
   });
-  }
+    }
     function renderBranchEmps(){try{let list=[].concat(data.branches[currentBranch].emps||[]).map((e,j)=>{ let c={}; for(let k in e) c[k]=e[k]; c._j=j; return c; }).sort((a,b)=>(parseInt(normId(a.id))||999999)-(parseInt(normId(b.id))||999999));$('branchEmpsList').innerHTML=list.map(e=>`<div class="emp-item" onclick="openEmp(${currentBranch},${e._j},'branchDetail')"><div><b>👤 ${esc(e.name)}</b><small>ID: ${esc(e.id)}</small></div><span>‹</span></div>`).join('')||'<div class="white">لا يوجد</div>'}catch(e){}}
 function addEmpToBranch(){
   if(!canEdit()) return toast('حسابك عرض فقط');
@@ -845,7 +845,7 @@ function renderToday(){
     $('saved').innerHTML=today.map(x=>`<div class="today-item"><div class="t-info"><div class="t-top"><b>${esc(x.name)}</b><span class="tbadge">${esc(x.status)}</span></div><small>🏢 ${esc(x.branch)} - ${esc(fmtRange(x.from,x.to))}</small></div><div class="t-actions"><button class="t-edit" onclick="editEffect(${x.idx})">تعديل</button><button class="t-del" onclick="deleteEffect(${x.idx})">حذف</button></div></div>`).join('')||'<div class="white">لا يوجد</div>';
     $('todayAppsInSagel').innerHTML=tApps.map(a=>`<div class="app-item"><div><b>${esc(a.name)}</b><small>${esc(a.branch||'')}${a.notes?` - ${esc(a.notes)}`:''}</small></div><div style="display:flex;flex-direction:column;gap:6px"><button class="t-edit" onclick="editApp(${a.idx})">تعديل</button><button class="t-del" onclick="deleteApp(${a.idx})">حذف</button></div></div>`).join('')||'<div class="white">لا يوجد</div>';
   }catch(e){}
-  }
+    }
     function getExternal(){ try{ let v=JSON.parse(localStorage.getItem('externalEmps')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
 function getExternalNames(){ try{ let v=JSON.parse(localStorage.getItem('externalNames')||'[]'); if(!Array.isArray(v)) v=[]; let fromData=[]; getExternal().forEach(x=>{ let nm=(x.name||'').trim(); if(nm && fromData.indexOf(nm)<0) fromData.push(nm); }); fromData.forEach(n=>{ if(!v.some(x=>norm(x)===norm(n))) v.push(n); }); return v; }catch(e){ return []; } }
 function showExternalDrop(){ filterExternalNames(); }
@@ -948,7 +948,7 @@ function deleteExternal(i){
     renderExternal();
     toast('اتنقل لسلة المهملات');
   });
-  }
+}
     function trashDaysLeft(it){ let d=Math.ceil((trashExpiry(it.type)*864e5-(Date.now()-it.ts))/864e5); return d<0?0:d; }
 function trashMatches(x,q){
   if(!q) return true;
@@ -1079,7 +1079,7 @@ function render(){
   }catch(e){}
   _renderBusy=false;
   if(_renderQueued){ _renderQueued=false; render(); }
-                                                }
+                                                                                                                                                                                                                                                                                    }
     function mergeArrays(local, remote, keyFn){
   let map={};
   let order=[];
@@ -1270,7 +1270,7 @@ async function checkAppVersion(){
     let r=await fetch('./index.html?v='+Date.now(), {cache:'no-store', headers:{'Cache-Control':'no-cache, no-store', 'Pragma':'no-cache'}});
     let txt=await r.text();
     let m=txt.match(/APP_VERSION=(v[0-9.]+)/);
-    if(m && m[1] && m[1]!=='v46'){
+    if(m && m[1] && m[1]!=='v47'){
       try{ if('caches' in window){ let ks=await caches.keys(); for(let k of ks) await caches.delete(k); } }catch(e){}
       try{ if('serviceWorker' in navigator){ let regs=await navigator.serviceWorker.getRegistrations(); for(let reg of regs) await reg.unregister(); } }catch(e){}
       try{ localStorage.setItem('forceReloadV', m[1]); }catch(e){}
