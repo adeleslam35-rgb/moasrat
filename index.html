@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v47 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v48 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;background:#eef0ff;padding:12px}button{font-family:inherit;cursor:pointer;transition:transform .15s,background .15s}button:active{transform:scale(.97)}.hidden{display:none!important}
 .top{display:flex;justify-content:space-between;align-items:center;direction:ltr}.date-btn,.menu{background:#fff;border:0;border-radius:16px;box-shadow:0 2px 6px #0001}.date-btn{padding:14px 16px;font-size:17px;font-weight:900;direction:rtl}.menu{width:50px;height:50px;font-size:24px;color:#2563eb}#datePicker{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .sync-status{position:fixed;top:48px;left:50%;transform:translateX(-50%);z-index:2000;font-size:12px;font-weight:900;padding:6px 10px;border-radius:999px;background:#dcfce7;color:#15803d;white-space:nowrap;box-shadow:0 2px 8px #0002;transition:opacity .3s}.sync-status.hide{opacity:0;pointer-events:none}.sync-status.pending{background:#fef3c7;color:#92400e}.sync-status.syncing{background:#dbeafe;color:#1d4ed8}.sync-status.offline{background:#fee2e2;color:#dc2626}
@@ -101,8 +101,8 @@ button,.mini,.emp-item{will-change:transform}
 <div id="appToday" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><h2>تطبيقات اليوم ⚡ - <span class="dateLabel"></span></h2><div id="todayAppsList"></div></div>
 <div id="appBalance" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">رصيد التطبيق 💰</div><div class="balance-card"><b>رصيد التطبيق</b><span id="balancePeriod">من 10 إلى 9</span></div><div class="form-card"><div class="name-wrap search-wrap"><span class="person search-ico" onclick="document.getElementById('balanceName').focus();showBalanceDrop()">👤</span><input class="f-inp" id="balanceName" placeholder="اسم الموظف - اكتب للبحث" autocomplete="off" oninput="filterBalanceNames()" onfocus="showBalanceDrop()" onblur="hideBalanceDrop()" onclick="showBalanceDrop()"><button class="clear-btn hidden" id="clearBalanceBtn" onclick="clearBalanceName()">✕</button><div class="drop" id="balanceDrop"></div></div></div><div id="balanceList"></div></div>
 <div id="externalEmps" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">موظفين المواقع الخارجية 🏗️</div><div class="form-card"><div class="name-wrap"><span class="person">👤</span><input class="f-inp" id="extName" placeholder="اسم الموظف - اكتب للبحث" autocomplete="off" oninput="filterExternalNames()" onfocus="showExternalDrop()" onblur="hideExternalDrop()"><div class="drop" id="extDrop"></div></div><div class="arrow-wrap"><input class="f-inp" type="date" id="extDate"></div><div class="arrow-wrap"><select class="f-inp" id="extBranch"></select></div><textarea class="f-inp" id="extNotes" placeholder="ملاحظات (اختياري)"></textarea><button type="button" class="f-btn" onclick="saveExternal()">حفظ</button></div><div class="rep-tabs" id="externalTabs"></div><div id="externalReportList"></div><div class="sec-title">تفاصيل وملاحظات الشهر 📋</div><div id="externalList"></div></div>
-<div id="appReport" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">تقرير الشهر 📊</div><div class="rep-tabs" id="reportTabs"></div><div class="report-head"><b>تقرير <span class="appsMonthLabel"></span></b><button class="report-print" onclick="printReport()">🖨️ طباعة التقرير</button></div><div id="reportList"></div></div>accesskey
-  <script>
+<div id="appReport" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">تقرير الشهر 📊</div><div class="rep-tabs" id="reportTabs"></div><div class="report-head"><b>تقرير <span class="appsMonthLabel"></span></b><button class="report-print" onclick="printReport()">🖨️ طباعة التقرير</button></div><div id="reportList"></div></div>
+<script>
 const SUPA = supabase.createClient("https://udauosjovijmynmezxsf.supabase.co","sb_publishable_GVoB0inc0s45XgGWA1Uabg_r341ycov");
 let cloudReady=false, isPulling=false, pushTimer=null, empsShown=30, extOffset=0, _archiveAskedThisSession=false, _pushing=false, _syncHideTimer=null, _conflictShown={}, _syncLastShown=0, _inPushPull=false, _syncRetry=0, _flushingActivity=false;
 function setSyncState(s){ try{ let el=document.getElementById('syncStatus'); if(!el) return; clearTimeout(_syncHideTimer); if(s==='syncing' && Date.now()-_syncLastShown<4000 && el.innerText.indexOf('جاري')>=0) return; _syncLastShown=Date.now(); el.className='sync-status '+(s==='pending'?'pending':s==='syncing'?'syncing':s==='offline'?'offline':''); el.innerText = s==='pending'?'● معلق - هيتبعت أول ما النت يرجع':s==='syncing'?'● جاري المزامنة...':s==='offline'?'● بدون اتصال':'● متزامن'; if(s==='synced'){ _syncHideTimer=setTimeout(()=>{ el.classList.add('hide'); }, 3000); } }catch(e){} }
@@ -141,9 +141,24 @@ function makeSalt(){ return Math.random().toString(36).slice(2,10)+Date.now().to
 function normId(v){ let s=String(v==null?'':v).trim().replace(/^0+(?=\d)/,''); return s===''?'':s; }
 function hashPass(s,salt){ let salt2=salt||''; let h1=0x811c9dc5,h2=0x01000193; let str='moasrat:'+salt2+':'+String(s||''); for(let i=0;i<str.length;i++){ let c=str.charCodeAt(i); h1^=c; h1=Math.imul(h1,0x01000193); h2^=c; h2=Math.imul(h2,0x85ebca6b); } return 'h1:'+(h1>>>0).toString(16)+'x'+(h2>>>0).toString(16); }
 function passMatches(stored,input,userObj){ if(!stored) return false; if(String(stored)===String(input)) return true; if(userObj && userObj.salt) return String(stored)===hashPass(input,userObj.salt); return String(stored)===hashPass(input); }
-function getDeletedIds(){ try{ let v=JSON.parse(localStorage.getItem('deletedIds')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
-function addDeletedId(id){ if(!id) return; try{ let l=getDeletedIds(); let k=String(id); if(l.indexOf(k)<0){ l.push(k); if(l.length>5000) l=l.slice(-5000); localStorage.setItem('deletedIds', JSON.stringify(l)); } }catch(e){} }
-function removeDeletedId(id){ if(!id) return; try{ let l=getDeletedIds().filter(x=>String(x)!==String(id)); localStorage.setItem('deletedIds', JSON.stringify(l)); }catch(e){} }
+function _readMap(k){ try{ let v=JSON.parse(localStorage.getItem(k)||'{}'); return (v&&typeof v==='object'&&!Array.isArray(v))?v:{}; }catch(e){ return {}; } }
+function getDeletedMap(){ let m=_readMap('deletedMap'); if(!Object.keys(m).length){ try{ let old=JSON.parse(localStorage.getItem('deletedIds')||'[]'); if(Array.isArray(old)) old.forEach(id=>{ m[String(id)]=1; }); }catch(e){} } return m; }
+function getUndeletedMap(){ return _readMap('undeletedMap'); }
+function effectiveDeleted(del,undel){ return Object.keys(del||{}).filter(id=>(del[id]||0)>(undel&&undel[id]||0)); }
+function saveDeletedMaps(del,undel){ try{ localStorage.setItem('deletedMap',JSON.stringify(del||{})); localStorage.setItem('undeletedMap',JSON.stringify(undel||{})); localStorage.setItem('deletedIds',JSON.stringify(effectiveDeleted(del,undel))); }catch(e){} }
+function mergeTombstones(remoteDel,remoteUndel,remoteLegacy){
+  let del=getDeletedMap(), undel=getUndeletedMap();
+  let rd=(remoteDel&&typeof remoteDel==='object'&&!Array.isArray(remoteDel))?remoteDel:{};
+  Object.keys(rd).forEach(id=>{ if((rd[id]||0)>(del[id]||0)) del[id]=rd[id]; });
+  if(Array.isArray(remoteLegacy)) remoteLegacy.forEach(id=>{ let k=String(id); if(!del[k]) del[k]=1; });
+  let ru=(remoteUndel&&typeof remoteUndel==='object'&&!Array.isArray(remoteUndel))?remoteUndel:{};
+  Object.keys(ru).forEach(id=>{ if((ru[id]||0)>(undel[id]||0)) undel[id]=ru[id]; });
+  saveDeletedMaps(del,undel);
+  return {del:del,undel:undel,effective:effectiveDeleted(del,undel)};
+}
+function getDeletedIds(){ return effectiveDeleted(getDeletedMap(),getUndeletedMap()); }
+function addDeletedId(id){ if(!id) return; let del=getDeletedMap(),undel=getUndeletedMap(); del[String(id)]=Date.now(); saveDeletedMaps(del,undel); }
+function removeDeletedId(id){ if(!id) return; let del=getDeletedMap(),undel=getUndeletedMap(); undel[String(id)]=Date.now(); saveDeletedMaps(del,undel); }
 function isDeletedId(id){ return id && getDeletedIds().indexOf(String(id))>=0; }
 function getDeletedTrashIds(){ try{ let v=JSON.parse(localStorage.getItem('deletedTrashIds')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
 function addDeletedTrashId(id){ if(!id) return; try{ let l=getDeletedTrashIds(); let k=String(id); if(l.indexOf(k)<0){ l.push(k); if(l.length>5000) l=l.slice(-5000); localStorage.setItem('deletedTrashIds', JSON.stringify(l)); } }catch(e){} }
@@ -195,7 +210,7 @@ async function logDailyLogin(force){
     return true;
   }catch(e){ return false; }
 }
-    async function flushPendingActivity(){
+  async function flushPendingActivity(){
   if(_flushingActivity) return;
   let q=getPendingActivity();
   if(!q.length) return;
@@ -299,7 +314,6 @@ async function doUnifiedLogin(){
   try{
     let users=getAppUsers();
     try{ let res=await SUPA.from('app_state').select('data').eq('id',1).single(); let row=res.data; if(row && row.data && Array.isArray(row.data.appUsers)){ users=row.data.appUsers; try{localStorage.setItem('appUsers', JSON.stringify(users));}catch(e){} } }catch(e){}
-    try{ let del=getDeletedIds().filter(x=>x!=='user:'+norm(name)); localStorage.setItem('deletedIds', JSON.stringify(del)); }catch(e){}
     let found=null; for(let i=0;i<users.length;i++){ if(norm(users[i].name)===norm(name) && (passMatches(users[i].pass, pass, users[i]) || String(users[i].pass)===String(pass))){ found=users[i]; break; } }
     if(found){
       resetLock();
@@ -348,22 +362,22 @@ function changeAdminPass(){
       popupOk('تم التغيير','تم تغيير باسورد الأدمن - ادخل بيه المرة الجاية');
     }catch(e){ popupOk('فشل التغيير','حصل خطأ حاول تانى','⚠️'); }
   });
-    }
-    const $=id=>document.getElementById(id);
-function set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+  }
+  const $=id=>document.getElementById(id);
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v));if(['work','effects','apps','trash','appBranches','appNames','appUsers','externalEmps','externalNames'].indexOf(k)>=0){try{queuePush(true)}catch(e){}}return true}catch(e){return false}}
 const months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],STS=['راحة','غياب','سنوى','مرضى','دعم','عودة','بدون راتب','مأمورية','منحة','مخالفة','بدل راحة','اول يوم عمل','استقالة','استدعاء','إصابة عمل'];
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function get(k,d){try{let v=JSON.parse(localStorage.getItem(k));if(v==null)return JSON.parse(JSON.stringify(d));if(Array.isArray(d))return Array.isArray(v)?v:d;if(d&&typeof d==='object')return(v&&typeof v==='object'&&!Array.isArray(v))?v:d;return v}catch(e){return JSON.parse(JSON.stringify(d))}}
 function arr(v){return Array.isArray(v)?v:[]}
 function norm(s){return String(s||'').trim().replace(/\s+/g,' ').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u0652]/g,'').toLowerCase()}
 function cairoParts(d){ if(!d) d=new Date(); let o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d).forEach(x=>o[x.type]=x.value);return{y:+o.year,m:+o.month,d:+o.day}}const cairoYear=()=>cairoParts().y,cairoToday=()=>{let c=cairoParts();return c.y+'-'+String(c.m).padStart(2,'0')+'-'+String(c.d).padStart(2,'0')};
-let yearNum=cairoYear(),reportOffset=0,selectedDate=cairoToday(),data=get('work',{branches:[]});try{localStorage.setItem('selectedDate',selectedDate)}catch(e){}if(!Array.isArray(data.branches))data={branches:[]};let currentBranch=0,currentEmp=null,empBack='branchDetail',popupCb=null,popupMode='ok',selBranch=null;
+let yearNum=cairoYear(),reportOffset=0,selectedDate=(()=>{try{let s=localStorage.getItem('selectedDate');if(s&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&localStorage.getItem('selectedDateDay')===cairoToday())return s}catch(e){}return cairoToday()})(),data=get('work',{branches:[]});try{localStorage.setItem('selectedDate',selectedDate);localStorage.setItem('selectedDateDay',cairoToday())}catch(e){}if(!Array.isArray(data.branches))data={branches:[]};let currentBranch=0,currentEmp=null,empBack='branchDetail',popupCb=null,popupMode='ok',selBranch=null;
 let navStack=[], currentPage='home', _isGoingBack=false;
 function toast(m){let t=$('toast');if(!t)return;t.innerText=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2500)}
 function trashExpiry(tp){return 60}
 function cleanupTrash(){let t=arr(get('trash',[])),now=Date.now(),kept=t.filter(x=>now-(x.ts||now)<trashExpiry(x.type)*864e5 && getDeletedTrashIds().indexOf(String(x.id))<0);if(kept.length!==t.length){ try{ localStorage.setItem('trash', JSON.stringify(kept)); }catch(e){} }return kept}
 function markDeletedForTrash(tp,dat){ try{ if(!dat) return; if(tp==='effect'||tp==='app'||tp==='external'){ if(dat.uid) addDeletedId(dat.uid); } else if(tp==='emp'){ if(dat.emp&&dat.emp.id!=null) addDeletedId('emp:'+String(dat.emp.id)); } else if(tp==='branch'){ if(dat.name) addDeletedId('branch:'+norm(dat.name)); (dat.emps||[]).forEach(e=>{ if(e.id!=null) addDeletedId('emp:'+String(e.id)); }); } else if(tp==='appBranch'){ if(typeof dat==='string') addDeletedId('appBranch:'+norm(dat)); else if(dat&&dat.name) addDeletedId('appBranch:'+norm(dat.name)); } else if(tp==='groupEffect'||tp==='groupApp'||tp==='groupExternal'){ (dat.items||[]).forEach(d=>{ if(d.uid) addDeletedId(d.uid); }); } }catch(e){} }
-function addToTrash(tp,dat,txt,silent){let t=cleanupTrash();let it={};it.id=Date.now()+'-'+Math.random().toString(36).slice(2);it.type=tp;it.data=dat;it.txt=txt;it.ts=Date.now();t.unshift(it);try{ localStorage.setItem('trash', JSON.stringify(t)); }catch(e){}markDeletedForTrash(tp,dat);if(!silent)toast('اتنقل لسلة المهملات');return it.id}
+function addToTrash(tp,dat,txt,silent){let t=cleanupTrash();let it={};it.id=Date.now()+'-'+Math.random().toString(36).slice(2);it.type=tp;it.data=dat;it.txt=txt;it.ts=Date.now();t.unshift(it);try{ localStorage.setItem('trash', JSON.stringify(t)); }catch(e){}markDeletedForTrash(tp,dat);if(!silent)toast('اتنقل لسلة المهملات');try{queuePush(true)}catch(e){}return it.id}
 cleanupTrash(); ensureIds();
 function dedupeAllEmps(){
   try{
@@ -389,8 +403,8 @@ function dedupeAllEmps(){
   }catch(e){}
 }
 try{ dedupeAllEmps(); }catch(e){}
-function buildFullDump(){ return {v:1,exportedAt:new Date().toISOString(),work:data,effects:get('effects',[]),apps:get('apps',[]),trash:get('trash',[]),appBranches:get('appBranches',[]),appNames:get('appNames',[]),appUsers:getAppUsers(),deletedIds:getDeletedIds(),deletedTrashIds:getDeletedTrashIds(),externalEmps:getExternal(),externalNames:getExternalNames(),activityLog:getActivity()}; }
-function restoreFullDump(d){ if(!d||typeof d!=='object') return false; if(d.work)set('work',d.work); if(Array.isArray(d.effects))set('effects',d.effects); if(Array.isArray(d.apps))set('apps',d.apps); if(Array.isArray(d.trash))set('trash',d.trash); if(Array.isArray(d.appBranches))set('appBranches',d.appBranches); if(Array.isArray(d.appNames))set('appNames',d.appNames); if(Array.isArray(d.appUsers))set('appUsers',d.appUsers); if(Array.isArray(d.activityLog)){ set('activityLog',d.activityLog); } if(Array.isArray(d.deletedIds))try{localStorage.setItem('deletedIds',JSON.stringify(d.deletedIds))}catch(e){} if(Array.isArray(d.deletedTrashIds))try{localStorage.setItem('deletedTrashIds',JSON.stringify(d.deletedTrashIds))}catch(e){} if(Array.isArray(d.externalEmps))set('externalEmps',dedupeExternal(d.externalEmps)); if(Array.isArray(d.externalNames))set('externalNames',d.externalNames); data=get('work',{branches:[]}); navStack=[]; currentPage='home'; ensureIds(); try{ dedupeAllEmps(); }catch(e){} render(); queuePush(true); return true; }
+function buildFullDump(){ return {v:1,exportedAt:new Date().toISOString(),work:data,effects:get('effects',[]),apps:get('apps',[]),trash:get('trash',[]),appBranches:get('appBranches',[]),appNames:get('appNames',[]),appUsers:getAppUsers(),deletedIds:getDeletedIds(),deletedMap:getDeletedMap(),undeletedMap:getUndeletedMap(),deletedTrashIds:getDeletedTrashIds(),externalEmps:getExternal(),externalNames:getExternalNames(),activityLog:getActivity()}; }
+function restoreFullDump(d){ if(!d||typeof d!=='object') return false; if(d.deletedMap||d.undeletedMap) saveDeletedMaps(d.deletedMap||{},d.undeletedMap||{}); else if(Array.isArray(d.deletedIds)){ let m={}; d.deletedIds.forEach(id=>m[String(id)]=1); saveDeletedMaps(m,{}); } if(d.work)set('work',d.work); if(Array.isArray(d.effects))set('effects',d.effects); if(Array.isArray(d.apps))set('apps',d.apps); if(Array.isArray(d.trash))set('trash',d.trash); if(Array.isArray(d.appBranches))set('appBranches',d.appBranches); if(Array.isArray(d.appNames))set('appNames',d.appNames); if(Array.isArray(d.appUsers))set('appUsers',d.appUsers); if(Array.isArray(d.activityLog)){ set('activityLog',d.activityLog); } if(Array.isArray(d.deletedTrashIds))try{localStorage.setItem('deletedTrashIds',JSON.stringify(d.deletedTrashIds))}catch(e){} if(Array.isArray(d.externalEmps))set('externalEmps',dedupeExternal(d.externalEmps)); if(Array.isArray(d.externalNames))set('externalNames',d.externalNames); data=get('work',{branches:[]}); navStack=[]; currentPage='home'; ensureIds(); try{ dedupeAllEmps(); }catch(e){} render(); queuePush(true); return true; }
 async function autoCloudBackup(){ try{ if(!canBackup()) return; let last=localStorage.getItem('lastCloudBackup')||''; let today=cairoToday(); if(last===today) return; let dump=buildFullDump(); await SUPA.from('app_state').upsert({id:2, data:dump, updated_at:new Date().toISOString()}, {onConflict:'id'}); localStorage.setItem('lastCloudBackup', today); }catch(e){} }
 async function showBackup2(){
   if(!canBackup()) return toast('النسخة الاحتياطية للأدمن بس');
@@ -489,10 +503,10 @@ function manualArchive(){
   popupConfirm('أرشفة تلقائية','فيه '+nEff+' مؤثر قديم و '+nApp+' تطبيق قديم و '+nExt+' موقع خارجي قديم. ننقلهم لسلة المهملات ؟\nهيفضلوا في السلة 60 يوم وبعدها يتمسحوا نهائي',ok=>{ if(ok) doAutoArchive(); });
 }
 function promptAutoArchive(){try{if(_archiveAskedThisSession) return; let nEff=arr(get('effects',[])).filter(isOldEffect).length,nApp=arr(get('apps',[])).filter(isOldApp).length,nExt=getExternal().filter(isOldExternal).length;if(!nEff&&!nApp&&!nExt)return;_archiveAskedThisSession=true;setTimeout(()=>{try{let dump=buildFullDump();localStorage.setItem('backupAuto',JSON.stringify(dump));localStorage.setItem('backupAutoDate',new Date().toISOString())}catch(e){}popupConfirm('أرشفة تلقائية','فيه '+nEff+' مؤثر قديم و '+nApp+' تطبيق قديم و '+nExt+' موقع خارجي قديم. ننقلهم لسلة المهملات ؟\nهيفضلوا في السلة 60 يوم وبعدها يتمسحوا نهائي',ok=>{if(ok)doAutoArchive();else toast('تم إلغاء الأرشفة - هسألك تاني المرة الجاية')})},800)}catch(e){}}
-    function updateDates(){try{let d=new Date(selectedDate+'T00:00:00'),p=getPeriod(d);if($('todayText'))$('todayText').innerText=fmt(selectedDate);document.querySelectorAll('.dateLabel').forEach(e=>e.innerText=fmt(selectedDate));if($('monthText'))$('monthText').innerText=p.monthName;if($('appsMonth'))$('appsMonth').innerText=p.monthName;if($('periodText'))$('periodText').innerText=p.period;if($('appsPeriod2'))$('appsPeriod2').innerText=p.period;document.querySelectorAll('.appsMonthLabel').forEach(e=>e.innerText=getReportPeriod().monthName);if($('balancePeriod'))$('balancePeriod').innerText=p.short;if($('yearNum'))$('yearNum').innerText=yearNum;if($('yearCardNum'))$('yearCardNum').innerText=cairoYear();if($('homeYearText'))$('homeYearText').innerText='السنة: '+d.getFullYear()+' (1 يناير - 31 ديسمبر)';if($('datePicker'))$('datePicker').value=selectedDate;if($('sagelDate'))$('sagelDate').value=selectedDate;if($('sagelDateText'))$('sagelDateText').innerText=selectedDate;if($('appDate'))$('appDate').value=selectedDate}catch(e){}}
+  function updateDates(){try{let d=new Date(selectedDate+'T00:00:00'),p=getPeriod(d);if($('todayText'))$('todayText').innerText=fmt(selectedDate);document.querySelectorAll('.dateLabel').forEach(e=>e.innerText=fmt(selectedDate));if($('monthText'))$('monthText').innerText=p.monthName;if($('appsMonth'))$('appsMonth').innerText=p.monthName;if($('periodText'))$('periodText').innerText=p.period;if($('appsPeriod2'))$('appsPeriod2').innerText=p.period;document.querySelectorAll('.appsMonthLabel').forEach(e=>e.innerText=getReportPeriod().monthName);if($('balancePeriod'))$('balancePeriod').innerText=p.short;if($('yearNum'))$('yearNum').innerText=yearNum;if($('yearCardNum'))$('yearCardNum').innerText=cairoYear();if($('homeYearText'))$('homeYearText').innerText='السنة: '+d.getFullYear()+' (1 يناير - 31 ديسمبر)';if($('datePicker'))$('datePicker').value=selectedDate;if($('sagelDate'))$('sagelDate').value=selectedDate;if($('sagelDateText'))$('sagelDateText').innerText=fmt(selectedDate);if($('appDate'))$('appDate').value=selectedDate;if($('extDate'))$('extDate').value=selectedDate}catch(e){}}
 const openCalendar=()=>{let p=$('datePicker');if(p.showPicker) p.showPicker(); else p.click();};
-function changeDate(v){if(!v)return;selectedDate=v;try{localStorage.setItem('selectedDate',v)}catch(e){}updateDates();render()}
-function goToday(){selectedDate=cairoToday();try{localStorage.setItem('selectedDate',selectedDate)}catch(e){}updateDates();render()}
+function changeDate(v){if(!v)return;selectedDate=v;try{localStorage.setItem('selectedDate',v);localStorage.setItem('selectedDateDay',cairoToday())}catch(e){}updateDates();render()}
+function goToday(){selectedDate=cairoToday();try{localStorage.setItem('selectedDate',selectedDate);localStorage.setItem('selectedDateDay',cairoToday())}catch(e){}updateDates();render()}
 function openMenu(){ $('sideMenu').classList.add('open'); $('menuOverlay').classList.add('show'); updateWhoBox(); }
 function closeMenu(){ $('sideMenu').classList.remove('open'); $('menuOverlay').classList.remove('show'); }
 function goBack(){
@@ -535,6 +549,7 @@ function show(id, opts){
     if(id==='usersPage')renderUsers();
     if(id==='activityPage'){ updateWhoBox(); try{ let dot=$('activityDot'); if(dot) dot.classList.add('hidden'); }catch(e){} renderActivity(); }
     if(id==='appAdd'&&$('appDate'))$('appDate').value=selectedDate;
+    if(id==='externalEmps'&&$('extDate'))$('extDate').value=selectedDate;
   }catch(e){}
   try{ render(); }catch(e){}
 }
@@ -542,7 +557,7 @@ window.show = show; window.goBack = goBack;
 let save=()=>set('work',data),allEmps=()=>data.branches.flatMap((br,bi)=>(br.emps||[]).map((e,ei)=>({name:e.name,id:e.id,branch:br.name,bi:bi,ei:ei}))).sort((a,b)=>(parseInt(normId(a.id))||999999)-(parseInt(normId(b.id))||999999));
 function addBranch(){if(!canEdit())return toast('حسابك عرض فقط');let n=$('newBranchName').value.trim();if(n){if(data.branches.some(b=>norm(b.name)===norm(n)))return popupOk('الفرع موجود','الفرع ده موجود أصلاً','⚠️');removeDeletedId('branch:'+norm(n));data.branches.push({name:n,emps:[]});save();logActivity('إضافة فرع','أضاف فرع '+n);$('newBranchName').value='';render();popupOk('تم إضافة الفرع','تم إضافة فرع '+n);return}popupPrompt('فرع جديد','اكتب اسم الفرع الجديد','اسم فرع جديد','',v=>{if(!v)return;if(data.branches.some(b=>norm(b.name)===norm(v.trim())))return popupOk('الفرع موجود','الفرع ده موجود أصلاً','⚠️');removeDeletedId('branch:'+norm(v.trim()));data.branches.push({name:v.trim(),emps:[]});save();logActivity('إضافة فرع','أضاف فرع '+v);render();popupOk('تم إضافة الفرع','تم إضافة فرع '+v)})}
 const selIdx=()=>{ let s=$('branchSelect'); if(!s) return 0; return s.selectedIndex>=0?s.selectedIndex:0; };
-function editSelectedBranch(){if(!canEdit())return toast('حسابك عرض فقط');if(!data.branches.length)return popupOk('لا يوجد فروع','ضيف فرع الأول','⚠️');let i=selIdx();popupPrompt('تعديل الفرع','عدّل اسم الفرع','اسم الفرع',data.branches[i].name,v=>{if(!v)return;if(data.branches.some((b,bi)=>bi!==i&&norm(b.name)===norm(v.trim())))return popupOk('الاسم موجود','في فرع تاني بنفس الاسم','⚠️');let old=data.branches[i].name;data.branches[i].name=v.trim();save();logActivity('تعديل فرع','عدّل فرع '+old+' إلى '+v);render();toast('تم تعديل الفرع')})}
+function editSelectedBranch(){if(!canEdit())return toast('حسابك عرض فقط');if(!data.branches.length)return popupOk('لا يوجد فروع','ضيف فرع الأول','⚠️');let i=selIdx();popupPrompt('تعديل الفرع','عدّل اسم الفرع','اسم الفرع',data.branches[i].name,v=>{if(!v)return;v=v.trim();if(data.branches.some((b,bi)=>bi!==i&&norm(b.name)===norm(v)))return popupOk('الاسم موجود','في فرع تاني بنفس الاسم','⚠️');let old=data.branches[i].name;if(norm(old)===norm(v))return;addDeletedId('branch:'+norm(old));removeDeletedId('branch:'+norm(v));data.branches[i].name=v;(data.branches[i].emps||[]).forEach(e=>e.updatedAt=Date.now());let eff=arr(get('effects',[]));eff.forEach(x=>{if(norm(x.branch)===norm(old)){x.branch=v;x.updatedAt=Date.now()}});set('effects',eff);let ext=getExternal();ext.forEach(x=>{if(norm(x.branch)===norm(old)){x.branch=v;x.updatedAt=Date.now()}});set('externalEmps',ext);save();logActivity('تعديل فرع','عدّل فرع '+old+' إلى '+v);render();toast('تم تعديل الفرع')})}
 function deleteSelectedBranch(){if(!canEdit())return toast('حسابك عرض فقط');if(!data.branches.length)return popupOk('لا يوجد فروع','ضيف فرع الأول','⚠️');let i=selIdx(),br=data.branches[i];popupConfirm('نقل للسلة','هتنقل فرع '+br.name+' لسلة المهملات ؟',ok=>{if(!ok)return;addToTrash('branch',JSON.parse(JSON.stringify(br)),'فرع: '+br.name);data.branches.splice(i,1);save();queuePush(true);logActivity('حذف فرع','نقل فرع '+br.name+' للسلة');render();toast('اتنقل لسلة المهملات')})}
 function openSelectedBranch(){if(!data.branches.length)return popupOk('لا يوجد فروع','ضيف فرع الأول','⚠️');openBranch(selIdx())}
 function openBranch(i){currentBranch=i;show('branchDetail');$('branchDetailTitle').innerText='🏢 '+data.branches[i].name;renderBranchEmps()}
@@ -604,8 +619,8 @@ async function clearActivity(){
     renderActivity(true);
     toast('تم مسح السجل من كل الموبايلات - مش هيرجع تاني');
   });
-    }
-    function renderBranchEmps(){try{let list=[].concat(data.branches[currentBranch].emps||[]).map((e,j)=>{ let c={}; for(let k in e) c[k]=e[k]; c._j=j; return c; }).sort((a,b)=>(parseInt(normId(a.id))||999999)-(parseInt(normId(b.id))||999999));$('branchEmpsList').innerHTML=list.map(e=>`<div class="emp-item" onclick="openEmp(${currentBranch},${e._j},'branchDetail')"><div><b>👤 ${esc(e.name)}</b><small>ID: ${esc(e.id)}</small></div><span>‹</span></div>`).join('')||'<div class="white">لا يوجد</div>'}catch(e){}}
+      }
+  function renderBranchEmps(){try{let list=[].concat(data.branches[currentBranch].emps||[]).map((e,j)=>{ let c={}; for(let k in e) c[k]=e[k]; c._j=j; return c; }).sort((a,b)=>(parseInt(normId(a.id))||999999)-(parseInt(normId(b.id))||999999));$('branchEmpsList').innerHTML=list.map(e=>`<div class="emp-item" onclick="openEmp(${currentBranch},${e._j},'branchDetail')"><div><b>👤 ${esc(e.name)}</b><small>ID: ${esc(e.id)}</small></div><span>‹</span></div>`).join('')||'<div class="white">لا يوجد</div>'}catch(e){}}
 function addEmpToBranch(){
   if(!canEdit()) return toast('حسابك عرض فقط');
   let n=$('newEmpName').value.trim(), id=$('newEmpId').value.trim();
@@ -626,8 +641,8 @@ function addEmpToBranch(){
 }
 function autoFill(){let v=$('tName').value.trim();if(!v){$('tId').value='';$('tBranch').value='';return}let f=allEmps().find(e=>norm(e.name)===norm(v))||allEmps().find(e=>norm(e.name).indexOf(norm(v))>=0||norm(v).indexOf(norm(e.name))>=0);if(f){$('tId').value=f.id;$('tBranch').value=f.branch}else{$('tId').value='';$('tBranch').value=''}}
 function getAppBranches(){return arr(get('appBranches',[]))}
-function getAppNames(){return arr(get('appNames',[]))}
-function getAllAppNames(){let fromApps=[]; arr(get('apps',[])).forEach(a=>{ let nm=(a.name||'').trim(); if(nm && fromApps.indexOf(nm)<0) fromApps.push(nm); });let all=[].concat(getAppNames());fromApps.forEach(n=>{if(!all.some(x=>norm(x)===norm(n)))all.push(n)});return all}
+function getAppNames(){return arr(get('appNames',[])).filter(n=>!isDeletedId('appName:'+norm(n)))}
+function getAllAppNames(){let fromApps=[]; arr(get('apps',[])).forEach(a=>{ let nm=(a.name||'').trim(); if(nm && fromApps.indexOf(nm)<0) fromApps.push(nm); });let all=[].concat(getAppNames());fromApps.forEach(n=>{if(!all.some(x=>norm(x)===norm(n)))all.push(n)});return all.filter(n=>!isDeletedId('appName:'+norm(n)))}
 function getYearNames(){
   let s={};
   arr(get('effects',[])).forEach(x=>{
@@ -635,8 +650,8 @@ function getYearNames(){
   });
   return s;
 }
-function addAppBranch(){if(!canEdit())return toast('حسابك عرض فقط');let n=$('newAppBranch').value.trim();if(!n)return popupOk('اكتب اسم الفرع','اكتب اسم فرع التطبيقات الأول','⚠️');let list=getAppBranches();if(list.some(b=>norm(b)===norm(n)))return toast('الفرع ده موجود أصلاً');removeDeletedId('appBranch:'+norm(n));list.push(n);set('appBranches',list);logActivity('إضافة فرع تطبيق','أضاف فرع '+n);$('newAppBranch').value='';$('appBranch').value=n;render();toast('تم إضافة فرع '+n)}
-function editAppBranch(i){if(!canEdit())return toast('حسابك عرض فقط');let list=getAppBranches(),old=list[i];popupPrompt('تعديل الفرع','عدّل اسم الفرع','اسم الفرع',old,v=>{if(!v||norm(v)===norm(old))return;if(list.some(b=>norm(b)===norm(v.trim())))return toast('الاسم ده موجود أصلاً');list[i]=v.trim();set('appBranches',list);logActivity('تعديل فرع تطبيق','عدّل فرع '+old+' إلى '+v+' - كان: '+old+' | بقى: '+v);$('appBranch').value=v.trim();render();toast('تم تعديل الفرع')})}
+function addAppBranch(){if(!canEdit())return toast('حسابك عرض فقط');let n=$('newAppBranch').value.trim();if(!n)return popupOk('اكتب اسم الفرع','اكتب اسم فرع التطبيقات الأول','⚠️');let list=getAppBranches();if(list.some(b=>norm(b)===norm(n)))return toast('الفرع ده موجود أصلاً');removeDeletedId('appBranch:'+norm(n));list.push(n);set('appBranches',list);logActivity('إضافة فرع تطبيق','أضاف فرع '+n);$('newAppBranch').value='';render();$('appBranch').value=n;toast('تم إضافة فرع '+n)}
+function editAppBranch(i){if(!canEdit())return toast('حسابك عرض فقط');let list=getAppBranches(),old=list[i];popupPrompt('تعديل الفرع','عدّل اسم الفرع','اسم الفرع',old,v=>{if(!v)return;v=v.trim();if(norm(v)===norm(old))return;if(list.some(b=>norm(b)===norm(v)))return toast('الاسم ده موجود أصلاً');addDeletedId('appBranch:'+norm(old));removeDeletedId('appBranch:'+norm(v));list[i]=v;set('appBranches',list);let apps=arr(get('apps',[]));apps.forEach(a=>{if(norm(a.branch)===norm(old)){a.branch=v;a.updatedAt=Date.now()}});set('apps',apps);logActivity('تعديل فرع تطبيق','عدّل فرع '+old+' إلى '+v+' - كان: '+old+' | بقى: '+v);render();$('appBranch').value=v;toast('تم تعديل الفرع')})}
 function deleteAppBranch(i){if(!canEdit())return toast('حسابك عرض فقط');let list=getAppBranches();let deletedName=list[i];if(!deletedName)return;popupConfirm('نقل للسلة','هتنقل فرع '+deletedName+' لسلة المهملات ؟',ok=>{if(!ok)return;addToTrash('appBranch',deletedName,'فرع تطبيق: '+deletedName);list.splice(i,1);set('appBranches',list);logActivity('حذف فرع تطبيق','نقل فرع '+deletedName+' للسلة');render()})}
 function nameDropHTML(list,key){if(!list.length)return'';return list.map(e=>`<div class="drop-item" onmousedown="pickUnifiedName('${key}',this)" data-name="${esc(e.name)}" data-bi="${e.bi}" data-ei="${e.ei}"><div class="av">${esc(e.name.trim().charAt(0))}</div><div><b>${esc(e.name)}</b><small>🏢 ${esc(e.branch)} - ID: ${esc(e.id)}</small></div></div>`).join('')}
 function appDropHTML(list,key){if(!list.length)return'';return list.map(n=>`<div class="drop-item" onmousedown="pickUnifiedName('${key}',this)" data-name="${esc(n)}"><div class="av">${esc(n.trim().charAt(0))}</div><div><b>${esc(n)}</b></div></div>`).join('')}
@@ -673,8 +688,8 @@ function isEffectOverlap(name, from, to, ignoreIdx){
 function renderEmpEffectsHTML(list, year){
   if(!list.length) return '<div class="white">لا يوجد</div>';
   return list.map(x=>`<div class="effect"><div class="e-info"><b>${esc(x.status)}</b><small>${esc(fmtRange(x.from,x.to))}</small>${x.notes?`<span class="note">${esc(x.notes)}</span>`:''}</div><div class="e-days"><div class="badge">${x.days} يوم</div></div><div class="e-actions"><button class="e-edit" onclick="editEffect(${x.idx})">تعديل</button><button class="e-del" onclick="deleteEffect(${x.idx})">حذف</button></div></div>`).join('');
-    }
-    function showBalanceDrop(){filterBalanceNames()}
+}
+  function showBalanceDrop(){filterBalanceNames()}
 function hideBalanceDrop(){setTimeout(()=>$('balanceDrop').classList.remove('show'),200)}
 function clearBalanceName(){$('balanceName').value='';$('clearBalanceBtn').classList.add('hidden');renderBalance();showBalanceDrop();$('balanceName').focus()}
 function filterBalanceNames(){let q=norm($('balanceName').value);let names=getAllAppNames().filter(n=>!q||norm(n).indexOf(q)>=0);$('balanceDrop').innerHTML=appDropHTML(names,'bal');$('balanceDrop').classList.toggle('show',!!$('balanceDrop').innerHTML)}
@@ -689,7 +704,7 @@ function migrateOldApps(){
   try{
     let apps=arr(get('apps',[])); let changed=false;
     apps.forEach(a=>{ if(!a.period && a.date){ try{ a.period=getPeriod(new Date(toISO(a.date)+'T00:00:00')).key; changed=true; }catch(e){} } });
-    if(changed) set('apps', apps);
+    if(changed) try{localStorage.setItem('apps',JSON.stringify(apps))}catch(e){}
   }catch(e){}
 }
 function getBalanceData(){let n=$('balanceName')?$('balanceName').value.trim():'',p=getPeriod(new Date(selectedDate+'T00:00:00'));if(!n)return null;migrateOldApps();let list=arr(get('apps',[])).filter(a=>norm(a.name)===norm(n)&&a.period===p.key).sort((a,b)=>toISO(a.date)<toISO(b.date)?-1:1);return{ n:n,p:p,list:list,calc:getBalanceCalc(list)}}
@@ -698,12 +713,13 @@ $('balanceList').innerHTML=`<div class="bal-head"><b>👤 ${esc(n)}</b><div styl
 function deleteBalanceName(){
   if(!canEdit()) return toast('حسابك عرض فقط');
   let n=$('balanceName')?$('balanceName').value.trim():'';
-  if(!n) return toast('اختاري الاسم الأول من فوق');
+  if(!n) return toast('اختار الاسم الأول من فوق');
   let allApps=arr(get('apps',[]));
   let mine=allApps.filter(a=>norm(a.name)===norm(n));
-  popupConfirm('حذف الاسم من التطبيقات','هتمسحي اسم '+n+' من التطبيقات خالص ؟\n\n- هيتشال من قايمة البحث في التطبيقات\n- وهيتمسح ليه '+mine.length+' تطبيق (هيروحوا سلة المهملات وتقدري ترجعيهم)\n- مش هيتمسح من المؤثرات ولا من قائمة الموظفين',ok=>{
+  popupConfirm('حذف الاسم من التطبيقات','هتمسح اسم '+n+' من التطبيقات خالص ؟\n\n- هيتشال من قايمة البحث في التطبيقات\n- وهيتمسح ليه '+mine.length+' تطبيق (هيروحوا سلة المهملات وتقدر ترجعهم)\n- مش هيتمسح من المؤثرات ولا من قائمة الموظفين',ok=>{
     if(!ok) return;
-    let names=getAppNames().filter(x=>norm(x)!==norm(n));
+    addDeletedId('appName:'+norm(n));
+    let names=arr(get('appNames',[])).filter(x=>norm(x)!==norm(n));
     set('appNames', names);
     if(mine.length){
       let t=cleanupTrash();
@@ -713,7 +729,7 @@ function deleteBalanceName(){
       let rest=allApps.filter(a=>norm(a.name)!==norm(n));
       set('apps', rest);
     }
-    logActivity('حذف اسم تطبيق','حذفت اسم '+n+' من التطبيقات - '+mine.length+' تطبيق راح السلة');
+    logActivity('حذف اسم تطبيق','حذف اسم '+n+' من التطبيقات - '+mine.length+' تطبيق راح السلة');
     $('balanceName').value='';
     if($('clearBalanceBtn')) $('clearBalanceBtn').classList.add('hidden');
     if($('balanceDrop')) $('balanceDrop').classList.remove('show');
@@ -730,7 +746,7 @@ async function addAppUser(){ if(!isAdmin()) return toast('للأدمن بس'); l
 async function changeUserRole(i, newRole){ if(!isAdmin()) return; let list=getAppUsers(); if(!list[i]) return; let old=list[i].role; list[i].role=newRole; list[i].updatedAt=Date.now(); list[i].uAt=list[i].updatedAt; set('appUsers',list); logActivity('تعديل دور','غيّر دور '+list[i].name+' - كان: '+roleLabel(old)+' | بقى: '+roleLabel(newRole)); renderUsers(); toast('تم تغيير دور '+list[i].name); try{ clearTimeout(pushTimer); await pushToCloud(); }catch(e){} }
 function editAppUserPass(i){ if(!isAdmin()) return; let list=getAppUsers(), u=list[i]; if(!u) return; popupPrompt('تغيير الباسورد','غيّر باسورد '+u.name,'باسورد جديد','',async v=>{ if(!v) return; v=v.trim(); if(!/^\d{4}$/.test(v)) return popupOk('الباسورد غلط','لازم 4 أرقام','⚠️'); let salt=makeSalt(); let cur=getAppUsers(); if(!cur[i]) return; cur[i].pass=hashPass(v,salt); cur[i].salt=salt; cur[i].updatedAt=Date.now(); cur[i].uAt=cur[i].updatedAt; set('appUsers',cur); renderUsers(); toast('تم تغيير باسورد '+u.name); try{ clearTimeout(pushTimer); await pushToCloud(); }catch(e){} }); }
 function deleteAppUser(i){ if(!isAdmin()) return; let list=getAppUsers(), u=list[i]; if(!u) return; popupConfirm('حذف مستخدم','هتمسح '+u.name+' ؟',async ok=>{ if(!ok) return; addDeletedId('user:'+norm(u.name)); let cur=getAppUsers(); cur.splice(i,1); set('appUsers',cur); renderUsers(); toast('تم حذف '+u.name); try{ clearTimeout(pushTimer); await pushToCloud(); }catch(e){} }); }
-    function getEmpEffects(n){ return arr(get('effects',[])).map((e,i)=>{ let c={}; for(let k in e) c[k]=e[k]; c.idx=i; return c; }).filter(e=>norm(e.name)===norm(n)); }
+  function getEmpEffects(n){ return arr(get('effects',[])).map((e,i)=>{ let c={}; for(let k in e) c[k]=e[k]; c.idx=i; return c; }).filter(e=>norm(e.name)===norm(n)); }
 function getEmpEffectsForYear(n,year){ return getEmpEffects(n).filter(x=>isEffectInYear(x, year)); }
 function refreshEmpDetail(){
   if(!currentEmp) return;
@@ -764,16 +780,16 @@ function moveEmp(){
     render(); toast('تم نقل '+nm+' لفرع '+nw); refreshEmpDetail();
   },{sel:true,extSel:true,vSel:curBranchName});
 }
-function editEmp(){if(!canEdit())return toast('حسابك عرض فقط');if(!currentEmp)return;openPopup('✏️','تعديل الموظف','عدّل الاسم والـ ID','editEmp',v=>{if(!v||!v.name)return;let old=currentEmp.name;let oldId=currentEmp.id;let newName=v.name.trim();let newId=(v.id||'').trim();if(allEmps().some(e=>e.name!==old&&normId(e.id)===normId(newId)&&newId))return popupOk('الـ ID موجود','الـ ID ده مستخدم عند موظف تاني','⚠️');if(oldId && newId && normId(oldId)!==normId(newId)){ addDeletedId('emp:'+String(oldId)); }if(newName!==old){ let dupIdx=-1; let emps=data.branches[currentEmp.bi].emps||[]; for(let i=0;i<emps.length;i++){ if(i!==currentEmp.ei && norm(emps[i].name)===norm(newName)){ dupIdx=i; break; } } if(dupIdx>=0){ emps.splice(dupIdx,1); if(dupIdx<currentEmp.ei) currentEmp.ei--; } }data.branches[currentEmp.bi].emps[currentEmp.ei]={name:newName,id:newId,updatedAt:Date.now()};currentEmp.name=newName;currentEmp.id=newId;let eff=arr(get('effects',[]));eff.forEach(x=>{if(norm(x.name)===norm(old)){x.name=newName;x.updatedAt=Date.now();}});set('effects',eff);save();try{ dedupeAllEmps(); }catch(e){}logActivity('تعديل موظف','عدّل موظف - كان: '+old+' | بقى: '+newName);render();refreshEmpDetail();toast('تم تعديل الموظف')},{i1:true,p1:'اسم الموظف',v1:currentEmp.name,i2:true,p2:'ID الموظف',v2:currentEmp.id})}
+function editEmp(){if(!canEdit())return toast('حسابك عرض فقط');if(!currentEmp)return;openPopup('✏️','تعديل الموظف','عدّل الاسم والـ ID','editEmp',v=>{if(!v||!v.name)return;let old=currentEmp.name;let oldId=currentEmp.id;let newName=v.name.trim();let newId=(v.id||'').trim();if(allEmps().some(e=>e.name!==old&&normId(e.id)===normId(newId)&&newId))return popupOk('الـ ID موجود','الـ ID ده مستخدم عند موظف تاني','⚠️');if(oldId && newId && normId(oldId)!==normId(newId)){ addDeletedId('emp:'+String(oldId)); removeDeletedId('emp:'+String(newId)); }if(newName!==old){ let dupIdx=-1; let emps=data.branches[currentEmp.bi].emps||[]; for(let i=0;i<emps.length;i++){ if(i!==currentEmp.ei && norm(emps[i].name)===norm(newName)){ dupIdx=i; break; } } if(dupIdx>=0){ emps.splice(dupIdx,1); if(dupIdx<currentEmp.ei) currentEmp.ei--; } }data.branches[currentEmp.bi].emps[currentEmp.ei]={name:newName,id:newId,updatedAt:Date.now()};currentEmp.name=newName;currentEmp.id=newId;let eff=arr(get('effects',[]));eff.forEach(x=>{if(norm(x.name)===norm(old)){x.name=newName;x.updatedAt=Date.now();}});set('effects',eff);save();try{ dedupeAllEmps(); }catch(e){}logActivity('تعديل موظف','عدّل موظف - كان: '+old+' | بقى: '+newName);render();refreshEmpDetail();toast('تم تعديل الموظف')},{i1:true,p1:'اسم الموظف',v1:currentEmp.name,i2:true,p2:'ID الموظف',v2:currentEmp.id})}
 function deleteEmp(){if(!canEdit())return toast('حسابك عرض فقط');if(!currentEmp)return;popupConfirm('نقل للسلة','هتنقل '+currentEmp.name+' لسلة المهملات ؟',ok=>{if(!ok)return;addToTrash('emp',{emp:JSON.parse(JSON.stringify(data.branches[currentEmp.bi].emps[currentEmp.ei])),branch:data.branches[currentEmp.bi].name},'موظف: '+currentEmp.name+' - '+currentEmp.branch);data.branches[currentEmp.bi].emps.splice(currentEmp.ei,1);save();queuePush(true);logActivity('حذف موظف','نقل موظف '+currentEmp.name+' للسلة');render();goBack();toast('اتنقل لسلة المهملات')})}
 function editEffect(idx){if(!canEdit())return toast('حسابك عرض فقط');let eff=arr(get('effects',[]))[idx];if(!eff)return;let orig={}; for(let k in eff) orig[k]=eff[k]; let origFrom=eff.from,origTo=eff.to,origDays=eff.days;openPopup('✏️','تعديل المؤثر','عدّل نوع المؤثر والفترة','editEffect',v=>{if(!v)return;let newFrom=v.from||eff.from, newTo=v.to||eff.to||newFrom;if(!newFrom) return popupOk('اختار التاريخ','اختار تاريخ البداية الأول - مينفعش مؤثر من غير تاريخ','⚠️');if(newFrom&&newTo&&newTo<newFrom)return popupOk('التاريخ غلط','تاريخ النهاية قبل البداية','⚠️');let ov=isEffectOverlap(eff.name, newFrom, newTo, idx);if(ov) return popupOk('فيه تداخل','الموظف ده عنده مؤثر '+ov.status+' من '+fmt(ov.from)+' إلى '+fmt(ov.to||ov.from)+' - الفترات دي متداخلة','⚠️');eff.status=v.status;eff.notes=v.notes;eff.from=newFrom;eff.to=newTo;if(eff.from===origFrom&&eff.to===origTo){eff.days=+v.days||origDays}else if(eff.from&&eff.to){let d=Math.round((new Date(eff.to)-new Date(eff.from))/864e5)+1;eff.days=d>0?d:(+v.days||origDays)}else eff.days=+v.days||origDays;if(!eff.uid) eff.uid=makeId();eff.updatedAt=Date.now();let all=arr(get('effects',[]));all[idx]=eff;set('effects',all);queuePush(true);logActivity('تعديل مؤثر','عدّل مؤثر '+eff.name+' - كان: '+orig.status+' / '+orig.days+' يوم / '+fmtRange(orig.from,orig.to)+' | بقى: '+eff.status+' / '+eff.days+' يوم / '+fmtRange(eff.from,eff.to));render();refreshEmpDetail();toast('تم تعديل المؤثر')},{sel:true,vSel:eff.status,i1:true,p1:'عدد الأيام',v1:eff.days,i2:true,p2:'ملاحظات',v2:eff.notes||'',i3:true,v3:eff.from||'',i4:true,v4:eff.to||''})}
 function deleteEffect(idx){if(!canEdit())return toast('حسابك عرض فقط');popupConfirm('نقل للسلة','هتنقل المؤثر ده لسلة المهملات ؟',ok=>{if(!ok)return;let eff=arr(get('effects',[])),item=eff[idx];addToTrash('effect',JSON.parse(JSON.stringify(item)),'مؤثر: '+item.name+' - '+item.status);eff.splice(idx,1);set('effects',eff);queuePush(true);logActivity('حذف مؤثر','نقل مؤثر '+item.name+' - '+item.status+' للسلة');render();refreshEmpDetail()})}
 function renderYear(){try{let q=norm($('searchInput').value);let inYear=getYearNames();let emps=allEmps().filter(e=>inYear[norm(e.name)]);if(q)emps=emps.filter(e=>norm(e.name).indexOf(q)>=0||normId(e.id).indexOf(normId(q))>=0||norm(e.branch).indexOf(q)>=0);$('yearList').innerHTML=emps.map(e=>`<div class="emp-item" onclick="openYearEmp(${e.bi},${e.ei})"><div><b>👤 ${esc(e.name)}</b><small>${esc(e.branch)} - ID: ${esc(e.id)} - ${esc(getYearRange(yearNum).label)}</small></div><span>‹</span></div>`).join('')||`<div class="white">لا يوجد</div>`}catch(e){}}
 function openYearEmp(bi,ei){let e=data.branches[bi].emps[ei];show('yearEmpDetail');$('yearEmpName').innerText='👤 '+e.name;$('yearEmpId').innerText='ID: '+e.id;$('yearEmpYear').innerText=yearNum;if($('yearEmpRange')) $('yearEmpRange').innerText=getYearRange(yearNum).label;$('yearEmpEffects').innerHTML=renderEmpEffectsHTML(getEmpEffectsForYear(e.name,yearNum), yearNum)}
-function saveApp(){if(!canEdit())return toast('حسابك عرض فقط');let n=$('appEmp').value.trim(),br=$('appBranch').value,dt=$('appDate').value||selectedDate,notes=$('appNotes').value.trim();if(!n)return popupOk('اكتب الاسم','اكتب اسم الموظف الأول','⚠️');if(!br)return popupOk('اختر الفرع','ضيف فرع جديد من تحت الأول','⚠️');let a=arr(get('apps',[]));if(a.some(x=>norm(x.name)===norm(n)&&toISO(x.date||'')===toISO(dt)&&norm(x.branch||'')===norm(br)))return popupOk('متسجل أصلاً','التطبيق ده متسجل للموظف ده في نفس اليوم ونفس الفرع','⚠️');let newUid=makeId();a.unshift({uid:newUid,date:fmt(dt),name:n,branch:br,notes:notes,period:getPeriod(new Date(dt+'T00:00:00')).key,updatedAt:Date.now()});set('apps',a);queuePush(true);logActivity('تسجيل تطبيق','سجل تطبيق لـ '+n+' في فرع '+br+' - يوم '+fmt(dt));let an=getAppNames();if(!an.some(x=>norm(x)===norm(n))){an.push(n);set('appNames',an)}$('appEmp').value='';$('appNotes').value='';updateDates();render();$('appBranch').value=br;popupOk('تم إضافة التطبيق','تم إضافة تطبيق '+n)}
-function editApp(idx){if(!canEdit())return toast('حسابك عرض فقط');let apps=arr(get('apps',[])),a=apps[idx];if(!a)return;let orig={}; for(let k in a) orig[k]=a[k]; openPopup('✏️','تعديل التطبيق','عدّل بيانات تطبيق '+a.name,'editApp',v=>{if(!v||!v.name)return;a.name=v.name.trim();a.branch=v.branch||a.branch;a.notes=v.notes;if(v.date){a.date=fmt(v.date);a.period=getPeriod(new Date(v.date+'T00:00:00')).key}if(!a.uid) a.uid=makeId();a.updatedAt=Date.now();let all=arr(get('apps',[]));all[idx]=a;set('apps',all);queuePush(true);logActivity('تعديل تطبيق','عدّل تطبيق - كان: '+orig.name+' / '+orig.branch+' / '+orig.date+' | بقى: '+a.name+' / '+a.branch+' / '+a.date);render();toast('تم تعديل التطبيق')},{sel:true,appSel:true,vSel:a.branch,i1:true,p1:'اسم الموظف',v1:a.name,i2:true,p2:'ملاحظات',v2:a.notes||'',i3:true,v3:toISO(a.date)})}
+function saveApp(){if(!canEdit())return toast('حسابك عرض فقط');let n=$('appEmp').value.trim(),br=$('appBranch').value,dt=$('appDate').value||selectedDate,notes=$('appNotes').value.trim();if(!n)return popupOk('اكتب الاسم','اكتب اسم الموظف الأول','⚠️');if(!br)return popupOk('اختر الفرع','ضيف فرع جديد من تحت الأول','⚠️');let a=arr(get('apps',[]));if(a.some(x=>norm(x.name)===norm(n)&&toISO(x.date||'')===toISO(dt)&&norm(x.branch||'')===norm(br)))return popupOk('متسجل أصلاً','التطبيق ده متسجل للموظف ده في نفس اليوم ونفس الفرع','⚠️');removeDeletedId('appName:'+norm(n));let newUid=makeId();a.unshift({uid:newUid,date:fmt(dt),name:n,branch:br,notes:notes,period:getPeriod(new Date(dt+'T00:00:00')).key,updatedAt:Date.now()});set('apps',a);queuePush(true);logActivity('تسجيل تطبيق','سجل تطبيق لـ '+n+' في فرع '+br+' - يوم '+fmt(dt));let an=arr(get('appNames',[]));if(!an.some(x=>norm(x)===norm(n))){an.push(n);set('appNames',an)}$('appEmp').value='';$('appNotes').value='';updateDates();render();$('appBranch').value=br;popupOk('تم إضافة التطبيق','تم إضافة تطبيق '+n)}
+function editApp(idx){if(!canEdit())return toast('حسابك عرض فقط');let apps=arr(get('apps',[])),a=apps[idx];if(!a)return;let orig={}; for(let k in a) orig[k]=a[k]; openPopup('✏️','تعديل التطبيق','عدّل بيانات تطبيق '+a.name,'editApp',v=>{if(!v||!v.name)return;a.name=v.name.trim();removeDeletedId('appName:'+norm(a.name));a.branch=v.branch||a.branch;a.notes=v.notes;if(v.date){a.date=fmt(v.date);a.period=getPeriod(new Date(v.date+'T00:00:00')).key}if(!a.uid) a.uid=makeId();a.updatedAt=Date.now();let all=arr(get('apps',[]));all[idx]=a;set('apps',all);queuePush(true);logActivity('تعديل تطبيق','عدّل تطبيق - كان: '+orig.name+' / '+orig.branch+' / '+orig.date+' | بقى: '+a.name+' / '+a.branch+' / '+a.date);render();toast('تم تعديل التطبيق')},{sel:true,appSel:true,vSel:a.branch,i1:true,p1:'اسم الموظف',v1:a.name,i2:true,p2:'ملاحظات',v2:a.notes||'',i3:true,v3:toISO(a.date)})}
 function deleteApp(idx){if(!canEdit())return toast('حسابك عرض فقط');let apps=arr(get('apps',[])),a=apps[idx];if(!a)return;popupConfirm('نقل للسلة','هتنقل تطبيق '+a.name+' في يوم '+a.date+' لسلة المهملات ؟',ok=>{if(!ok)return;addToTrash('app',JSON.parse(JSON.stringify(a)),'تطبيق: '+a.name+' - '+a.date);apps.splice(idx,1);set('apps',apps);queuePush(true);logActivity('حذف تطبيق','نقل تطبيق '+a.name+' للسلة');render()})}
-    function getReportPeriod(){
+  function getReportPeriod(){
   let base=getPeriod(new Date(selectedDate+'T00:00:00'));
   let y=+base.key.split('-')[0], m=+base.key.split('-')[1];
   return getPeriod(new Date(y,m-1+reportOffset,15));
@@ -840,14 +856,15 @@ function renderToday(){
     let today=arr(get('effects',[])).map((e,i)=>{ let c={}; for(let k in e) c[k]=e[k]; c.idx=i; return c; }).filter(x=>{if(x.from&&x.to) return selectedDate>=x.from&&selectedDate<=x.to; return x.date===fmt(selectedDate)});
     let counts={};
     today.forEach(x=>counts[x.status]=(counts[x.status]||0)+1);
+    let ordered=STS.filter(s=>counts[s]).concat(Object.keys(counts).filter(s=>STS.indexOf(s)<0));
     let tApps=arr(get('apps',[])).map((a,i)=>{ let c={}; for(let k in a) c[k]=a[k]; c.idx=i; return c; }).filter(a=>a.date===fmt(selectedDate));
-    $('todaySummary').innerHTML=`<div class="today-sum"><div class="total"><b>إجمالي اليوم</b><span>${today.length + tApps.length}</span></div>${Object.keys(counts).map(s=>`<div class="sum-row"><b>${esc(s)}</b><span>${counts[s]}</span></div>`).join('')||'<div class="white">لا يوجد</div>'}<div class="sum-row" style="background:#fff7ed"><b>⚡ تطبيقات اليوم</b><span style="color:#d97706">${tApps.length}</span></div></div>`;
+    $('todaySummary').innerHTML=`<div class="today-sum"><div class="total"><b>إجمالي اليوم</b><span>${today.length + tApps.length}</span></div>${ordered.map(s=>`<div class="sum-row"><b>${esc(s)}</b><span>${counts[s]}</span></div>`).join('')||'<div class="white">لا يوجد</div>'}<div class="sum-row" style="background:#fff7ed"><b>⚡ تطبيقات اليوم</b><span style="color:#d97706">${tApps.length}</span></div></div>`;
     $('saved').innerHTML=today.map(x=>`<div class="today-item"><div class="t-info"><div class="t-top"><b>${esc(x.name)}</b><span class="tbadge">${esc(x.status)}</span></div><small>🏢 ${esc(x.branch)} - ${esc(fmtRange(x.from,x.to))}</small></div><div class="t-actions"><button class="t-edit" onclick="editEffect(${x.idx})">تعديل</button><button class="t-del" onclick="deleteEffect(${x.idx})">حذف</button></div></div>`).join('')||'<div class="white">لا يوجد</div>';
     $('todayAppsInSagel').innerHTML=tApps.map(a=>`<div class="app-item"><div><b>${esc(a.name)}</b><small>${esc(a.branch||'')}${a.notes?` - ${esc(a.notes)}`:''}</small></div><div style="display:flex;flex-direction:column;gap:6px"><button class="t-edit" onclick="editApp(${a.idx})">تعديل</button><button class="t-del" onclick="deleteApp(${a.idx})">حذف</button></div></div>`).join('')||'<div class="white">لا يوجد</div>';
   }catch(e){}
-    }
-    function getExternal(){ try{ let v=JSON.parse(localStorage.getItem('externalEmps')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
-function getExternalNames(){ try{ let v=JSON.parse(localStorage.getItem('externalNames')||'[]'); if(!Array.isArray(v)) v=[]; let fromData=[]; getExternal().forEach(x=>{ let nm=(x.name||'').trim(); if(nm && fromData.indexOf(nm)<0) fromData.push(nm); }); fromData.forEach(n=>{ if(!v.some(x=>norm(x)===norm(n))) v.push(n); }); return v; }catch(e){ return []; } }
+  }
+  function getExternal(){ try{ let v=JSON.parse(localStorage.getItem('externalEmps')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+function getExternalNames(){ try{ let v=JSON.parse(localStorage.getItem('externalNames')||'[]'); if(!Array.isArray(v)) v=[]; let fromData=[]; getExternal().forEach(x=>{ let nm=(x.name||'').trim(); if(nm && fromData.indexOf(nm)<0) fromData.push(nm); }); fromData.forEach(n=>{ if(!v.some(x=>norm(x)===norm(n))) v.push(n); }); return v.filter(n=>!isDeletedId('extName:'+norm(n))); }catch(e){ return []; } }
 function showExternalDrop(){ filterExternalNames(); }
 function hideExternalDrop(){ setTimeout(()=>{ if($('extDrop')) $('extDrop').classList.remove('show'); },180); }
 function filterExternalNames(){
@@ -893,7 +910,6 @@ function renderExternal(){
   try{
     let all=dedupeExternal(getExternal());
     if($('extBranch')){ let cur=$('extBranch').value; if(!data.branches.length){ $('extBranch').innerHTML='<option value="">لا يوجد</option>'; } else { $('extBranch').innerHTML=data.branches.map(b=>`<option value="${esc(b.name)}">${esc(b.name)}</option>`).join(''); if(cur) $('extBranch').value=cur; } }
-    if($('extDate') && !$('extDate').value) $('extDate').value=selectedDate;
     renderExternalTabs();
     let erd=getExternalReportData(); let p=erd.p, rows=erd.rows;
     if($('externalReportList')){
@@ -912,8 +928,9 @@ function saveExternal(){
   let iso=toISO(d);
   let list=dedupeExternal(getExternal());
   if(list.some(x=>norm(x.name)===norm(n) && toISO(x.date||'')===iso)) return popupOk('متسجل أصلاً','الموظف ده متسجل في نفس اليوم ده أصلاً','⚠️');
+  removeDeletedId('extName:'+norm(n));
   list.unshift({uid:makeId(),name:n, date:fmt(d), branch:br, notes:notes, ts:Date.now(), updatedAt:Date.now()}); set('externalEmps', list); queuePush(true);
-  let names=getExternalNames(); if(!names.some(x=>norm(x)===norm(n))){ names.push(n); set('externalNames', names); }
+  let names=arr(get('externalNames',[])); if(!names.some(x=>norm(x)===norm(n))){ names.push(n); set('externalNames', names); }
   logActivity('مواقع خارجية','سجل موظف موقع خارجي '+n+' - فرع '+br);
   $('extName').value=''; $('extNotes').value=''; setTimeout(()=>{ if($('extDrop')) $('extDrop').classList.remove('show'); },180); renderExternal(); popupOk('تم الحفظ','تم تسجيل '+n);
 }
@@ -925,9 +942,9 @@ function editExternal(i){
     if(!v||!v.name) return;
     let newIso=v.date?toISO(v.date):toISO(x.date||'');
     if(list.some((y,idx)=>idx!==i && norm(y.name)===norm(v.name.trim()) && toISO(y.date||'')===newIso)) return popupOk('متسجل أصلاً','فيه موظف بنفس الاسم في نفس اليوم ده','⚠️');
-    x.name=v.name.trim(); x.notes=v.notes; if(v.date) x.date=fmt(v.date); x.branch=v.branch||x.branch; if(!x.uid) x.uid=makeId(); x.updatedAt=Date.now();
+    x.name=v.name.trim(); removeDeletedId('extName:'+norm(x.name)); x.notes=v.notes; if(v.date) x.date=fmt(v.date); x.branch=v.branch||x.branch; if(!x.uid) x.uid=makeId(); x.updatedAt=Date.now();
     set('externalEmps', dedupeExternal(list)); queuePush(true);
-    let names=getExternalNames(); if(!names.some(n=>norm(n)===norm(x.name))){ names.push(x.name); set('externalNames', names); }
+    let names=arr(get('externalNames',[])); if(!names.some(n=>norm(n)===norm(x.name))){ names.push(x.name); set('externalNames', names); }
     logActivity('تعديل موقع خارجي','عدّل - كان: '+orig.name+' / '+orig.branch+' / '+orig.date+' | بقى: '+x.name+' / '+x.branch+' / '+x.date);
     renderExternal(); toast('تم التعديل');
   },{sel:true,extSel:true,vSel:x.branch,i1:true,p1:'اسم الموظف',v1:x.name,i2:true,p2:'ملاحظات',v2:x.notes||'',i3:true,v3:toISO(x.date)});
@@ -948,8 +965,8 @@ function deleteExternal(i){
     renderExternal();
     toast('اتنقل لسلة المهملات');
   });
-}
-    function trashDaysLeft(it){ let d=Math.ceil((trashExpiry(it.type)*864e5-(Date.now()-it.ts))/864e5); return d<0?0:d; }
+    }
+  function trashDaysLeft(it){ let d=Math.ceil((trashExpiry(it.type)*864e5-(Date.now()-it.ts))/864e5); return d<0?0:d; }
 function trashMatches(x,q){
   if(!q) return true;
   if(norm(x.txt).indexOf(q)>=0) return true;
@@ -987,8 +1004,10 @@ function restoreOneItem(type, d, now){
   if(type==='effect' || type==='groupEffect'){
     let a=arr(get('effects',[])); if(c.uid && a.some(x=>x.uid===c.uid)) return; a.unshift(c); set('effects',a);
   } else if(type==='app' || type==='groupApp'){
+    removeDeletedId('appName:'+norm(c.name));
     let a=arr(get('apps',[])); if(c.uid && a.some(x=>x.uid===c.uid)) return; a.unshift(c); set('apps',a);
   } else if(type==='external' || type==='groupExternal'){
+    removeDeletedId('extName:'+norm(c.name));
     let a=dedupeExternal(getExternal()); if(c.uid && a.some(x=>x.uid===c.uid)) return; if(a.some(x=>norm(x.name)===norm(c.name) && toISO(x.date||'')===toISO(c.date||''))) return; a.unshift(c); set('externalEmps',a);
   }
 }
@@ -998,8 +1017,8 @@ function doRestore(it){
     (it.data.items||[]).forEach(d=>restoreOneItem(it.type, d, now)); return;
   }
   if(it.type==='effect' || it.type==='app' || it.type==='external'){ restoreOneItem(it.type, it.data, now); }
-  else if(it.type==='emp'){ let idx=-1; for(let i=0;i<data.branches.length;i++){ if(data.branches[i].name===it.data.branch){ idx=i; break; } } if(idx<0){ data.branches.push({name:it.data.branch,emps:[]}); idx=data.branches.length-1; } removeDeletedId('emp:'+String(it.data.emp.id||'')); if(data.branches[idx].emps.some(e=>normId(e.id)===normId(it.data.emp.id))) return; data.branches[idx].emps.push(it.data.emp); save(); }
-  else if(it.type==='branch'){ if(!data.branches.some(b=>b.name===it.data.name)){ removeDeletedId('branch:'+norm(it.data.name)); (it.data.emps||[]).forEach(e=>removeDeletedId('emp:'+String(e.id))); data.branches.push(it.data); } save(); }
+  else if(it.type==='emp'){ let idx=-1; for(let i=0;i<data.branches.length;i++){ if(data.branches[i].name===it.data.branch){ idx=i; break; } } if(idx<0){ removeDeletedId('branch:'+norm(it.data.branch)); data.branches.push({name:it.data.branch,emps:[]}); idx=data.branches.length-1; } removeDeletedId('emp:'+String(it.data.emp.id||'')); if(data.branches[idx].emps.some(e=>normId(e.id)===normId(it.data.emp.id))) return; it.data.emp.updatedAt=now; data.branches[idx].emps.push(it.data.emp); save(); }
+  else if(it.type==='branch'){ if(!data.branches.some(b=>b.name===it.data.name)){ removeDeletedId('branch:'+norm(it.data.name)); (it.data.emps||[]).forEach(e=>{ removeDeletedId('emp:'+String(e.id)); e.updatedAt=now; }); data.branches.push(it.data); } save(); }
   else if(it.type==='appBranch'){ let l=getAppBranches(); if(l.indexOf(it.data)<0){ removeDeletedId('appBranch:'+norm(it.data)); l.push(it.data); } set('appBranches',l); }
 }
 function restoreTrash(id){
@@ -1065,6 +1084,7 @@ function render(){
     let oldBr=$('tBranch')?$('tBranch').value:'';
     let oldName=$('tName')?$('tName').value:'';
     let oldAppBr=$('appBranch')?$('appBranch').value:'';
+    let oldBranchSel=$('branchSelect')?$('branchSelect').value.replace(/^🏢\s*/,''):'';
     if($('tBranch')) $('tBranch').innerHTML='<option value="">اختر الفرع</option>'+data.branches.map(b=>`<option value="${esc(b.name)}">${esc(b.name)}</option>`).join('');
     if($('appBranch')) $('appBranch').innerHTML=getAppBranches().map(b=>`<option value="${esc(b)}">${esc(b)}</option>`).join('');
     if(oldAppBr&&getAppBranches().indexOf(oldAppBr)>=0&&$('appBranch')) $('appBranch').value=oldAppBr;
@@ -1074,16 +1094,16 @@ function render(){
       if(f){ $('tId').value=f.id; $('tBranch').value=f.branch; }
       else if(oldBr&&$('tBranch')) $('tBranch').value=oldBr;
     }
-    if($('branchSelect')) $('branchSelect').innerHTML=data.branches.length?data.branches.map(b=>`<option>🏢 ${esc(b.name)}</option>`).join(''):'<option>لا يوجد</option>';
+    if($('branchSelect')){ $('branchSelect').innerHTML=data.branches.length?data.branches.map(b=>`<option value="${esc(b.name)}">🏢 ${esc(b.name)}</option>`).join(''):'<option>لا يوجد</option>'; if(oldBranchSel&&data.branches.some(b=>b.name===oldBranchSel)) $('branchSelect').value=oldBranchSel; }
     renderEmpsOnly(); renderToday(); renderYear(); renderApps(); renderTrash(); renderExternal();
   }catch(e){}
   _renderBusy=false;
   if(_renderQueued){ _renderQueued=false; render(); }
-                                                                                                                                                                                                                                                                                    }
-    function mergeArrays(local, remote, keyFn){
+      }
+  function mergeArrays(local, remote, keyFn){
   let map={};
   let order=[];
-  let tsOf=x=>(x.updatedAt||x.uAt||0);
+  let tsOf=x=>(x.updatedAt||x.uAt||x.ts||0);
   let all=[].concat(local||[]).concat(remote||[]);
   all.forEach(x=>{
     let k=keyFn(x);
@@ -1140,46 +1160,73 @@ function mergeWork(localW, remoteW){
   });
   return out;
 }
+function mergeDump(localDump, remote){
+  let tomb=mergeTombstones(remote.deletedMap, remote.undeletedMap, remote.deletedIds);
+  let mergedDeleted=tomb.effective;
+  let mergedDeletedTrash=mergeIdLists(localDump.deletedTrashIds, remote.deletedTrashIds||[]);
+  try{ localStorage.setItem('deletedTrashIds', JSON.stringify(mergedDeletedTrash)); }catch(e){}
+  let mergedWork=mergeWork(localDump.work, remote.work||{branches:[]});
+  mergedWork.branches=mergedWork.branches.filter(b=>mergedDeleted.indexOf('branch:'+norm(b.name))<0);
+  mergedWork.branches.forEach(b=>{ b.emps=(b.emps||[]).filter(e=>mergedDeleted.indexOf('emp:'+String(e.id))<0); });
+  let ab=[]; localDump.appBranches.forEach(b=>{ if(ab.indexOf(b)<0) ab.push(b); }); (remote.appBranches||[]).forEach(b=>{ if(ab.indexOf(b)<0) ab.push(b); });
+  let an=[]; localDump.appNames.forEach(b=>{ if(an.indexOf(b)<0) an.push(b); }); (remote.appNames||[]).forEach(b=>{ if(an.indexOf(b)<0) an.push(b); });
+  let en=[]; localDump.externalNames.forEach(b=>{ if(en.indexOf(b)<0) en.push(b); }); (remote.externalNames||[]).forEach(b=>{ if(en.indexOf(b)<0) en.push(b); });
+  return {
+    work:mergedWork,
+    effects:mergeByUid(localDump.effects, remote.effects||[]).filter(x=>mergedDeleted.indexOf(String(x.uid))<0),
+    apps:mergeByUid(localDump.apps, remote.apps||[]).filter(x=>mergedDeleted.indexOf(String(x.uid))<0),
+    trash:mergeArrays(localDump.trash, remote.trash||[], x=>x.id||JSON.stringify(x)).filter(x=>mergedDeletedTrash.indexOf(String(x.id))<0),
+    appBranches:ab.filter(b=>mergedDeleted.indexOf('appBranch:'+norm(b))<0),
+    appNames:an.filter(b=>mergedDeleted.indexOf('appName:'+norm(b))<0),
+    appUsers:mergeArrays(localDump.appUsers, remote.appUsers||[], x=>norm(x.name)).filter(u=>mergedDeleted.indexOf('user:'+norm(u.name))<0).map(u=>{ if(u&&!u.updatedAt&&u.uAt)u.updatedAt=u.uAt; if(u&&!u.uAt&&u.updatedAt)u.uAt=u.updatedAt; return u; }),
+    externalEmps:dedupeExternal(mergeByUid(localDump.externalEmps, remote.externalEmps||[]).filter(x=>mergedDeleted.indexOf(String(x.uid))<0)),
+    externalNames:en.filter(b=>mergedDeleted.indexOf('extName:'+norm(b))<0),
+    deletedIds:mergedDeleted, deletedMap:tomb.del, undeletedMap:tomb.undel, deletedTrashIds:mergedDeletedTrash
+  };
+}
+function readLocalDump(){
+  return {work:get('work',{branches:[]}), effects:get('effects',[]), apps:get('apps',[]), trash:get('trash',[]), appBranches:get('appBranches',[]), appNames:arr(get('appNames',[])), appUsers:getAppUsers(), externalEmps:getExternal(), externalNames:arr(get('externalNames',[])), deletedIds:getDeletedIds(), deletedMap:getDeletedMap(), undeletedMap:getUndeletedMap(), deletedTrashIds:getDeletedTrashIds()};
+}
+function writeLocalDump(dump){
+  for(let k in dump){ try{ localStorage.setItem(k, JSON.stringify(dump[k])); }catch(e){} }
+  data=get('work',{branches:[]});
+  try{ dedupeAllEmps(); localStorage.setItem('work', JSON.stringify(data)); }catch(e){}
+}
 async function pushToCloud(){
   if(isViewer()) return;
   if(_pushing){ try{ localStorage.setItem('pendingPush','1'); }catch(e){} setSyncState('pending'); return; }
   if(!cloudReady || isPulling){ try{ localStorage.setItem('pendingPush','1'); }catch(e){} setSyncState('pending'); setTimeout(()=>{ if(cloudReady && !isPulling && !_pushing) pushToCloud(); }, 1000); return; }
   _pushing=true; setSyncState('syncing');
   try{
-    let localDump = {work: JSON.parse(localStorage.getItem('work')||'{"branches":[]}'), effects: JSON.parse(localStorage.getItem('effects')||'[]'), apps: JSON.parse(localStorage.getItem('apps')||'[]'), trash: JSON.parse(localStorage.getItem('trash')||'[]'), appBranches: JSON.parse(localStorage.getItem('appBranches')||'[]'), appNames: JSON.parse(localStorage.getItem('appNames')||'[]'), appUsers: JSON.parse(localStorage.getItem('appUsers')||'[]'), externalEmps: getExternal(), externalNames: getExternalNames(), deletedIds: getDeletedIds(), deletedTrashIds: getDeletedTrashIds()};
-    try{
-      let r = await SUPA.from('app_state').select('data').eq('id',1).single();
-      let remote = r.data && r.data.data ? r.data.data : null;
+    for(let attempt=0; attempt<3; attempt++){
+      let localDump=readLocalDump();
+      let r=await SUPA.from('app_state').select('data, updated_at').eq('id',1).single();
+      let remote=r.data && r.data.data ? r.data.data : null;
+      let remoteUpdatedAt=r.data ? r.data.updated_at : null;
       if(remote && remote.work){
-        let mergedDeleted = mergeIdLists(localDump.deletedIds, remote.deletedIds||[]);
-        let mergedDeletedTrash = mergeIdLists(localDump.deletedTrashIds, remote.deletedTrashIds||[]);
-        localDump.deletedIds = mergedDeleted;
-        localDump.deletedTrashIds = mergedDeletedTrash;
-        try{ localStorage.setItem('deletedIds', JSON.stringify(mergedDeleted)); localStorage.setItem('deletedTrashIds', JSON.stringify(mergedDeletedTrash)); }catch(e){}
-        let mergedWork = mergeWork(localDump.work, remote.work||{branches:[]});
-        mergedWork.branches = mergedWork.branches.filter(b=>mergedDeleted.indexOf('branch:'+norm(b.name))<0);
-        mergedWork.branches.forEach(b=>{ b.emps=(b.emps||[]).filter(e=>mergedDeleted.indexOf('emp:'+String(e.id))<0); });
-        localDump.work = mergedWork;
-        localDump.effects = mergeByUid(localDump.effects, remote.effects||[]).filter(x=>mergedDeleted.indexOf(String(x.uid))<0);
-        localDump.apps = mergeByUid(localDump.apps, remote.apps||[]).filter(x=>mergedDeleted.indexOf(String(x.uid))<0);
-        localDump.externalEmps = dedupeExternal(mergeByUid(localDump.externalEmps, remote.externalEmps||[]).filter(x=>mergedDeleted.indexOf(String(x.uid))<0));
-        localDump.trash = mergeArrays(localDump.trash, remote.trash||[], x=>x.id||JSON.stringify(x)).filter(x=>mergedDeletedTrash.indexOf(String(x.id))<0);
-        let ab=[]; localDump.appBranches.forEach(b=>{ if(ab.indexOf(b)<0) ab.push(b); }); (remote.appBranches||[]).forEach(b=>{ if(ab.indexOf(b)<0) ab.push(b); }); localDump.appBranches = ab.filter(b=>mergedDeleted.indexOf('appBranch:'+norm(b))<0);
-        let an=[]; localDump.appNames.forEach(b=>{ if(an.indexOf(b)<0) an.push(b); }); (remote.appNames||[]).forEach(b=>{ if(an.indexOf(b)<0) an.push(b); }); localDump.appNames = an;
-        let en=[]; localDump.externalNames.forEach(b=>{ if(en.indexOf(b)<0) en.push(b); }); (remote.externalNames||[]).forEach(b=>{ if(en.indexOf(b)<0) en.push(b); }); localDump.externalNames = en;
-        localDump.appUsers = mergeArrays(localDump.appUsers, remote.appUsers||[], x=>norm(x.name)).filter(u=>mergedDeleted.indexOf('user:'+norm(u.name))<0);
-        for(let k in localDump){ try{ localStorage.setItem(k, JSON.stringify(localDump[k])); }catch(e){} }
-        data = get('work',{branches:[]});
+        checkConflicts(localDump.effects, remote.effects||[], 'مؤثر');
+        checkConflicts(localDump.apps, remote.apps||[], 'تطبيق');
+        checkConflicts(localDump.externalEmps, remote.externalEmps||[], 'موظف موقع خارجي');
+        localDump=mergeDump(localDump, remote);
+        writeLocalDump(localDump);
         try{ render(); }catch(e){}
       }
-    }catch(e){}
-    let nowIso=new Date().toISOString();
-    let payload={id:1, data:localDump, updated_at:nowIso};
-    const res = await SUPA.from('app_state').upsert(payload, {onConflict:'id'});
-    if(res.error) throw res.error;
-    _syncRetry=0;
-    try{ localStorage.setItem('cloud_updated_at', nowIso); localStorage.removeItem('pendingPush'); }catch(e){}
-    setSyncState('synced');
+      let nowIso=new Date().toISOString();
+      if(remote && remoteUpdatedAt){
+        let upd=await SUPA.from('app_state').update({data:localDump, updated_at:nowIso}).eq('id',1).eq('updated_at',remoteUpdatedAt).select('id');
+        if(upd.error) throw upd.error;
+        if(!upd.data || !upd.data.length){ continue; }
+      }else{
+        let res=await SUPA.from('app_state').upsert({id:1, data:localDump, updated_at:nowIso}, {onConflict:'id'});
+        if(res.error) throw res.error;
+      }
+      _syncRetry=0;
+      try{ localStorage.setItem('cloud_updated_at', nowIso); localStorage.removeItem('pendingPush'); }catch(e){}
+      setSyncState('synced');
+      return;
+    }
+    try{ localStorage.setItem('pendingPush','1'); }catch(e){}
+    scheduleSyncRetry();
   }catch(e){ try{ localStorage.setItem('pendingPush','1'); }catch(e2){} scheduleSyncRetry(); }
   finally{ _pushing=false; _inPushPull=false; }
 }
@@ -1192,46 +1239,19 @@ async function pullFromCloud(force){
     if(error) { cloudReady = true; isPulling = false; return; }
     if(row && row.data && row.data.work){
       isPulling = true; setSyncState('syncing');
-      let remote=row.data;
-      let allDeleted=mergeIdLists(getDeletedIds(), remote.deletedIds||[]);
-      try{ localStorage.setItem('deletedIds', JSON.stringify(allDeleted)); }catch(e){}
-      let allDeletedTrash=mergeIdLists(getDeletedTrashIds(), remote.deletedTrashIds||[]);
-      try{ localStorage.setItem('deletedTrashIds', JSON.stringify(allDeletedTrash)); }catch(e){}
-      let local={work:get('work',{branches:[]}), effects:get('effects',[]), apps:get('apps',[]), trash:get('trash',[]), appBranches:get('appBranches',[]), appNames:get('appNames',[]), appUsers:getAppUsers(), externalEmps:getExternal(), externalNames:getExternalNames()};
-      checkConflicts(local.effects, remote.effects||[], 'مؤثر');
-      checkConflicts(local.apps, remote.apps||[], 'تطبيق');
-      checkConflicts(local.externalEmps, remote.externalEmps||[], 'موظف موقع خارجي');
-      let remoteWork=remote.work||{branches:[]};
-      let mergedWork=mergeWork(local.work, remoteWork);
-      mergedWork.branches=mergedWork.branches.filter(b=>allDeleted.indexOf('branch:'+norm(b.name))<0);
-      mergedWork.branches.forEach(b=>{ b.emps=(b.emps||[]).filter(e=>allDeleted.indexOf('emp:'+String(e.id))<0); });
-      let mergedEffects=mergeByUid(local.effects, remote.effects||[]).filter(x=>allDeleted.indexOf(String(x.uid))<0);
-      let mergedApps=mergeByUid(local.apps, remote.apps||[]).filter(x=>allDeleted.indexOf(String(x.uid))<0);
-      let mergedTrash=mergeArrays(local.trash, remote.trash||[], x=>x.id||JSON.stringify(x)).filter(x=>allDeletedTrash.indexOf(String(x.id))<0);
-      let mergedAppBranches=[]; local.appBranches.forEach(b=>{ if(mergedAppBranches.indexOf(b)<0) mergedAppBranches.push(b); }); (remote.appBranches||[]).forEach(b=>{ if(mergedAppBranches.indexOf(b)<0) mergedAppBranches.push(b); });
-      mergedAppBranches=mergedAppBranches.filter(b=>allDeleted.indexOf('appBranch:'+norm(b))<0);
-      let mergedAppNames=[]; local.appNames.forEach(b=>{ if(mergedAppNames.indexOf(b)<0) mergedAppNames.push(b); }); (remote.appNames||[]).forEach(b=>{ if(mergedAppNames.indexOf(b)<0) mergedAppNames.push(b); });
-      let mergedUsers=mergeArrays(local.appUsers, remote.appUsers||[], x=>norm(x.name));
-      mergedUsers=mergedUsers.filter(u=>allDeleted.indexOf('user:'+norm(u.name))<0);
-      mergedUsers=mergedUsers.map(u=>{ if(u && !u.updatedAt && u.uAt) u.updatedAt=u.uAt; if(u && !u.uAt && u.updatedAt) u.uAt=u.updatedAt; return u; });
-      let mergedExternal=dedupeExternal(mergeByUid(local.externalEmps, remote.externalEmps||[]).filter(x=>allDeleted.indexOf(String(x.uid))<0));
-      let mergedExternalNames=[]; local.externalNames.forEach(b=>{ if(mergedExternalNames.indexOf(b)<0) mergedExternalNames.push(b); }); (remote.externalNames||[]).forEach(b=>{ if(mergedExternalNames.indexOf(b)<0) mergedExternalNames.push(b); });
-      let merged={work:mergedWork, effects:mergedEffects, apps:mergedApps, trash:mergedTrash, appBranches:mergedAppBranches, appNames:mergedAppNames, appUsers:mergedUsers, externalEmps:mergedExternal, externalNames:mergedExternalNames, deletedIds:allDeleted, deletedTrashIds:allDeletedTrash};
-      for(let k in merged){ try{localStorage.setItem(k, JSON.stringify(merged[k]))}catch(e){} }
+      let merged=mergeDump(readLocalDump(), row.data);
+      writeLocalDump(merged);
       try{ localStorage.setItem('cloud_updated_at', row.updated_at||''); }catch(e){}
-      data = get('work',{branches:[]});
-      try{ dedupeAllEmps(); }catch(e){}
-      try{ localStorage.setItem('work', JSON.stringify(data)); }catch(e){}
       isPulling = false; render(); setSyncState('synced');
       try{ await fetchActivityFromCloud(); try{ if(canSeeActivity() && currentPage==='activityPage') renderActivity(true); }catch(e){} }catch(e){}
-      if(!_inPushPull && localStorage.getItem('pendingPush')==='1'){ try{ localStorage.removeItem('pendingPush'); }catch(e){} setTimeout(pushToCloud, 500); }
+      if(!_inPushPull && localStorage.getItem('pendingPush')==='1' && !isViewer()){ try{ localStorage.removeItem('pendingPush'); }catch(e){} setTimeout(pushToCloud, 500); }
     }
   }catch(e){ isPulling = false; setSyncState('pending'); }
   cloudReady = true;
   isPulling = false;
   autoCloudBackup();
-    }
-    let _pullTimer = null;
+  }
+  let _pullTimer = null;
 function schedulePull(){ clearTimeout(_pullTimer); _pullTimer = setTimeout(()=>{ if(navigator.onLine && !isPulling && !_pushing) pullFromCloud(); }, 300); }
 let _manualSyncBusy=false;
 async function forceSyncNow(){
@@ -1270,7 +1290,7 @@ async function checkAppVersion(){
     let r=await fetch('./index.html?v='+Date.now(), {cache:'no-store', headers:{'Cache-Control':'no-cache, no-store', 'Pragma':'no-cache'}});
     let txt=await r.text();
     let m=txt.match(/APP_VERSION=(v[0-9.]+)/);
-    if(m && m[1] && m[1]!=='v47'){
+    if(m && m[1] && m[1]!=='v48'){
       try{ if('caches' in window){ let ks=await caches.keys(); for(let k of ks) await caches.delete(k); } }catch(e){}
       try{ if('serviceWorker' in navigator){ let regs=await navigator.serviceWorker.getRegistrations(); for(let reg of regs) await reg.unregister(); } }catch(e){}
       try{ localStorage.setItem('forceReloadV', m[1]); }catch(e){}
