@@ -1,5 +1,5 @@
-// APP_VERSION=v56
-const CACHE = 'moasrat-v56';
+// APP_VERSION=v57
+const CACHE = 'moasrat-v57';
 const PRECACHE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', (e) => {
   self.skipWaiting();
@@ -20,6 +20,7 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
+  if (url.origin !== self.location.origin) return;
   if (e.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/') {
     e.respondWith(fetch(e.request).catch(() => caches.match(e.request)).then(res => res || caches.match('./index.html')));
     return;
