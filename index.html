@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v48 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v50 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;background:#eef0ff;padding:12px}button{font-family:inherit;cursor:pointer;transition:transform .15s,background .15s}button:active{transform:scale(.97)}.hidden{display:none!important}
 .top{display:flex;justify-content:space-between;align-items:center;direction:ltr}.date-btn,.menu{background:#fff;border:0;border-radius:16px;box-shadow:0 2px 6px #0001}.date-btn{padding:14px 16px;font-size:17px;font-weight:900;direction:rtl}.menu{width:50px;height:50px;font-size:24px;color:#2563eb}#datePicker{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .sync-status{position:fixed;top:48px;left:50%;transform:translateX(-50%);z-index:2000;font-size:12px;font-weight:900;padding:6px 10px;border-radius:999px;background:#dcfce7;color:#15803d;white-space:nowrap;box-shadow:0 2px 8px #0002;transition:opacity .3s}.sync-status.hide{opacity:0;pointer-events:none}.sync-status.pending{background:#fef3c7;color:#92400e}.sync-status.syncing{background:#dbeafe;color:#1d4ed8}.sync-status.offline{background:#fee2e2;color:#dc2626}
@@ -15,7 +15,7 @@
   .branch-select{background:#f1f5f9;border:0;border-radius:14px;padding:17px 14px;font-size:18px;font-weight:900;color:#1d4ed8;text-align:right;width:100%;outline:0;appearance:none}.branch-add-row{display:flex;gap:8px;margin-top:14px}.branch-add-row input{flex:1;min-width:0;border:1.5px solid #e2e8f0;border-radius:14px;padding:14px 10px;font-size:15px;outline:0;text-align:right}.add-btn{flex-shrink:0;background:#eef2ff;color:#1d4ed8;border:0;border-radius:14px;padding:0 14px;font-size:15px;font-weight:900}.b-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.b-edit{flex:1;background:#eef2ff;color:#1d4ed8;border:0;border-radius:12px;padding:12px;font-size:14px;font-weight:900;min-width:110px}.b-del{flex:1;background:#fef2f2;color:#dc2626;border:0;border-radius:12px;padding:12px;font-size:14px;font-weight:900;min-width:110px}.open-btn{width:100%;border:0;border-radius:13px;background:#0644e8;color:#fff;padding:16px;font-size:17px;font-weight:900;margin-top:12px}
 .emp-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:14px 12px;margin-top:10px;box-shadow:0 2px 6px #0001}.emp-item:active{transform:scale(.98)}.emp-item b{font-size:17px}.emp-item small{color:#94a3b8;font-size:13px;display:block;margin-top:2px}
 .overlay{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:20px;z-index:999;opacity:0;pointer-events:none;transition:.2s}.overlay.show{opacity:1;pointer-events:auto}.popup{background:#fff;border-radius:24px;padding:22px 18px;width:100%;max-width:360px;text-align:center;box-shadow:0 20px 50px #0004;transform:scale(.9);transition:.2s;max-height:85vh;overflow-y:auto}.overlay.show .popup{transform:scale(1)}.popup .p-ico{font-size:36px}.popup h3{font-size:18px;margin:10px 0 4px}.popup p{color:#64748b;font-size:13px;margin:0}.popup input,.popup select{width:100%;border:1.5px solid #e2e8f0;border-radius:13px;padding:13px;font-size:15px;outline:0;margin-top:10px;text-align:right}.p-btns{display:flex;gap:8px;margin-top:14px;position:sticky;bottom:0;background:#fff;padding-top:10px}.p-ok{flex:1;background:#0644e8;color:#fff;border:0;border-radius:13px;padding:13px;font-size:15px;font-weight:900}.p-cancel{flex:1;background:#f1f5f9;color:#334155;border:0;border-radius:13px;padding:13px;font-size:15px;font-weight:900}.p-del{background:#dc2626}.toast{position:fixed;bottom:24px;right:50%;transform:translateX(50%) translateY(20px);background:#111827;color:#fff;padding:13px 20px;border-radius:999px;font-size:15px;font-weight:800;z-index:1000;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translateX(50%) translateY(0)}
-.emp-head{background:linear-gradient(90deg,#1d4ed8,#2563eb);border-radius:16px;padding:12px;color:#fff;margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}.emp-head .nm{font-size:16px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.emp-id{background:#ffffff26;border-radius:999px;padding:6px 10px;font-size:13px;font-weight:900;white-space:nowrap}.emp-actions{display:flex;gap:6px;margin-top:10px}.emp-actions button{flex:1;border:0;border-radius:11px;padding:10px 2px;font-size:13px;font-weight:900}.a-print{background:#111827;color:#fff}.a-move{background:#f59e0b;color:#fff}.a-edit{background:#eef2ff;color:#1d4ed8}.a-del2{background:#fef2f2;color:#dc2626}
+.emp-head{background:linear-gradient(90deg,#1d4ed8,#2563eb);border-radius:16px;padding:12px;color:#fff;margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}.emp-head .nm{font-size:16px;font-weight:900;white-space:nowrap;overflow:hidden;text-align:center;text-overflow:ellipsis}.emp-id{background:#ffffff26;border-radius:999px;padding:6px 10px;font-size:13px;font-weight:900;white-space:nowrap}.emp-actions{display:flex;gap:6px;margin-top:10px}.emp-actions button{flex:1;border:0;border-radius:11px;padding:10px 2px;font-size:13px;font-weight:900}.a-print{background:#111827;color:#fff}.a-move{background:#f59e0b;color:#fff}.a-edit{background:#eef2ff;color:#1d4ed8}.a-del2{background:#fef2f2;color:#dc2626}
 .effect{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:12px 10px;margin-top:8px;box-shadow:0 2px 6px #0001;border-right:4px solid #2563eb}.effect b{font-size:15px}.effect small{color:#64748b;font-size:12px;display:block;margin-top:4px}.effect .note{color:#94a3b8;font-size:11px;display:block;margin-top:3px}.effect .badge{background:#eef2ff;color:#1d4ed8;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:900;white-space:nowrap;text-align:center}.e-info{flex:1}.e-days{flex-shrink:0;display:flex;align-items:center}.e-actions{display:flex;flex-direction:column;gap:6px;flex-shrink:0}.e-edit{background:#eef2ff;color:#1d4ed8;border:0;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:900;width:100%}.e-del{background:#fef2f2;color:#dc2626;border:0;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:900;width:100%}.sec-title{text-align:right;font-size:15px;font-weight:900;margin:14px 4px 0}.p-branches{display:flex;flex-direction:column;gap:8px;margin-top:12px;max-height:200px;overflow-y:auto}.p-branch{background:#f1f5f9;border:1.5px solid #e2e8f0;border-radius:12px;padding:13px;font-size:15px;font-weight:900;text-align:right;width:100%}.p-branch.active{background:#eef2ff;border-color:#2563eb;color:#1d4ed8}
 .today-sum{background:#fff;border-radius:18px;padding:14px 12px;margin-top:12px;box-shadow:0 2px 6px #0001}.today-sum .total{display:flex;justify-content:space-between;align-items:center}.today-sum .total b{font-size:17px}.today-sum .total span{font-size:22px;font-weight:900}.sum-row{display:flex;justify-content:space-between;align-items:center;background:#eef2ff;border-radius:12px;padding:11px 12px;margin-top:8px}.sum-row b{color:#1d4ed8;font-size:15px}.sum-row span{color:#1d4ed8;font-size:17px;font-weight:900}.today-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:12px 10px;margin-top:8px;box-shadow:0 2px 6px #0001;border-right:4px solid #2563eb}.today-item .t-info{flex:1;min-width:0}.t-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.t-top b{font-size:16px}.today-item small{color:#94a3b8;font-size:12px;display:block;margin-top:5px}.today-item .tbadge{background:#eef2ff;color:#1d4ed8;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:900;white-space:nowrap}.t-actions{display:flex;flex-direction:column;gap:6px;flex-shrink:0}.t-edit{background:#eef2ff;color:#1d4ed8;border:0;border-radius:9px;padding:8px 14px;font-size:12px;font-weight:900}.t-del{background:#fef2f2;color:#dc2626;border:0;border-radius:9px;padding:8px 14px;font-size:12px;font-weight:900}
 .day-card{background:#fff;border-radius:22px;padding:16px 14px 18px;margin-top:12px;box-shadow:0 2px 6px #0001}.day-card .lbl{text-align:right;font-size:17px;font-weight:900;color:#111;margin-bottom:12px}.day-input{position:relative}.day-input input{width:100%;border:1.5px solid #dbe2ef;border-radius:14px;padding:16px 14px;font-size:20px;font-weight:900;text-align:center;outline:0;color:#111;background:#fff;appearance:none}.day-input input:focus{border-color:#2563eb;box-shadow:0 0 0 3px #dbeafe}.day-input input::-webkit-calendar-picker-indicator{display:none}.day-input input::-webkit-inner-spin-button{display:none}.sagel-title-card{background:#fff;border-radius:22px;padding:22px 12px;margin-top:12px;box-shadow:0 2px 6px #0001;text-align:center}.sagel-title-card b{font-size:28px;color:#1d4ed8}.sagel-title-card span{display:block;margin-top:6px;font-size:16px;font-weight:900;color:#94a3b8}.app-sum{background:#fff7ed;border-radius:18px;padding:14px 12px;margin-top:12px;box-shadow:0 2px 6px #0001;border-right:4px solid #f59e0b}.app-sum .total{display:flex;justify-content:space-between;align-items:center}.app-sum .total b{font-size:17px}.app-sum .total span{font-size:22px;font-weight:900;color:#d97706}.app-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:12px 10px;margin-top:8px;box-shadow:0 2px 6px #0001;border-right:4px solid #f59e0b}.app-item b{font-size:15px}.app-item small{color:#94a3b8;font-size:12px;display:block;margin-top:3px}
@@ -89,8 +89,8 @@ button,.mini,.emp-item{will-change:transform}
 <div id="tasgeel" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">تسجيل المؤثر 🗂️</div><div class="form-card"><div class="name-wrap"><span class="person">👤</span><input class="f-inp" id="tName" placeholder="اسم الموظف - اكتب للبحث" autocomplete="off" oninput="filterNames();autoFill()" onfocus="showDrop()" onblur="hideDrop()"><div class="drop" id="nameDrop"></div></div><input class="f-inp" id="tId" placeholder="ID الموظف" readonly><div class="arrow-wrap"><select class="f-inp" id="tBranch"><option value="" selected>اختر الفرع</option></select></div><div class="arrow-wrap"><select class="f-inp" id="tStatus"><option>راحة</option><option>غياب</option><option>سنوى</option><option>مرضى</option><option>دعم</option><option>عودة</option><option>بدون راتب</option><option>مأمورية</option><option>منحة</option><option>مخالفة</option><option>بدل راحة</option><option>اول يوم عمل</option><option>استقالة</option><option>استدعاء</option><option>إصابة عمل</option></select></div><div class="f-row"><input class="f-inp" type="date" id="tFrom" onchange="calcDays()"><input class="f-inp" type="date" id="tTo" onchange="calcDays()"></div><div class="days-label">عدد الأيام: <span id="daysCount">-</span></div><textarea class="f-inp" id="tNotes" placeholder="ملاحظات (اختياري)"></textarea><button type="button" class="f-btn" onclick="saveTasgeel()">تسجيل</button></div></div>
 <div id="forou" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">الفروع 🏢</div><div class="form-card"><div class="arrow-wrap"><select class="branch-select" id="branchSelect"></select></div><button class="open-btn" onclick="openSelectedBranch()">دخول الفرع ←</button><div class="b-actions"><button class="b-edit" onclick="editSelectedBranch()">تعديل الفرع</button><button class="b-del" onclick="deleteSelectedBranch()">حذف الفرع</button></div><div class="branch-add-row"><input id="newBranchName" placeholder="اسم فرع جديد"><button class="add-btn" onclick="addBranch()">+ إضافة</button></div></div></div>
 <div id="branchDetail" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title" id="branchDetailTitle"></div><div class="form-card"><div class="name-wrap"><span class="person">👤</span><input class="f-inp" id="newEmpName" placeholder="اسم الموظف الجديد"></div><input class="f-inp" id="newEmpId" placeholder="ID الموظف"><button class="f-btn" onclick="addEmpToBranch()">+ إضافة موظف</button></div><div id="branchEmpsList"></div></div>
-<div id="empDetail" class="hidden"><button class="back-btn" id="empBackBtn" onclick="goBack()">← رجوع</button><div class="emp-head"><div class="nm" id="empName"></div><div class="emp-id" id="empId"></div></div><div class="emp-actions"><button class="a-print" onclick="printEmp()">🖨️ طباعة</button><button class="a-move" onclick="moveEmp()">🔄 نقل</button><button class="a-edit" onclick="editEmp()">✏️ تعديل</button><button class="a-del2" onclick="deleteEmp()">🗑️ حذف</button></div><div class="sec-title">مؤثرات الموظف 📋 <small id="empYearRange" style="display:block;color:#94a3b8;font-size:12px;margin-top:3px"></small></div><div id="empEffects"></div></div>
-<div class="overlay" id="overlay"><div class="popup"><div class="p-ico" id="pIco">✅</div><h3 id="pTitle">تم</h3><p id="pText"></p><input id="pInput" class="hidden"><input id="pInput2" class="hidden"><input type="date" id="pInput3" class="hidden"><input type="date" id="pInput4" class="hidden"><select id="pSelect" class="hidden"></select><div class="p-branches hidden" id="pBranches"></div><div class="p-btns"><button class="p-cancel hidden" id="pCancel" onclick="closePopup(false)">إلغاء</button><button class="p-ok" id="pOk" onclick="closePopup(true)">تمام</button></div></div></div><div class="toast" id="toast"></div>
+<div id="empDetail" class="hidden"><button class="back-btn" id="empBackBtn" onclick="goBack()">← رجوع</button><div class="emp-head"><div class="nm" id="empName"></div><div class="emp-id" id="empId"></div></div><div class="emp-actions"><button class="a-print" onclick="printEmp()">🖨️ طباعة</button><button class="a-move" onclick="moveEmp()">🔄 نقل</button><button class="a-edit" onclick="editEmp()">✏️ تعديل</button><button class="a-del2" onclick="deleteEmp()">🗑️ حذف</button></div><div class="sec-title">مؤثرات الموظف 📋 <small id="empYearRange" style="display:block;color:#94a3b8;font-size:12px;margin-top:3px"></small></div><div id="empEffects"></div></div>accesskey
+  <div class="overlay" id="overlay"><div class="popup"><div class="p-ico" id="pIco">✅</div><h3 id="pTitle">تم</h3><p id="pText"></p><input id="pInput" class="hidden"><input id="pInput2" class="hidden"><input type="date" id="pInput3" class="hidden"><input type="date" id="pInput4" class="hidden"><select id="pSelect" class="hidden"></select><div class="p-branches hidden" id="pBranches"></div><div class="p-btns"><button class="p-cancel hidden" id="pCancel" onclick="closePopup(false)">إلغاء</button><button class="p-ok" id="pOk" onclick="closePopup(true)">تمام</button></div></div></div><div class="toast" id="toast"></div>
 <div id="employees" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><h2>قائمة الموظفين</h2><div class="name-wrap search"><span class="person">👤</span><input class="f-inp" id="empSearch" placeholder="اسم الموظف - اكتب للبحث" autocomplete="off" oninput="empsShown=30;filterEmpSearchDrop();renderEmpsOnly()" onfocus="showEmpDrop()" onblur="hideEmpDrop()"><div class="drop" id="empDrop"></div></div><div id="empsList"></div><button class="f-btn" id="empsMoreBtn" onclick="empsShown+=30;renderEmpsOnly()">عرض المزيد</button></div>
 <div id="trash" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">سلة المهملات 🗑️</div><div class="name-wrap search"><span class="person">🔍</span><input class="f-inp" id="trashSearch" placeholder="ابحث في السلة" autocomplete="off" oninput="renderTrash()"></div><div class="b-actions"><button class="b-edit" onclick="manualArchive()">📦 أرشفة القديم</button><button class="b-edit" onclick="restoreAllTrash()">استرجاع الكل</button><button class="b-del" onclick="emptyTrash()">تفريغ السلة نهائي</button></div><div id="trashList"></div></div>
 <div id="usersPage" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">إدارة المستخدمين 🔑</div><div class="form-card"><input class="f-inp" id="newUserName" placeholder="اسم المستخدم"><input class="f-inp" id="newUserPass" placeholder="الباسورد" inputmode="numeric" maxlength="4"><div class="arrow-wrap"><select class="f-inp" id="newUserRole"><option value="manager">مدير</option><option value="supervisor">مشرف</option><option value="viewer">عرض فقط</option></select></div><button class="f-btn" onclick="addAppUser()">+ إضافة مستخدم</button></div><div id="usersList"></div></div>
@@ -619,7 +619,7 @@ async function clearActivity(){
     renderActivity(true);
     toast('تم مسح السجل من كل الموبايلات - مش هيرجع تاني');
   });
-      }
+  }
   function renderBranchEmps(){try{let list=[].concat(data.branches[currentBranch].emps||[]).map((e,j)=>{ let c={}; for(let k in e) c[k]=e[k]; c._j=j; return c; }).sort((a,b)=>(parseInt(normId(a.id))||999999)-(parseInt(normId(b.id))||999999));$('branchEmpsList').innerHTML=list.map(e=>`<div class="emp-item" onclick="openEmp(${currentBranch},${e._j},'branchDetail')"><div><b>👤 ${esc(e.name)}</b><small>ID: ${esc(e.id)}</small></div><span>‹</span></div>`).join('')||'<div class="white">لا يوجد</div>'}catch(e){}}
 function addEmpToBranch(){
   if(!canEdit()) return toast('حسابك عرض فقط');
@@ -688,7 +688,7 @@ function isEffectOverlap(name, from, to, ignoreIdx){
 function renderEmpEffectsHTML(list, year){
   if(!list.length) return '<div class="white">لا يوجد</div>';
   return list.map(x=>`<div class="effect"><div class="e-info"><b>${esc(x.status)}</b><small>${esc(fmtRange(x.from,x.to))}</small>${x.notes?`<span class="note">${esc(x.notes)}</span>`:''}</div><div class="e-days"><div class="badge">${x.days} يوم</div></div><div class="e-actions"><button class="e-edit" onclick="editEffect(${x.idx})">تعديل</button><button class="e-del" onclick="deleteEffect(${x.idx})">حذف</button></div></div>`).join('');
-}
+    }
   function showBalanceDrop(){filterBalanceNames()}
 function hideBalanceDrop(){setTimeout(()=>$('balanceDrop').classList.remove('show'),200)}
 function clearBalanceName(){$('balanceName').value='';$('clearBalanceBtn').classList.add('hidden');renderBalance();showBalanceDrop();$('balanceName').focus()}
@@ -708,7 +708,7 @@ function migrateOldApps(){
   }catch(e){}
 }
 function getBalanceData(){let n=$('balanceName')?$('balanceName').value.trim():'',p=getPeriod(new Date(selectedDate+'T00:00:00'));if(!n)return null;migrateOldApps();let list=arr(get('apps',[])).filter(a=>norm(a.name)===norm(n)&&a.period===p.key).sort((a,b)=>toISO(a.date)<toISO(b.date)?-1:1);return{ n:n,p:p,list:list,calc:getBalanceCalc(list)}}
-function renderBalance(){try{let d=getBalanceData();if(!d||!$('balanceList'))return;if(!d.n){$('balanceList').innerHTML='<div class="white">لا يوجد</div>';return}let n=d.n,list=d.list,calc=d.calc;if(!list.length){
+function renderBalance(){try{if(!$('balanceList'))return;let d=getBalanceData();if(!d){$('balanceList').innerHTML='<div class="white">لا يوجد</div>';return}if(!d.n){$('balanceList').innerHTML='<div class="white">لا يوجد</div>';return}let n=d.n,list=d.list,calc=d.calc;if(!list.length){
 $('balanceList').innerHTML=`<div class="bal-head"><b>👤 ${esc(n)}</b><div style="display:flex;gap:6px"><button class="bal-print" style="background:#dc2626" onclick="deleteBalanceName()">🗑️ حذف الاسم</button></div></div><div class="white">لا يوجد</div>`;return}$('balanceList').innerHTML=`<div class="bal-head"><b>👤 ${esc(n)}</b><div style="display:flex;gap:6px"><button class="bal-print" onclick="printBalance()">🖨️ طباعة</button><button class="bal-print" style="background:#dc2626" onclick="deleteBalanceName()">🗑️ حذف الاسم</button></div></div><div class="bal-table"><div class="bal-table-head"><span>الاسم</span><span>الفرع</span><span>التاريخ</span></div>${list.map(a=>`<div class="bal-row"><span>${esc(a.name)}</span><span class="br"><b>🏢 ${esc(a.branch||'')}</b>${a.notes?`<small>✏️ ${esc(a.notes)}</small>`:''}</span><span>📅 ${esc(toISO(a.date))}</span></div>`).join('')}</div><div class="bal-total-green"><b>الإجمالي (أيام مختلفة)</b><span>${calc.total} يوم</span></div>${Object.keys(calc.by).map(b=>`<div class="bal-branch"><b>🏢 ${esc(b)}</b><span>${calc.by[b].size} يوم</span></div>`).join('')}`}catch(e){}}
 function deleteBalanceName(){
   if(!canEdit()) return toast('حسابك عرض فقط');
@@ -732,9 +732,11 @@ function deleteBalanceName(){
     logActivity('حذف اسم تطبيق','حذف اسم '+n+' من التطبيقات - '+mine.length+' تطبيق راح السلة');
     $('balanceName').value='';
     if($('clearBalanceBtn')) $('clearBalanceBtn').classList.add('hidden');
-    if($('balanceDrop')) $('balanceDrop').classList.remove('show');
+    if($('balanceDrop')){ $('balanceDrop').classList.remove('show'); $('balanceDrop').innerHTML=''; }
+    if($('balanceList')) $('balanceList').innerHTML='<div class="white">لا يوجد</div>';
     queuePush(true);
-    renderBalance();
+    render();
+    if($('balanceList')) $('balanceList').innerHTML='<div class="white">لا يوجد</div>';
     toast('تم حذف '+n+' من التطبيقات');
   });
 }
@@ -965,7 +967,7 @@ function deleteExternal(i){
     renderExternal();
     toast('اتنقل لسلة المهملات');
   });
-    }
+  }
   function trashDaysLeft(it){ let d=Math.ceil((trashExpiry(it.type)*864e5-(Date.now()-it.ts))/864e5); return d<0?0:d; }
 function trashMatches(x,q){
   if(!q) return true;
@@ -1099,7 +1101,7 @@ function render(){
   }catch(e){}
   _renderBusy=false;
   if(_renderQueued){ _renderQueued=false; render(); }
-      }
+       }
   function mergeArrays(local, remote, keyFn){
   let map={};
   let order=[];
@@ -1192,15 +1194,23 @@ function writeLocalDump(dump){
   data=get('work',{branches:[]});
   try{ dedupeAllEmps(); localStorage.setItem('work', JSON.stringify(data)); }catch(e){}
 }
+async function waitSyncIdle(ms){
+  let start=Date.now();
+  while((isPulling||_pushing) && Date.now()-start<(ms||15000)){
+    await new Promise(r=>setTimeout(r,200));
+  }
+  return !(isPulling||_pushing);
+}
 async function pushToCloud(){
-  if(isViewer()) return;
-  if(_pushing){ try{ localStorage.setItem('pendingPush','1'); }catch(e){} setSyncState('pending'); return; }
-  if(!cloudReady || isPulling){ try{ localStorage.setItem('pendingPush','1'); }catch(e){} setSyncState('pending'); setTimeout(()=>{ if(cloudReady && !isPulling && !_pushing) pushToCloud(); }, 1000); return; }
+  if(isViewer()) return false;
+  if(_pushing){ try{ localStorage.setItem('pendingPush','1'); }catch(e){} setSyncState('pending'); return false; }
+  if(!cloudReady || isPulling){ try{ localStorage.setItem('pendingPush','1'); }catch(e){} setSyncState('pending'); setTimeout(()=>{ if(cloudReady && !isPulling && !_pushing) pushToCloud(); }, 1000); return false; }
   _pushing=true; setSyncState('syncing');
   try{
     for(let attempt=0; attempt<3; attempt++){
       let localDump=readLocalDump();
       let r=await SUPA.from('app_state').select('data, updated_at').eq('id',1).single();
+      if(r.error && r.error.code!=='PGRST116') throw r.error;
       let remote=r.data && r.data.data ? r.data.data : null;
       let remoteUpdatedAt=r.data ? r.data.updated_at : null;
       if(remote && remote.work){
@@ -1213,7 +1223,7 @@ async function pushToCloud(){
       }
       let nowIso=new Date().toISOString();
       if(remote && remoteUpdatedAt){
-        let upd=await SUPA.from('app_state').update({data:localDump, updated_at:nowIso}).eq('id',1).eq('updated_at',remoteUpdatedAt).select('id');
+        let upd=await SUPA.from('app_state').update({data:localDump, updated_at:nowIso}).eq('id',1).eq('updated_at',remoteUpdatedAt).select('id, updated_at');
         if(upd.error) throw upd.error;
         if(!upd.data || !upd.data.length){ continue; }
       }else{
@@ -1223,20 +1233,21 @@ async function pushToCloud(){
       _syncRetry=0;
       try{ localStorage.setItem('cloud_updated_at', nowIso); localStorage.removeItem('pendingPush'); }catch(e){}
       setSyncState('synced');
-      return;
+      return true;
     }
     try{ localStorage.setItem('pendingPush','1'); }catch(e){}
     scheduleSyncRetry();
-  }catch(e){ try{ localStorage.setItem('pendingPush','1'); }catch(e2){} scheduleSyncRetry(); }
+    return false;
+  }catch(e){ try{ localStorage.setItem('pendingPush','1'); }catch(e2){} scheduleSyncRetry(); return false; }
   finally{ _pushing=false; _inPushPull=false; }
 }
 async function pullFromCloud(force){
-  if(isPulling) return;
-  if(_pushing && !force) return;
+  if(isPulling) return false;
+  if(_pushing && !force) return false;
   try{
     const res = await SUPA.from('app_state').select('data, updated_at').eq('id',1).single();
     let row=res.data, error=res.error;
-    if(error) { cloudReady = true; isPulling = false; return; }
+    if(error) { cloudReady = true; isPulling = false; return false; }
     if(row && row.data && row.data.work){
       isPulling = true; setSyncState('syncing');
       let merged=mergeDump(readLocalDump(), row.data);
@@ -1245,39 +1256,71 @@ async function pullFromCloud(force){
       isPulling = false; render(); setSyncState('synced');
       try{ await fetchActivityFromCloud(); try{ if(canSeeActivity() && currentPage==='activityPage') renderActivity(true); }catch(e){} }catch(e){}
       if(!_inPushPull && localStorage.getItem('pendingPush')==='1' && !isViewer()){ try{ localStorage.removeItem('pendingPush'); }catch(e){} setTimeout(pushToCloud, 500); }
+      cloudReady = true;
+      autoCloudBackup();
+      return true;
     }
-  }catch(e){ isPulling = false; setSyncState('pending'); }
-  cloudReady = true;
-  isPulling = false;
-  autoCloudBackup();
+    cloudReady = true;
+    isPulling = false;
+    return false;
+  }catch(e){ isPulling = false; cloudReady = true; setSyncState('pending'); return false; }
   }
   let _pullTimer = null;
 function schedulePull(){ clearTimeout(_pullTimer); _pullTimer = setTimeout(()=>{ if(navigator.onLine && !isPulling && !_pushing) pullFromCloud(); }, 300); }
 let _manualSyncBusy=false;
+async function verifyCloudCounts(){
+  try{
+    let r=await SUPA.from('app_state').select('data, updated_at').eq('id',1).single();
+    if(r.error || !r.data || !r.data.data) return null;
+    let d=r.data.data;
+    return {updated_at:r.data.updated_at, effects:(d.effects||[]).length, apps:(d.apps||[]).length, external:(d.externalEmps||[]).length, branches:((d.work||{}).branches||[]).length, trash:(d.trash||[]).length};
+  }catch(e){ return null; }
+}
 async function forceSyncNow(){
   if(_manualSyncBusy){ toast('المزامنة شغالة دلوقتي - استنى ثواني'); return; }
   try{ closeMenu(); }catch(e){}
   if(!navigator.onLine){ showOffline(); toast('مفيش نت - هتتزامن أول ما النت يرجع'); return; }
-  if(isViewer()){
-    toast('جارى سحب أحدث بيانات...');
-    setSyncState('syncing');
-    try{ await pullFromCloud(true); }catch(e){}
-    toast('تم سحب أحدث بيانات - مؤثرات + تطبيقات + مواقع خارجية');
-    return;
-  }
   _manualSyncBusy=true;
   try{
     toast('جارى المزامنة اليدوية...');
     setSyncState('syncing');
-    try{ localStorage.removeItem('cloud_updated_at'); }catch(e){}
-    try{ await pullFromCloud(true); }catch(e){}
-    await new Promise(r=>setTimeout(r, 300));
-    try{ await pushToCloud(); }catch(e){}
-    await new Promise(r=>setTimeout(r, 300));
-    try{ await pullFromCloud(true); }catch(e){}
+    clearTimeout(pushTimer);
+    let idle=await waitSyncIdle(15000);
+    if(!idle){ setSyncState('pending'); toast('المزامنة مكملتش - فيه مزامنة تانية شغالة، دوس مزامنة الآن تاني'); return; }
+    cloudReady=true;
+    if(isViewer()){
+      let okPull=await pullFromCloud(true);
+      await waitSyncIdle(15000);
+      let v=await verifyCloudCounts();
+      if(okPull && v){ setSyncState('synced'); toast('تم سحب أحدث بيانات وتأكدنا من السيرفر - مؤثرات '+v.effects+' | تطبيقات '+v.apps+' | مواقع خارجية '+v.external); }
+      else { setSyncState('pending'); toast('السحب مكملش - دوس مزامنة الآن تاني'); }
+      return;
+    }
+    let okPull1=await pullFromCloud(true);
+    await waitSyncIdle(15000);
+    let okPush=await pushToCloud();
+    await waitSyncIdle(15000);
+    if(!okPush){
+      let okPush2=await pushToCloud();
+      await waitSyncIdle(15000);
+      okPush=okPush2;
+    }
+    let okPull2=await pullFromCloud(true);
+    await waitSyncIdle(15000);
     try{ render(); }catch(e){}
-    setSyncState('synced');
-    toast('تمت المزامنة - مؤثرات + تطبيقات + مواقع خارجية + فروع + موظفين + سلة + سجل النشاط');
+    let v=await verifyCloudCounts();
+    let local=readLocalDump();
+    let countsMatch = v && v.effects===local.effects.length && v.apps===local.apps.length && v.external===local.externalEmps.length && v.branches===((local.work||{}).branches||[]).length && v.trash===local.trash.length;
+    if(okPush && okPull2 && v && countsMatch){
+      setSyncState('synced');
+      toast('تمت المزامنة وتأكدنا من السيرفر - مؤثرات '+v.effects+' | تطبيقات '+v.apps+' | مواقع خارجية '+v.external+' | فروع '+v.branches);
+    }else if(okPush && v){
+      setSyncState('synced');
+      toast('تم الرفع للسيرفر - مؤثرات '+v.effects+' | تطبيقات '+v.apps+' | مواقع خارجية '+v.external+' - دوس مزامنة تاني للتأكيد الكامل');
+    }else{
+      setSyncState('pending');
+      toast('المزامنة مكملتش - الداتا محفوظة عندك وهتتبعت لوحدها، دوس مزامنة الآن تاني');
+    }
   }catch(e){
     setSyncState('pending');
     toast('المزامنة مكملتش - دوس مزامنة الآن تاني');
@@ -1290,7 +1333,7 @@ async function checkAppVersion(){
     let r=await fetch('./index.html?v='+Date.now(), {cache:'no-store', headers:{'Cache-Control':'no-cache, no-store', 'Pragma':'no-cache'}});
     let txt=await r.text();
     let m=txt.match(/APP_VERSION=(v[0-9.]+)/);
-    if(m && m[1] && m[1]!=='v48'){
+    if(m && m[1] && m[1]!=='v50'){
       try{ if('caches' in window){ let ks=await caches.keys(); for(let k of ks) await caches.delete(k); } }catch(e){}
       try{ if('serviceWorker' in navigator){ let regs=await navigator.serviceWorker.getRegistrations(); for(let reg of regs) await reg.unregister(); } }catch(e){}
       try{ localStorage.setItem('forceReloadV', m[1]); }catch(e){}
