@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v57 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v58 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;background:#eef0ff;padding:12px}button{font-family:inherit;cursor:pointer;transition:transform .15s,background .15s}button:active{transform:scale(.97)}.hidden{display:none!important}
 .top{display:flex;justify-content:space-between;align-items:center;direction:ltr}.date-btn,.menu{background:#fff;border:0;border-radius:16px;box-shadow:0 2px 6px #0001}.date-btn{padding:14px 16px;font-size:17px;font-weight:900;direction:rtl}.menu{width:50px;height:50px;font-size:24px;color:#2563eb}#datePicker{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .sync-status{position:fixed;top:48px;left:50%;transform:translateX(-50%);z-index:2000;font-size:12px;font-weight:900;padding:6px 10px;border-radius:999px;background:#dcfce7;color:#15803d;white-space:nowrap;box-shadow:0 2px 8px #0002;transition:opacity .3s}.sync-status.hide{opacity:0;pointer-events:none}.sync-status.pending{background:#fef3c7;color:#92400e}.sync-status.syncing{background:#dbeafe;color:#1d4ed8}.sync-status.offline{background:#fee2e2;color:#dc2626}
@@ -365,7 +365,7 @@ function changeAdminPass(){
       popupOk('تم التغيير','تم تغيير باسورد الأدمن - ادخل بيه المرة الجاية');
     }catch(e){ popupOk('فشل التغيير','حصل خطأ حاول تانى','⚠️'); }
   });
-  }
+                     }
   const $=id=>document.getElementById(id);
 function set(k,v){try{localStorage.setItem(k,JSON.stringify(v));if(['work','effects','apps','trash','appBranches','appNames','appUsers','externalEmps','externalNames'].indexOf(k)>=0){try{queuePush(true)}catch(e){}}return true}catch(e){return false}}
 const months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],STS=['راحة','غياب','سنوى','مرضى','دعم','عودة','بدون راتب','مأمورية','منحة','مخالفة','بدل راحة','اول يوم عمل','استقالة','استدعاء','إصابة عمل'];
@@ -622,7 +622,7 @@ async function clearActivity(){
     renderActivity(true);
     toast('تم مسح السجل من كل الموبايلات - مش هيرجع تاني');
   });
-  }
+                                                                                                                        }
   function renderBranchEmps(){try{let list=[].concat(data.branches[currentBranch].emps||[]).map((e,j)=>{ let c={}; for(let k in e) c[k]=e[k]; c._j=j; return c; }).sort((a,b)=>(parseInt(normId(a.id))||999999)-(parseInt(normId(b.id))||999999));$('branchEmpsList').innerHTML=list.map(e=>`<div class="emp-item" onclick="openEmp(${currentBranch},${e._j},'branchDetail')"><div><b>👤 ${esc(e.name)}</b><small>ID: ${esc(e.id)}</small></div><span>‹</span></div>`).join('')||'<div class="white">لا يوجد</div>'}catch(e){}}
 function addEmpToBranch(){
   if(!canEdit()) return toast('حسابك عرض فقط');
@@ -710,7 +710,7 @@ function migrateOldApps(){
     if(changed) try{localStorage.setItem('apps',JSON.stringify(apps))}catch(e){}
   }catch(e){}
 }
-function getBalanceData(){let n=$('balanceName')?$('balanceName').value.trim():'',p=getPeriod(new Date(selectedDate+'T00:00:00'));if(!n)return null;migrateOldApps();let list=arr(get('apps',[])).filter(a=>norm(a.name)===norm(n)&&a.period===p.key).sort((a,b)=>toISO(a.date)<toISO(b.date)?-1:1);return{ n:n,p:p,list:list,calc:getBalanceCalc(list)}}
+function getBalanceData(){let n=$('balanceName')?$('balanceName').value.trim():'',p=getPeriod(new Date(selectedDate+'T00:00:00'));if(!n)return null;migrateOldApps();let list=arr(get('apps',[])).filter(a=>norm(a.name)===norm(n)&&a.period===p.key).sort((a,b)=>toISO(a.date)>toISO(b.date)?-1:1);return{ n:n,p:p,list:list,calc:getBalanceCalc(list)}}
 function renderBalance(){try{if(!$('balanceList'))return;let d=getBalanceData();if(!d){$('balanceList').innerHTML='<div class="white">لا يوجد</div>';return}if(!d.n){$('balanceList').innerHTML='<div class="white">لا يوجد</div>';return}let n=d.n,list=d.list,calc=d.calc;if(!list.length){
 $('balanceList').innerHTML=`<div class="bal-head"><b>👤 ${esc(n)}</b><div style="display:flex;gap:6px"><button class="bal-print" style="background:#dc2626" onclick="deleteBalanceName()">🗑️ حذف الاسم</button></div></div><div class="white">لا يوجد</div>`;return}$('balanceList').innerHTML=`<div class="bal-head"><b>👤 ${esc(n)}</b><div style="display:flex;gap:6px"><button class="bal-print" onclick="printBalance()">🖨️ طباعة</button><button class="bal-print" style="background:#dc2626" onclick="deleteBalanceName()">🗑️ حذف الاسم</button></div></div><div class="bal-table"><div class="bal-table-head"><span>الاسم</span><span>الفرع</span><span>التاريخ</span></div>${list.map(a=>`<div class="bal-row"><span>${esc(a.name)}</span><span class="br"><b>🏢 ${esc(a.branch||'')}</b>${a.notes?`<small>✏️ ${esc(a.notes)}</small>`:''}</span><span>📅 ${esc(toISO(a.date))}</span></div>`).join('')}</div><div class="bal-total-green"><b>الإجمالي (أيام مختلفة)</b><span>${calc.total} يوم</span></div>${Object.keys(calc.by).map(b=>`<div class="bal-branch"><b>🏢 ${esc(b)}</b><span>${calc.by[b].size} يوم</span></div>`).join('')}`}catch(e){}}
 function deleteBalanceName(){
@@ -867,7 +867,7 @@ function renderToday(){
     $('saved').innerHTML=today.map(x=>`<div class="today-item"><div class="t-info"><div class="t-top"><b>${esc(x.name)}</b><span class="tbadge">${esc(x.status)}</span></div><small>🏢 ${esc(x.branch)} - ${esc(fmtRange(x.from,x.to))}</small></div><div class="t-actions"><button class="t-edit" onclick="editEffect(${x.idx})">تعديل</button><button class="t-del" onclick="deleteEffect(${x.idx})">حذف</button></div></div>`).join('')||'<div class="white">لا يوجد</div>';
     $('todayAppsInSagel').innerHTML=tApps.map(a=>`<div class="app-item"><div><b>${esc(a.name)}</b><small>${esc(a.branch||'')}${a.notes?` - ${esc(a.notes)}`:''}</small></div><div style="display:flex;flex-direction:column;gap:6px"><button class="t-edit" onclick="editApp(${a.idx})">تعديل</button><button class="t-del" onclick="deleteApp(${a.idx})">حذف</button></div></div>`).join('')||'<div class="white">لا يوجد</div>';
   }catch(e){}
-  }
+                                                                                                                                  }
   function getExternal(){ try{ let v=JSON.parse(localStorage.getItem('externalEmps')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
 function getExternalNames(){ try{ let v=JSON.parse(localStorage.getItem('externalNames')||'[]'); if(!Array.isArray(v)) v=[]; let fromData=[]; getExternal().forEach(x=>{ let nm=(x.name||'').trim(); if(nm && fromData.indexOf(nm)<0) fromData.push(nm); }); fromData.forEach(n=>{ if(!v.some(x=>norm(x)===norm(n))) v.push(n); }); return v.filter(n=>!isDeletedId('extName:'+norm(n))); }catch(e){ return []; } }
 function showExternalDrop(){ filterExternalNames(); }
@@ -970,7 +970,7 @@ function deleteExternal(i){
     renderExternal();
     toast('اتنقل لسلة المهملات');
   });
-      }
+                 }
   function trashDaysLeft(it){ let d=Math.ceil((trashExpiry(it.type)*864e5-(Date.now()-it.ts))/864e5); return d<0?0:d; }
 function trashMatches(x,q){
   if(!q) return true;
@@ -1033,6 +1033,7 @@ function restoreTrash(id){
   if(it.type==='emp'){ let empId=normId(it.data.emp.id||''); if(empId&&allEmps().some(e=>normId(e.id)===empId)) return toast('الـ ID ده مستخدم دلوقتي'); }
   if(it.type==='branch'&&data.branches.some(b=>b.name===it.data.name)) return toast('في فرع بنفس الاسم موجود');
   doRestore(it);
+  addDeletedTrashId(id);
   set('trash',t.filter(x=>x.id!==id)); queuePush(true);
   logActivity('استرجاع','استرجع '+it.txt+' من السلة');
   render(); toast('تم استرجاع '+it.txt);
@@ -1051,6 +1052,7 @@ function restoreAllTrash(){
       if(it.type==='app'&&it.data.uid&&arr(get('apps',[])).some(x=>x.uid===it.data.uid)){ left.push(it); return; }
       if(it.type==='external'&&it.data.uid&&dedupeExternal(getExternal()).some(x=>x.uid===it.data.uid)){ left.push(it); return; }
       doRestore(it);
+      addDeletedTrashId(it.id);
     });
     set('trash',left); queuePush(true); render(); toast(left.length?('تم استرجاع الكل ماعدا '+left.length+' متكرر'):'تم استرجاع الكل');
   });
@@ -1081,11 +1083,42 @@ function emptyTrash(){
     set('trash',[]); queuePush(true); render(); toast('تم تفريغ السلة');
   });
 }
+function sortNewestFirst(){
+  try{
+    let eff=arr(get('effects',[]));
+    eff.sort((a,b)=>{
+      let da=toISO(a.to||a.from||a.date||''), db=toISO(b.to||b.from||b.date||'');
+      if(db!==da) return db<da?-1:1;
+      let fa=toISO(a.from||a.date||''), fb=toISO(b.from||b.date||'');
+      if(fb!==fa) return fb<fa?-1:1;
+      return (b.updatedAt||0)-(a.updatedAt||0);
+    });
+    localStorage.setItem('effects',JSON.stringify(eff));
+    let apps=arr(get('apps',[]));
+    apps.sort((a,b)=>{
+      let da=toISO(a.date||''), db=toISO(b.date||'');
+      if(db!==da) return db<da?-1:1;
+      return (b.updatedAt||0)-(a.updatedAt||0);
+    });
+    localStorage.setItem('apps',JSON.stringify(apps));
+    let ext=dedupeExternal(getExternal());
+    ext.sort((a,b)=>{
+      let da=toISO(a.date||''), db=toISO(b.date||'');
+      if(db!==da) return db<da?-1:1;
+      return (b.updatedAt||b.ts||0)-(a.updatedAt||a.ts||0);
+    });
+    localStorage.setItem('externalEmps',JSON.stringify(ext));
+    let t=arr(get('trash',[]));
+    t.sort((a,b)=>(b.ts||0)-(a.ts||0));
+    localStorage.setItem('trash',JSON.stringify(t));
+  }catch(e){}
+}
 let _renderBusy=false, _renderQueued=false;
 function render(){
   if(_renderBusy){ _renderQueued=true; return; }
   _renderBusy=true;
   try{
+    sortNewestFirst();
     let oldBr=$('tBranch')?$('tBranch').value:'';
     let oldName=$('tName')?$('tName').value:'';
     let oldAppBr=$('appBranch')?$('appBranch').value:'';
@@ -1104,7 +1137,7 @@ function render(){
   }catch(e){}
   _renderBusy=false;
   if(_renderQueued){ _renderQueued=false; render(); }
-  }
+    }
   function mergeArrays(local, remote, keyFn){
   let map={};
   let order=[];
@@ -1280,7 +1313,7 @@ async function pullFromCloud(force){
   finally{
     isPulling=false;
   }
-                       }
+  }
   let _pullTimer = null;
 function schedulePull(){ clearTimeout(_pullTimer); _pullTimer = setTimeout(()=>{ if(navigator.onLine && !isPulling && !_pushing) pullFromCloud(); }, 300); }
 let _manualSyncBusy=false;
@@ -1353,7 +1386,7 @@ async function checkAppVersion(){
     let r=await fetch('./index.html?v='+Date.now(), {cache:'no-store', headers:{'Cache-Control':'no-cache, no-store', 'Pragma':'no-cache'}});
     let txt=await r.text();
     let m=txt.match(/APP_VERSION=(v[0-9.]+)/);
-    if(m && m[1] && m[1]!=='v57'){
+    if(m && m[1] && m[1]!=='v58'){
       try{ if('caches' in window){ let ks=await caches.keys(); for(let k of ks) await caches.delete(k); } }catch(e){}
       try{ if('serviceWorker' in navigator){ let regs=await navigator.serviceWorker.getRegistrations(); for(let reg of regs) await reg.unregister(); } }catch(e){}
       try{ localStorage.setItem('forceReloadV', m[1]); }catch(e){}
