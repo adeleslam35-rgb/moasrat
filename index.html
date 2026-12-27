@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v66 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v67 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}html{scroll-behavior:auto}body{margin:0;background:#eef0ff;padding:12px;overscroll-behavior-y:none}button{font-family:inherit;cursor:pointer;transition:transform .12s;touch-action:manipulation}button:active{transform:scale(.97)}.hidden{display:none!important}
 .top{display:flex;justify-content:space-between;align-items:center;direction:ltr}.date-btn,.menu{background:#fff;border:0;border-radius:16px;box-shadow:0 2px 6px #0001}.date-btn{padding:14px 16px;font-size:17px;font-weight:900;direction:rtl}.menu{width:50px;height:50px;font-size:24px;color:#2563eb}#datePicker{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .sync-status{position:fixed;top:48px;left:50%;transform:translateX(-50%);z-index:2000;font-size:12px;font-weight:900;padding:6px 10px;border-radius:999px;background:#dcfce7;color:#15803d;white-space:nowrap;box-shadow:0 2px 8px #0002;transition:opacity .3s}.sync-status.hide{opacity:0;pointer-events:none}.sync-status.pending{background:#fef3c7;color:#92400e}.sync-status.syncing{background:#dbeafe;color:#1d4ed8}.sync-status.offline{background:#fee2e2;color:#dc2626}
@@ -94,7 +94,7 @@ body.dark{background:#0f172a}.dark .card,.dark .mini,.dark .white,.dark .form-ca
 <div id="forou" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">الفروع 🏢</div><div class="form-card"><div class="arrow-wrap"><select class="branch-select" id="branchSelect"></select></div><button class="open-btn" onclick="openSelectedBranch()">دخول الفرع ←</button><div class="b-actions"><button class="b-edit" onclick="editSelectedBranch()">تعديل الفرع</button><button class="b-del" onclick="deleteSelectedBranch()">حذف الفرع</button></div><div class="branch-add-row"><input id="newBranchName" placeholder="اسم فرع جديد"><button class="add-btn" onclick="addBranch()">+ إضافة</button></div></div></div>
 <div id="branchDetail" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title" id="branchDetailTitle"></div><div class="form-card"><div class="name-wrap"><span class="person">👤</span><input class="f-inp" id="newEmpName" placeholder="اسم الموظف الجديد"></div><input class="f-inp" id="newEmpId" placeholder="ID الموظف"><button class="f-btn" onclick="addEmpToBranch()">+ إضافة موظف</button></div><div id="branchEmpsList"></div></div>
 <div id="empDetail" class="hidden"><button class="back-btn" id="empBackBtn" onclick="goBack()">← رجوع</button><div class="emp-head"><div class="nm" id="empName"></div><div class="emp-id" id="empId"></div></div><div class="emp-actions"><button class="a-print" onclick="printEmp()">🖨️ طباعة</button><button class="a-move" onclick="moveEmp()">🔄 نقل</button><button class="a-edit" onclick="editEmp()">✏️ تعديل</button><button class="a-del2" onclick="deleteEmp()">🗑️ حذف</button></div><div class="sec-title">مؤثرات الموظف 📋 <small id="empYearRange" style="display:block;color:#94a3b8;font-size:12px;margin-top:3px"></small></div><div id="empEffects"></div></div>
-<!--END-1C-->accesskey
+<!--END-1C-->
   <div class="overlay" id="overlay"><div class="popup"><div class="p-ico" id="pIco">✅</div><h3 id="pTitle">تم</h3><p id="pText"></p><input id="pInput" class="hidden"><input id="pInput2" class="hidden"><input type="date" id="pInput3" class="hidden"><input type="date" id="pInput4" class="hidden"><select id="pSelect" class="hidden"></select><div class="p-branches hidden" id="pBranches"></div><div class="p-btns"><button class="p-cancel hidden" id="pCancel" onclick="closePopup(false)">إلغاء</button><button class="p-ok" id="pOk" onclick="closePopup(true)">تمام</button></div></div></div><div class="toast" id="toast"></div>
 <div id="employees" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><h2>قائمة الموظفين</h2><div class="name-wrap search"><span class="person">👤</span><input class="f-inp" id="empSearch" placeholder="اسم الموظف - اكتب للبحث" autocomplete="off" oninput="empsShown=30;filterEmpSearchDrop();renderEmpsOnly()" onfocus="showEmpDrop()" onblur="hideEmpDrop()"><div class="drop" id="empDrop"></div></div><div id="empsList"></div><button class="f-btn" id="empsMoreBtn" onclick="empsShown+=30;renderEmpsOnly()">عرض المزيد</button></div>
 <div id="trash" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">سلة المهملات 🗑️</div><div class="name-wrap search"><span class="person">🔍</span><input class="f-inp" id="trashSearch" placeholder="ابحث في السلة" autocomplete="off" oninput="renderTrash()"></div><div class="b-actions"><button class="b-edit" onclick="manualArchive()">📦 أرشفة القديم</button><button class="b-edit" onclick="restoreAllTrash()">استرجاع الكل</button><button class="b-del" onclick="emptyTrash()">تفريغ السلة نهائي</button></div><div id="trashList"></div></div>
@@ -107,7 +107,7 @@ body.dark{background:#0f172a}.dark .card,.dark .mini,.dark .white,.dark .form-ca
 <div id="appBalance" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">رصيد التطبيق 💰</div><div class="balance-card"><b>رصيد التطبيق</b><span id="balancePeriod"></span></div><div class="form-card"><div class="name-wrap search-wrap"><span class="person search-ico" onclick="document.getElementById('balanceName').focus();showBalanceDrop()">👤</span><input class="f-inp" id="balanceName" placeholder="اسم الموظف - اكتب للبحث" autocomplete="off" oninput="filterBalanceNames()" onfocus="showBalanceDrop()" onblur="hideBalanceDrop()" onclick="showBalanceDrop()"><button class="clear-btn hidden" id="clearBalanceBtn" onclick="clearBalanceName()">✕</button><div class="drop" id="balanceDrop"></div></div></div><div id="balanceList"></div></div>
 <div id="externalEmps" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">موظفين المواقع الخارجية 🏗️</div><div class="form-card"><div class="name-wrap"><span class="person">👤</span><input class="f-inp" id="extName" placeholder="اسم الموظف - اكتب للبحث" autocomplete="off" oninput="filterExternalNames()" onfocus="showExternalDrop()" onblur="hideExternalDrop()"><div class="drop" id="extDrop"></div></div><div class="arrow-wrap"><input class="f-inp" type="date" id="extDate"></div><div class="arrow-wrap"><select class="f-inp" id="extBranch"></select></div><textarea class="f-inp" id="extNotes" placeholder="ملاحظات (اختياري)"></textarea><button type="button" class="f-btn" onclick="saveExternal()">حفظ</button></div><div class="rep-tabs" id="externalTabs"></div><div id="externalReportList"></div><div class="sec-title">تفاصيل وملاحظات الشهر 📋</div><div id="externalList"></div></div>
 <div id="appReport" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">تقرير الشهر 📊</div><div class="rep-tabs" id="reportTabs"></div><div class="report-head"><b>تقرير <span class="appsMonthLabel"></span></b><button class="report-print" onclick="printReport()">🖨️ طباعة التقرير</button></div><div id="reportList"></div></div>
-<!--END-1D-->
+<!--END-1D-->accesskey
   <script>
 const _rawLS = window.localStorage;
 const GLOBAL_KEYS = ['currentDept','currentUser','currentRole','darkMode','leftAt','loginLock','loginLock2','forceReloadV','lastLoginLogV2'];
@@ -198,7 +198,7 @@ function checkConflicts(localList, remoteList, label){
       let l=null; for(let i=0;i<(localList||[]).length;i++){ if(localList[i].uid===r.uid){ l=localList[i]; break; } }
       if(!l) return;
       let lu=l.updatedAt||0, ru=r.updatedAt||0;
-      if(Math.abs(ru-lu) < 60000 && ru!==lu && _stableStr(r)!==_stableStr(l) && !_conflictShown[r.uid]){
+      if(Math.abs(ru-lu) < 60000 && ru!==lu && (r.name!==l.name||r.status!==l.status||r.branch!==l.branch||r.from!==l.from||r.to!==l.to||r.date!==l.date) && !_conflictShown[r.uid]){
         _conflictShown[r.uid]=1;
         toast('⚠️ '+label+' "'+(r.name||'')+'" اتعدل من حد تاني في نفس الدقيقة - راجع قبل ما تحفظ');
       }
@@ -214,7 +214,8 @@ function _readMap(k){ try{ let v=JSON.parse(localStorage.getItem(k)||'{}'); retu
 function getDeletedMap(){ let m=_readMap('deletedMap'); if(!Object.keys(m).length){ try{ let old=JSON.parse(localStorage.getItem('deletedIds')||'[]'); if(Array.isArray(old)) old.forEach(id=>{ m[String(id)]=1; }); }catch(e){} } return m; }
 function getUndeletedMap(){ return _readMap('undeletedMap'); }
 function effectiveDeleted(del,undel){ return Object.keys(del||{}).filter(id=>(del[id]||0)>(undel&&undel[id]||0)); }
-function saveDeletedMaps(del,undel){ try{ localStorage.setItem('deletedMap',JSON.stringify(del||{})); localStorage.setItem('undeletedMap',JSON.stringify(undel||{})); localStorage.setItem('deletedIds',JSON.stringify(effectiveDeleted(del,undel))); }catch(e){} }
+let _delCache=null,_delCacheAt=0,_delSet=null;
+function saveDeletedMaps(del,undel){ try{ localStorage.setItem('deletedMap',JSON.stringify(del||{})); localStorage.setItem('undeletedMap',JSON.stringify(undel||{})); localStorage.setItem('deletedIds',JSON.stringify(effectiveDeleted(del,undel))); }catch(e){} _delCache=null; }
 function mergeTombstones(remoteDel,remoteUndel,remoteLegacy){
   let del=getDeletedMap(), undel=getUndeletedMap();
   let rd=(remoteDel&&typeof remoteDel==='object'&&!Array.isArray(remoteDel))?remoteDel:{};
@@ -225,10 +226,16 @@ function mergeTombstones(remoteDel,remoteUndel,remoteLegacy){
   saveDeletedMaps(del,undel);
   return {del:del,undel:undel,effective:effectiveDeleted(del,undel)};
 }
-function getDeletedIds(){ return effectiveDeleted(getDeletedMap(),getUndeletedMap()); }
+function getDeletedIds(){
+  if(_delCache && Date.now()-_delCacheAt<2000) return _delCache;
+  _delCache=effectiveDeleted(getDeletedMap(),getUndeletedMap());
+  _delSet=new Set(_delCache);
+  _delCacheAt=Date.now();
+  return _delCache;
+}
 function addDeletedId(id){ if(!id) return; let del=getDeletedMap(),undel=getUndeletedMap(); del[String(id)]=Date.now(); saveDeletedMaps(del,undel); }
 function removeDeletedId(id){ if(!id) return; let del=getDeletedMap(),undel=getUndeletedMap(); undel[String(id)]=Date.now(); saveDeletedMaps(del,undel); }
-function isDeletedId(id){ return id && getDeletedIds().indexOf(String(id))>=0; }
+function isDeletedId(id){ if(!id) return false; getDeletedIds(); return _delSet.has(String(id)); }
 function getDeletedTrashIds(){ try{ let v=JSON.parse(localStorage.getItem('deletedTrashIds')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
 function addDeletedTrashId(id){ if(!id) return; try{ let l=getDeletedTrashIds(); let k=String(id); if(l.indexOf(k)<0){ l.push(k); if(l.length>5000) l=l.slice(-5000); localStorage.setItem('deletedTrashIds', JSON.stringify(l)); } }catch(e){} }
 function mergeIdLists(a,b){ let out=[]; (a||[]).concat(b||[]).forEach(x=>{ let k=String(x); if(out.indexOf(k)<0) out.push(k); }); return out.slice(-5000); }
@@ -313,7 +320,7 @@ async function logActivity(action, detail){
       try{ let q=getPendingActivity(); q.push(item); if(q.length>200) q=q.slice(-200); localStorage.setItem('pendingActivity', JSON.stringify(q)); }catch(e2){}
     }
     try{ let list=getActivity(); list.unshift(item); if(list.length>500) list=list.slice(0,500); localStorage.setItem('activityLog', JSON.stringify(list)); }catch(e){}
-    if(canSeeActivity()){ try{ renderActivity(true); }catch(e){} }
+    if(canSeeActivity() && typeof currentPage!=='undefined' && currentPage==='activityPage'){ try{ renderActivity(true); }catch(e){} }
     if(canSeeActivity() && isLoginAction(action) && role!=='admin'){ try{ let dot=$('activityDot'); if(dot) dot.classList.remove('hidden'); }catch(e){} }
   }catch(e){}
 }
@@ -508,7 +515,13 @@ let currentBranch=0,currentEmp=null,empBack='branchDetail',popupCb=null,popupMod
 let navStack=[], currentPage='home', _isGoingBack=false;
 function toast(m){let t=$('toast');if(!t)return;t.innerText=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2500)}
 function trashExpiry(tp){return 60}
-function cleanupTrash(){let t=arr(get('trash',[])),now=Date.now(),kept=t.filter(x=>now-(x.ts||now)<trashExpiry(x.type)*864e5 && getDeletedTrashIds().indexOf(String(x.id))<0);if(kept.length!==t.length){ try{ localStorage.setItem('trash', JSON.stringify(kept)); }catch(e){} }return kept}
+function cleanupTrash(){
+  let t=arr(get('trash',[])),now=Date.now();
+  let delSet=new Set(getDeletedTrashIds().map(String));
+  let kept=t.filter(x=>now-(x.ts||now)<trashExpiry(x.type)*864e5 && !delSet.has(String(x.id)));
+  if(kept.length!==t.length){ try{ localStorage.setItem('trash', JSON.stringify(kept)); }catch(e){} }
+  return kept;
+}
 function markDeletedForTrash(tp,dat){ try{ if(!dat) return; if(tp==='effect'||tp==='app'||tp==='external'){ if(dat.uid) addDeletedId(dat.uid); } else if(tp==='emp'){ if(dat.emp&&dat.emp.id!=null) addDeletedId('emp:'+String(dat.emp.id)); } else if(tp==='branch'){ if(dat.name) addDeletedId('branch:'+norm(dat.name)); (dat.emps||[]).forEach(e=>{ if(e.id!=null) addDeletedId('emp:'+String(e.id)); }); } else if(tp==='appBranch'){ if(typeof dat==='string') addDeletedId('appBranch:'+norm(dat)); else if(dat&&dat.name) addDeletedId('appBranch:'+norm(dat.name)); } else if(tp==='groupEffect'||tp==='groupApp'||tp==='groupExternal'){ (dat.items||[]).forEach(d=>{ if(d.uid) addDeletedId(d.uid); }); } }catch(e){} }
 function addToTrash(tp,dat,txt,silent){let t=cleanupTrash();let it={};it.id=Date.now()+'-'+Math.random().toString(36).slice(2);it.type=tp;it.data=dat;it.txt=txt;it.ts=Date.now();t.unshift(it);try{ localStorage.setItem('trash', JSON.stringify(t)); }catch(e){}markDeletedForTrash(tp,dat);if(!silent)toast('اتنقل لسلة المهملات');try{queuePush(true)}catch(e){}return it.id}
 try{ cleanupTrash(); }catch(e){}
@@ -1310,10 +1323,11 @@ async function pushToCloud(){
   _pushing=true;
   try{
     let effDel=getDeletedIds();
-    let eff=arr(get('effects',[])).filter(x=>!x.uid || effDel.indexOf(String(x.uid))<0);
-    let apps=arr(get('apps',[])).filter(x=>!x.uid || effDel.indexOf(String(x.uid))<0);
-    let ext=getExternal().filter(x=>!x.uid || effDel.indexOf(String(x.uid))<0);
-    let users=getAppUsers().filter(u=>effDel.indexOf('user:'+norm(u.name))<0);
+    let effDelSet=new Set(effDel);
+    let eff=arr(get('effects',[])).filter(x=>!x.uid || !effDelSet.has(String(x.uid)));
+    let apps=arr(get('apps',[])).filter(x=>!x.uid || !effDelSet.has(String(x.uid)));
+    let ext=getExternal().filter(x=>!x.uid || !effDelSet.has(String(x.uid)));
+    let users=getAppUsers().filter(u=>!effDelSet.has('user:'+norm(u.name)));
     let dump={work:data,effects:eff,apps:apps,trash:cleanupTrash(),appBranches:getAppBranches(),appNames:getAppNames(),appUsers:users,externalEmps:ext,externalNames:getExternalNames(),deletedIds:effDel,deletedMap:getDeletedMap(),undeletedMap:getUndeletedMap(),deletedTrashIds:getDeletedTrashIds()};
     let res=await SUPA.from('app_state').upsert({id:1, data:dump, updated_at:new Date().toISOString()}, {onConflict:'id'});
     if(res.error) throw res.error;
@@ -1350,35 +1364,37 @@ async function pullFromCloud(force){
     }catch(e){}
     let tomb=mergeTombstones(remote.deletedMap, remote.undeletedMap, remote.deletedIds);
     let del=tomb.effective;
+    let delSet=new Set(del);
     try{ localStorage.setItem('deletedTrashIds', JSON.stringify(mergeIdLists(getDeletedTrashIds(), remote.deletedTrashIds))); }catch(e){}
     checkConflicts(arr(get('effects',[])), remote.effects, 'المؤثر');
     checkConflicts(arr(get('apps',[])), remote.apps, 'التطبيق');
     checkConflicts(getExternal(), remote.externalEmps, 'الموقع الخارجي');
-    let mergedEffects=mergeByUpdated(arr(get('effects',[])), remote.effects||[], x=>x.uid?String(x.uid):'n:'+norm(x.name)+'|'+(x.from||'')+'|'+(x.to||'')+'|'+(x.status||'')).filter(x=>!x.uid || del.indexOf(String(x.uid))<0);
-    let mergedApps=mergeByUpdated(arr(get('apps',[])), remote.apps||[], x=>x.uid?String(x.uid):'n:'+norm(x.name)+'|'+(x.date||'')+'|'+norm(x.branch||'')).filter(x=>!x.uid || del.indexOf(String(x.uid))<0);
-    let mergedExt=dedupeExternal(mergeByUpdated(getExternal(), remote.externalEmps||[], x=>x.uid?String(x.uid):'n:'+norm(x.name)+'|'+(x.date||'')).filter(x=>!x.uid || del.indexOf(String(x.uid))<0));
-    let mergedUsers=mergeByUpdated(getAppUsers(), remote.appUsers||[], u=>'user:'+norm(u.name)).filter(u=>del.indexOf('user:'+norm(u.name))<0);
+    let mergedEffects=mergeByUpdated(arr(get('effects',[])), remote.effects||[], x=>x.uid?String(x.uid):'n:'+norm(x.name)+'|'+(x.from||'')+'|'+(x.to||'')+'|'+(x.status||'')).filter(x=>!x.uid || !delSet.has(String(x.uid)));
+    let mergedApps=mergeByUpdated(arr(get('apps',[])), remote.apps||[], x=>x.uid?String(x.uid):'n:'+norm(x.name)+'|'+(x.date||'')+'|'+norm(x.branch||'')).filter(x=>!x.uid || !delSet.has(String(x.uid)));
+    let mergedExt=dedupeExternal(mergeByUpdated(getExternal(), remote.externalEmps||[], x=>x.uid?String(x.uid):'n:'+norm(x.name)+'|'+(x.date||'')).filter(x=>!x.uid || !delSet.has(String(x.uid))));
+    let mergedUsers=mergeByUpdated(getAppUsers(), remote.appUsers||[], u=>'user:'+norm(u.name)).filter(u=>!delSet.has('user:'+norm(u.name)));
     mergedUsers.forEach(u=>{ if(!u.dept) u.dept=currentDept(); });
     let mergedAppBranches=mergeStrings(getAppBranches(), remote.appBranches||[], del, b=>'appBranch:'+norm(b));
     let mergedAppNames=mergeStrings(getAppNames(), remote.appNames||[], del, n=>'appName:'+norm(n));
     let mergedExtNames=mergeStrings(getExternalNames(), remote.externalNames||[], del, n=>'extName:'+norm(n));
     let localTrash=cleanupTrash(), remoteTrash=arr(remote.trash);
     let trashMap={};
-    remoteTrash.concat(localTrash).forEach(t=>{ if(getDeletedTrashIds().indexOf(String(t.id))<0) trashMap[t.id]=t; });
+    let delTrashSet=new Set(getDeletedTrashIds().map(String));
+    remoteTrash.concat(localTrash).forEach(t=>{ if(!delTrashSet.has(String(t.id))) trashMap[t.id]=t; });
     let mergedTrash=Object.keys(trashMap).map(k=>trashMap[k]).sort((a,b)=>(b.ts||0)-(a.ts||0));
     let localWork=data, remoteWork=(remote.work&&Array.isArray(remote.work.branches))?remote.work:{branches:[]};
     let workMap={};
-    remoteWork.branches.forEach(br=>{ if(del.indexOf('branch:'+norm(br.name))<0) workMap[norm(br.name)]=JSON.parse(JSON.stringify(br)); });
+    remoteWork.branches.forEach(br=>{ if(!delSet.has('branch:'+norm(br.name))) workMap[norm(br.name)]=JSON.parse(JSON.stringify(br)); });
     localWork.branches.forEach(br=>{
       let k=norm(br.name);
-      if(del.indexOf('branch:'+k)>=0) return;
+      if(delSet.has('branch:'+k)) return;
       if(!workMap[k]) workMap[k]=JSON.parse(JSON.stringify(br));
       else{
         let empMap={};
-        (workMap[k].emps||[]).forEach(e=>{ if(del.indexOf('emp:'+String(e.id))<0) empMap['id:'+normId(e.id)]=e; });
+        (workMap[k].emps||[]).forEach(e=>{ if(!delSet.has('emp:'+String(e.id))) empMap['id:'+normId(e.id)]=e; });
         (br.emps||[]).forEach(e=>{
           let ek='id:'+normId(e.id);
-          if(del.indexOf('emp:'+String(e.id))>=0) return;
+          if(delSet.has('emp:'+String(e.id))) return;
           if(!empMap[ek] || (e.updatedAt||0)>=(empMap[ek].updatedAt||0)) empMap[ek]=e;
         });
         workMap[k].emps=Object.keys(empMap).map(x=>empMap[x]);
