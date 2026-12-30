@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v70 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v71 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}html{scroll-behavior:auto}body{margin:0;background:#eef0ff;padding:12px;overscroll-behavior-y:none}button{font-family:inherit;cursor:pointer;transition:transform .12s;touch-action:manipulation}button:active{transform:scale(.97)}.hidden{display:none!important}
 .top{display:flex;justify-content:space-between;align-items:center;direction:ltr}.date-btn,.menu{background:#fff;border:0;border-radius:16px;box-shadow:0 2px 6px #0001}.date-btn{padding:14px 16px;font-size:17px;font-weight:900;direction:rtl}.menu{width:50px;height:50px;font-size:24px;color:#2563eb}#datePicker{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .sync-status{position:fixed;top:48px;left:50%;transform:translateX(-50%);z-index:2000;font-size:12px;font-weight:900;padding:6px 10px;border-radius:999px;background:#dcfce7;color:#15803d;white-space:nowrap;box-shadow:0 2px 8px #0002;transition:opacity .3s}.sync-status.hide{opacity:0;pointer-events:none}.sync-status.pending{background:#fef3c7;color:#92400e}.sync-status.syncing{background:#dbeafe;color:#1d4ed8}.sync-status.offline{background:#fee2e2;color:#dc2626}
@@ -94,7 +94,7 @@ body.dark{background:#0f172a}.dark .card,.dark .mini,.dark .white,.dark .form-ca
 <div id="forou" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">الفروع 🏢</div><div class="form-card"><div class="arrow-wrap"><select class="branch-select" id="branchSelect"></select></div><button class="open-btn" onclick="openSelectedBranch()">دخول الفرع ←</button><div class="b-actions"><button class="b-edit" onclick="editSelectedBranch()">تعديل الفرع</button><button class="b-del" onclick="deleteSelectedBranch()">حذف الفرع</button></div><div class="branch-add-row"><input id="newBranchName" placeholder="اسم فرع جديد"><button class="add-btn" onclick="addBranch()">+ إضافة</button></div></div></div>
 <div id="branchDetail" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title" id="branchDetailTitle"></div><div class="form-card"><div class="name-wrap"><span class="person">👤</span><input class="f-inp" id="newEmpName" placeholder="اسم الموظف الجديد"></div><input class="f-inp" id="newEmpId" placeholder="ID الموظف"><button class="f-btn" onclick="addEmpToBranch()">+ إضافة موظف</button></div><div id="branchEmpsList"></div></div>
 <div id="empDetail" class="hidden"><button class="back-btn" id="empBackBtn" onclick="goBack()">← رجوع</button><div class="emp-head"><div class="nm" id="empName"></div><div class="emp-id" id="empId"></div></div><div class="emp-actions"><button class="a-print" onclick="printEmp()">🖨️ طباعة</button><button class="a-move" onclick="moveEmp()">🔄 نقل</button><button class="a-edit" onclick="editEmp()">✏️ تعديل</button><button class="a-del2" onclick="deleteEmp()">🗑️ حذف</button></div><div class="sec-title">مؤثرات الموظف 📋 <small id="empYearRange" style="display:block;color:#94a3b8;font-size:12px;margin-top:3px"></small></div><div id="empEffects"></div></div>
-<!--END-1C-->accesskey
+<!--END-1C-->
   <div class="overlay" id="overlay"><div class="popup"><div class="p-ico" id="pIco">✅</div><h3 id="pTitle">تم</h3><p id="pText"></p><input id="pInput" class="hidden"><input id="pInput2" class="hidden"><input type="date" id="pInput3" class="hidden"><input type="date" id="pInput4" class="hidden"><select id="pSelect" class="hidden"></select><div class="p-branches hidden" id="pBranches"></div><div class="p-btns"><button class="p-cancel hidden" id="pCancel" onclick="closePopup(false)">إلغاء</button><button class="p-ok" id="pOk" onclick="closePopup(true)">تمام</button></div></div></div><div class="toast" id="toast"></div>
 <div id="employees" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><h2>قائمة الموظفين</h2><div class="name-wrap search"><span class="person">👤</span><input class="f-inp" id="empSearch" placeholder="اسم الموظف - اكتب للبحث" autocomplete="off" oninput="empsShown=30;filterEmpSearchDrop();renderEmpsOnly()" onfocus="showEmpDrop()" onblur="hideEmpDrop()"><div class="drop" id="empDrop"></div></div><div id="empsList"></div><button class="f-btn" id="empsMoreBtn" onclick="empsShown+=30;renderEmpsOnly()">عرض المزيد</button></div>
 <div id="trash" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">سلة المهملات 🗑️</div><div class="name-wrap search"><span class="person">🔍</span><input class="f-inp" id="trashSearch" placeholder="ابحث في السلة" autocomplete="off" oninput="renderTrash()"></div><div class="b-actions"><button class="b-edit" onclick="manualArchive()">📦 أرشفة القديم</button><button class="b-edit" onclick="restoreAllTrash()">استرجاع الكل</button><button class="b-del" onclick="emptyTrash()">تفريغ السلة نهائي</button></div><div id="trashList"></div></div>
@@ -174,14 +174,14 @@ try{
     SUPA.from = function(table){ return wrapBuilder(_from(table), table); };
   }
 }catch(e){}
-let cloudReady=false, isPulling=false, pushTimer=null, empsShown=30, extOffset=0, _archiveAskedThisSession=false, _pushing=false, _syncHideTimer=null, _conflictShown={}, _syncLastShown=0, _inPushPull=false, _syncRetry=0, _flushingActivity=false, _lastPullAt=0, _lastRemoteHash='', _lastUpdateCheck=0;
+let cloudReady=false, isPulling=false, pushTimer=null, empsShown=30, extOffset=0, _archiveAskedThisSession=false, _pushing=false, _syncHideTimer=null, _conflictShown={}, _syncLastShown=0, _inPushPull=false, _syncRetry=0, _flushingActivity=false, _lastPullAt=0, _lastRemoteHash='', _lastUpdateCheck=0, _actFlushTimer=null, _allEmpsCache=null;
 function setSyncState(s){ try{ let el=document.getElementById('syncStatus'); if(!el) return; clearTimeout(_syncHideTimer); if(s==='syncing' && Date.now()-_syncLastShown<4000 && el.innerText.indexOf('جاري')>=0) return; _syncLastShown=Date.now(); el.className='sync-status '+(s==='pending'?'pending':s==='syncing'?'syncing':s==='offline'?'offline':''); el.innerText = s==='pending'?'● معلق - هيتبعت أول ما النت يرجع':s==='syncing'?'● جاري المزامنة...':s==='offline'?'● بدون اتصال':'● متزامن'; if(s==='synced'){ _syncHideTimer=setTimeout(()=>{ el.classList.add('hide'); }, 3000); } }catch(e){} }
 function queuePush(force){
   try{ if(!isViewer()) localStorage.setItem('pendingPush','1'); }catch(e){}
   if(isViewer()) return;
   clearTimeout(pushTimer);
   if(!cloudReady || isPulling || _pushing){ setSyncState('pending'); pushTimer=setTimeout(()=>queuePush(true),2000); return; }
-  pushTimer=setTimeout(()=>{ pushToCloud(); }, 1500);
+  pushTimer=setTimeout(()=>{ pushToCloud(); }, 2500);
 }
 function scheduleSyncRetry(){
   _syncRetry++;
@@ -312,13 +312,10 @@ async function logActivity(action, detail){
     let role=localStorage.getItem('currentRole')||'';
     if(role==='admin' && isLoginAction(action)) return;
     let item={name:name, role:role, action:action, detail:detail||'', when:fmtWhen(new Date()), ts:Date.now()};
-    try{
-      let r=await SUPA.from('activity_log').insert({name:name, role:role, action:action, detail:detail||'', when_text:item.when, ts:item.ts});
-      if(r.error) throw r.error;
-    }catch(e){
-      try{ let q=getPendingActivity(); q.push(item); if(q.length>200) q=q.slice(-200); localStorage.setItem('pendingActivity', JSON.stringify(q)); }catch(e2){}
-    }
+    try{ let q=getPendingActivity(); q.push(item); if(q.length>200) q=q.slice(-200); localStorage.setItem('pendingActivity', JSON.stringify(q)); }catch(e){}
     try{ let list=getActivity(); list.unshift(item); if(list.length>500) list=list.slice(0,500); localStorage.setItem('activityLog', JSON.stringify(list)); }catch(e){}
+    clearTimeout(_actFlushTimer);
+    _actFlushTimer=setTimeout(()=>{ try{ flushPendingActivity(); }catch(e){} }, 8000);
     if(canSeeActivity() && typeof currentPage!=='undefined' && currentPage==='activityPage'){ try{ renderActivity(true); }catch(e){} }
     if(canSeeActivity() && isLoginAction(action) && role!=='admin'){ try{ let dot=$('activityDot'); if(dot) dot.classList.remove('hidden'); }catch(e){} }
   }catch(e){}
@@ -551,11 +548,12 @@ function dedupeAllEmps(){
       if(JSON.stringify(kept)!==JSON.stringify(br.emps)){ br.emps=kept; changed=true; }
     });
     if(changed){ try{ localStorage.setItem('work', JSON.stringify(data)); }catch(e){} }
+    _allEmpsCache=null;
   }catch(e){}
 }
 try{ dedupeAllEmps(); }catch(e){}
 function buildFullDump(){ return {v:1,dept:currentDept(),exportedAt:new Date().toISOString(),work:data,effects:get('effects',[]),apps:get('apps',[]),trash:get('trash',[]),appBranches:get('appBranches',[]),appNames:get('appNames',[]),appUsers:getAppUsers(),deletedIds:getDeletedIds(),deletedMap:getDeletedMap(),undeletedMap:getUndeletedMap(),deletedTrashIds:getDeletedTrashIds(),externalEmps:getExternal(),externalNames:getExternalNames(),activityLog:getActivity()}; }
-function restoreFullDump(d){ if(!d||typeof d!=='object') return false; if(d.dept && d.dept!==currentDept()){ toast('النسخة دي بتاعة '+deptLabel(d.dept)+' - ادخل القسم ده الأول'); return false; } if(d.deletedMap||d.undeletedMap) saveDeletedMaps(d.deletedMap||{},d.undeletedMap||{}); else if(Array.isArray(d.deletedIds)){ let m={}; d.deletedIds.forEach(id=>m[String(id)]=1); saveDeletedMaps(m,{}); } if(d.work)set('work',d.work); if(Array.isArray(d.effects))set('effects',d.effects); if(Array.isArray(d.apps))set('apps',d.apps); if(Array.isArray(d.trash))set('trash',d.trash); if(Array.isArray(d.appBranches))set('appBranches',d.appBranches); if(Array.isArray(d.appNames))set('appNames',d.appNames); if(Array.isArray(d.appUsers))set('appUsers',d.appUsers); if(Array.isArray(d.activityLog)){ set('activityLog',d.activityLog); } if(Array.isArray(d.deletedTrashIds))try{localStorage.setItem('deletedTrashIds',JSON.stringify(d.deletedTrashIds))}catch(e){} if(Array.isArray(d.externalEmps))set('externalEmps',dedupeExternal(d.externalEmps)); if(Array.isArray(d.externalNames))set('externalNames',d.externalNames); data=get('work',{branches:[]}); navStack=[]; currentPage='home'; ensureIds(); try{ dedupeAllEmps(); }catch(e){} render(); queuePush(true); return true; }
+function restoreFullDump(d){ if(!d||typeof d!=='object') return false; if(d.dept && d.dept!==currentDept()){ toast('النسخة دي بتاعة '+deptLabel(d.dept)+' - ادخل القسم ده الأول'); return false; } if(d.deletedMap||d.undeletedMap) saveDeletedMaps(d.deletedMap||{},d.undeletedMap||{}); else if(Array.isArray(d.deletedIds)){ let m={}; d.deletedIds.forEach(id=>m[String(id)]=1); saveDeletedMaps(m,{}); } if(d.work)set('work',d.work); if(Array.isArray(d.effects))set('effects',d.effects); if(Array.isArray(d.apps))set('apps',d.apps); if(Array.isArray(d.trash))set('trash',d.trash); if(Array.isArray(d.appBranches))set('appBranches',d.appBranches); if(Array.isArray(d.appNames))set('appNames',d.appNames); if(Array.isArray(d.appUsers))set('appUsers',d.appUsers); if(Array.isArray(d.activityLog)){ set('activityLog',d.activityLog); } if(Array.isArray(d.deletedTrashIds))try{localStorage.setItem('deletedTrashIds',JSON.stringify(d.deletedTrashIds))}catch(e){} if(Array.isArray(d.externalEmps))set('externalEmps',dedupeExternal(d.externalEmps)); if(Array.isArray(d.externalNames))set('externalNames',d.externalNames); data=get('work',{branches:[]}); _allEmpsCache=null; navStack=[]; currentPage='home'; ensureIds(); try{ dedupeAllEmps(); }catch(e){} render(); queuePush(true); return true; }
 async function autoCloudBackup(){ try{ if(!canBackup()) return; let last=localStorage.getItem('lastCloudBackup')||''; let today=cairoToday(); if(last===today) return; let dump=buildFullDump(); await SUPA.from('app_state').upsert({id:2, data:dump, updated_at:new Date().toISOString()}, {onConflict:'id'}); localStorage.setItem('lastCloudBackup', today); }catch(e){} }
 /*END-2C2*/
     async function showBackup2(){
@@ -711,7 +709,12 @@ function show(id, opts){
   try{ render(); }catch(e){}
 }
 window.show = show; window.goBack = goBack;
-let save=()=>set('work',data),allEmps=()=>data.branches.flatMap((br,bi)=>(br.emps||[]).map((e,ei)=>({name:e.name,id:e.id,branch:br.name,bi:bi,ei:ei}))).sort((a,b)=>(parseInt(normId(a.id))||999999)-(parseInt(normId(b.id))||999999));
+let save=()=>{ _allEmpsCache=null; return set('work',data); };
+function allEmps(){
+  if(_allEmpsCache) return _allEmpsCache;
+  _allEmpsCache=data.branches.flatMap((br,bi)=>(br.emps||[]).map((e,ei)=>({name:e.name,id:e.id,branch:br.name,bi:bi,ei:ei}))).sort((a,b)=>(parseInt(normId(a.id))||999999)-(parseInt(normId(b.id))||999999));
+  return _allEmpsCache;
+}
 function addBranch(){if(!canEdit())return toast('حسابك عرض فقط');let n=$('newBranchName').value.trim();if(n){if(data.branches.some(b=>norm(b.name)===norm(n)))return popupOk('الفرع موجود','الفرع ده موجود أصلاً','⚠️');removeDeletedId('branch:'+norm(n));data.branches.push({name:n,emps:[]});save();logActivity('إضافة فرع','أضاف فرع '+n);$('newBranchName').value='';render();popupOk('تم إضافة الفرع','تم إضافة فرع '+n);return}popupPrompt('فرع جديد','اكتب اسم الفرع الجديد','اسم فرع جديد','',v=>{if(!v)return;if(data.branches.some(b=>norm(b.name)===norm(v.trim())))return popupOk('الفرع موجود','الفرع ده موجود أصلاً','⚠️');removeDeletedId('branch:'+norm(v.trim()));data.branches.push({name:v.trim(),emps:[]});save();logActivity('إضافة فرع','أضاف فرع '+v);render();popupOk('تم إضافة الفرع','تم إضافة فرع '+v)})}
 const selIdx=()=>{ let s=$('branchSelect'); if(!s) return 0; return s.selectedIndex>=0?s.selectedIndex:0; };
 function editSelectedBranch(){if(!canEdit())return toast('حسابك عرض فقط');if(!data.branches.length)return popupOk('لا يوجد فروع','ضيف فرع الأول','⚠️');let i=selIdx();popupPrompt('تعديل الفرع','عدّل اسم الفرع','اسم الفرع',data.branches[i].name,v=>{if(!v)return;v=v.trim();if(data.branches.some((b,bi)=>bi!==i&&norm(b.name)===norm(v)))return popupOk('الاسم موجود','في فرع تاني بنفس الاسم','⚠️');let old=data.branches[i].name;if(norm(old)===norm(v))return;addDeletedId('branch:'+norm(old));removeDeletedId('branch:'+norm(v));data.branches[i].name=v;(data.branches[i].emps||[]).forEach(e=>e.updatedAt=Date.now());let eff=arr(get('effects',[]));eff.forEach(x=>{if(norm(x.branch)===norm(old)){x.branch=v;x.updatedAt=Date.now()}});set('effects',eff);let ext=getExternal();ext.forEach(x=>{if(norm(x.branch)===norm(old)){x.branch=v;x.updatedAt=Date.now()}});set('externalEmps',ext);save();logActivity('تعديل فرع','عدّل فرع '+old+' إلى '+v);render();toast('تم تعديل الفرع')})}
@@ -798,7 +801,7 @@ function addEmpToBranch(){
   renderBranchEmps();
   popupOk('تم إضافة الموظف','تم إضافة '+n);
 }
-function autoFill(){let v=$('tName').value.trim();if(!v){$('tId').value='';$('tBranch').value='';return}let f=allEmps().find(e=>norm(e.name)===norm(v))||allEmps().find(e=>norm(e.name).indexOf(norm(v))>=0||norm(v).indexOf(norm(e.name))>=0);if(f){$('tId').value=f.id;$('tBranch').value=f.branch}else{$('tId').value='';$('tBranch').value=''}}
+function autoFill(){let v=$('tName').value.trim();if(!v){$('tId').value='';$('tBranch').value='';return}let all=allEmps();let f=all.find(e=>norm(e.name)===norm(v))||all.find(e=>norm(e.name).indexOf(norm(v))>=0||norm(v).indexOf(norm(e.name))>=0);if(f){$('tId').value=f.id;$('tBranch').value=f.branch}else{$('tId').value='';$('tBranch').value=''}}
 function getAppBranches(){return arr(get('appBranches',[]))}
 function getAppNames(){return arr(get('appNames',[])).filter(n=>!isDeletedId('appName:'+norm(n)))}
 function getAllAppNames(){let fromApps=[]; arr(get('apps',[])).forEach(a=>{ let nm=(a.name||'').trim(); if(nm && fromApps.indexOf(nm)<0) fromApps.push(nm); });let all=[].concat(getAppNames());fromApps.forEach(n=>{if(!all.some(x=>norm(x)===norm(n)))all.push(n)});return all.filter(n=>!isDeletedId('appName:'+norm(n)))}
@@ -922,7 +925,7 @@ function deleteBalanceName(){
 }
 function printBalance(){let d=getBalanceData();if(!d||!d.list.length)return toast('لا يوجد');let n=d.n,list=d.list,p=d.p,calc=d.calc;printDoc({title:'رصيد التطبيق - '+deptLabel(),sub:'👤 '+n,badge:'رصيد التطبيق',info1:p.monthName,info2:p.short,head:['الاسم','الفرع','التاريخ','ملاحظات'],rows:list.map(a=>[a.name,a.branch||'',fmt(a.date),a.notes||'-']),total:['الإجمالي (أيام مختلفة)',calc.total+' يوم'],subs:Object.keys(calc.by).map(b=>[ '🏢 '+b, calc.by[b].size+' يوم'])})}
 function calcDays(){let a=$('tFrom').value,b=$('tTo').value;if(!a){$('daysCount').innerText='-';return 1}if(!b){$('daysCount').innerText='1 (نفس اليوم)';return 1}if(b<a){$('daysCount').innerText='⚠️ من بعد إلى';return 1}let d=Math.round((new Date(b)-new Date(a))/864e5)+1;$('daysCount').innerText=d>0?d:'-';return d>0?d:1}
-function saveTasgeel(){if(!canEdit())return toast('حسابك عرض فقط');try{setTimeout(()=>$('nameDrop').classList.remove('show'),180);autoFill();let n=$('tName').value.trim();if(!n)return popupOk('اكتب الاسم','اكتب اسم الموظف الأول','⚠️');let emp=null;let all=allEmps();for(let i=0;i<all.length;i++){ if(norm(all[i].name)===norm(n)){ emp=all[i]; break; } }if(!emp){ for(let i=0;i<all.length;i++){ if(norm(all[i].name).indexOf(norm(n))>=0||norm(n).indexOf(norm(all[i].name))>=0){ emp=all[i]; break; } } }if(emp){ n=emp.name; $('tName').value=n; $('tId').value=emp.id; $('tBranch').value=emp.branch; }let br=$('tBranch').value||(emp?emp.branch:'');if(emp&&!$('tId').value)$('tId').value=emp.id;if(!br)return popupOk('اختر الفرع','الموظف ده مش موجود في أي فرع','⚠️');let st=$('tStatus').value||'راحة',notes=$('tNotes').value.trim();let from=$('tFrom').value,to=$('tTo').value||from;if(!from) return popupOk('اختار التاريخ','اختار تاريخ البداية الأول - مينفعش تسجل مؤثر من غير تاريخ','⚠️');if(!to) to=from;if(from&&to&&to<from)return popupOk('التاريخ غلط','تاريخ النهاية قبل البداية - اظبط التواريخ','⚠️');let days=1;if(from&&to){days=Math.round((new Date(to)-new Date(from))/864e5)+1;if(!(days>0))days=1}let effArr=arr(get('effects',[]));if(effArr.some(x=>norm(x.name)===norm(emp?emp.name:n)&&x.status===st&&String(x.from||'')===String(from||'')&&String(x.to||'')===String(to||'')))return popupOk('متسجل أصلاً','المؤثر ده متسجل للموظف ده بنفس الفترة أصلاً','⚠️');let overlap=isEffectOverlap(emp?emp.name:n, from, to, null);if(overlap) return popupOk('فيه تداخل','الموظف ده عنده مؤثر '+overlap.status+' من '+fmt(overlap.from)+' إلى '+fmt(overlap.to||overlap.from)+' - الفترات دي متداخلة','⚠️');let newUid=makeId();effArr.unshift({uid:newUid,name:emp?emp.name:n,branch:br,status:st,days:days,from:from,to:to,notes:notes,date:fmt(selectedDate),updatedAt:Date.now()});set('effects',effArr);queuePush(true);resetTasgeel();popupOk('تم التسجيل','تم تسجيل مؤثر '+n);setTimeout(()=>logActivity('تسجيل مؤثر','سجل مؤثر '+st+' لـ '+n),800)}catch(err){toast('حصل خطأ: '+err.message)}}
+function saveTasgeel(){if(!canEdit())return toast('حسابك عرض فقط');try{setTimeout(()=>$('nameDrop').classList.remove('show'),180);autoFill();let n=$('tName').value.trim();if(!n)return popupOk('اكتب الاسم','اكتب اسم الموظف الأول','⚠️');let emp=null;let all=allEmps();for(let i=0;i<all.length;i++){ if(norm(all[i].name)===norm(n)){ emp=all[i]; break; } }if(!emp){ for(let i=0;i<all.length;i++){ if(norm(all[i].name).indexOf(norm(n))>=0||norm(n).indexOf(norm(all[i].name))>=0){ emp=all[i]; break; } } }if(emp){ n=emp.name; $('tName').value=n; $('tId').value=emp.id; $('tBranch').value=emp.branch; }let br=$('tBranch').value||(emp?emp.branch:'');if(emp&&!$('tId').value)$('tId').value=emp.id;if(!br)return popupOk('اختر الفرع','الموظف ده مش موجود في أي فرع','⚠️');let st=$('tStatus').value||'راحة',notes=$('tNotes').value.trim();let from=$('tFrom').value,to=$('tTo').value||from;if(!from) return popupOk('اختار التاريخ','اختار تاريخ البداية الأول - مينفعش تسجل مؤثر من غير تاريخ','⚠️');if(!to) to=from;if(from&&to&&to<from)return popupOk('التاريخ غلط','تاريخ النهاية قبل البداية - اظبط التواريخ','⚠️');let days=1;if(from&&to){days=Math.round((new Date(to)-new Date(from))/864e5)+1;if(!(days>0))days=1}let effArr=arr(get('effects',[]));if(effArr.some(x=>norm(x.name)===norm(emp?emp.name:n)&&x.status===st&&String(x.from||'')===String(from||'')&&String(x.to||'')===String(to||'')))return popupOk('متسجل أصلاً','المؤثر ده متسجل للموظف ده بنفس الفترة أصلاً','⚠️');let overlap=isEffectOverlap(emp?emp.name:n, from, to, null);if(overlap) return popupOk('فيه تداخل','الموظف ده عنده مؤثر '+overlap.status+' من '+fmt(overlap.from)+' إلى '+fmt(overlap.to||overlap.from)+' - الفترات دي متداخلة','⚠️');let newUid=makeId();effArr.unshift({uid:newUid,name:emp?emp.name:n,branch:br,status:st,days:days,from:from,to:to,notes:notes,date:fmt(selectedDate),updatedAt:Date.now()});set('effects',effArr);queuePush(true);resetTasgeel();popupOk('تم التسجيل','تم تسجيل مؤثر '+n);logActivity('تسجيل مؤثر','سجل مؤثر '+st+' لـ '+n)}catch(err){toast('حصل خطأ: '+err.message)}}
 /*END-3B*/
     function renderUsers(){
   if(!isAdmin()) return;
@@ -1035,7 +1038,7 @@ function editEffect(idx){if(!canEdit())return toast('حسابك عرض فقط');
 function deleteEffect(idx){if(!canEdit())return toast('حسابك عرض فقط');popupConfirm('نقل للسلة','هتنقل المؤثر ده لسلة المهملات ؟',ok=>{if(!ok)return;let eff=arr(get('effects',[])),item=eff[idx];addToTrash('effect',JSON.parse(JSON.stringify(item)),'مؤثر: '+item.name+' - '+item.status);eff.splice(idx,1);set('effects',eff);queuePush(true);logActivity('حذف مؤثر','نقل مؤثر '+item.name+' - '+item.status+' للسلة');render();refreshEmpDetail()})}
 function renderYear(){try{let q=norm($('searchInput').value);let inYear=getYearNames();let emps=allEmps().filter(e=>inYear[norm(e.name)]);if(q)emps=emps.filter(e=>norm(e.name).indexOf(q)>=0||normId(e.id).indexOf(normId(q))>=0||norm(e.branch).indexOf(q)>=0);emps=emps.slice(0,100);$('yearList').innerHTML=emps.map(e=>`<div class="emp-item" onclick="openYearEmp(${e.bi},${e.ei})"><div><b>👤 ${esc(e.name)}</b><small>${esc(e.branch)} - ID: ${esc(e.id)} - ${esc(getYearRange(yearNum).label)}</small></div><span>‹</span></div>`).join('')||`<div class="white">لا يوجد</div>`}catch(e){}}
 function openYearEmp(bi,ei){let e=data.branches[bi].emps[ei];show('yearEmpDetail');$('yearEmpName').innerText='👤 '+e.name;$('yearEmpId').innerText='ID: '+e.id;$('yearEmpYear').innerText=yearNum;if($('yearEmpRange')) $('yearEmpRange').innerText=getYearRange(yearNum).label;$('yearEmpEffects').innerHTML=renderEmpEffectsHTML(getEmpEffectsForYear(e.name,yearNum), yearNum)}
-function saveApp(){if(!canEdit())return toast('حسابك عرض فقط');let n=$('appEmp').value.trim(),br=$('appBranch').value,dt=$('appDate').value||selectedDate,notes=$('appNotes').value.trim();if(!n)return popupOk('اكتب الاسم','اكتب اسم الموظف الأول','⚠️');if(!br)return popupOk('اختر الفرع','ضيف فرع جديد من تحت الأول','⚠️');let a=arr(get('apps',[]));if(a.some(x=>norm(x.name)===norm(n)&&toISO(x.date||'')===toISO(dt)&&norm(x.branch||'')===norm(br)))return popupOk('متسجل أصلاً','التطبيق ده متسجل للموظف ده في نفس اليوم ونفس الفرع','⚠️');removeDeletedId('appName:'+norm(n));let newUid=makeId();a.unshift({uid:newUid,date:fmt(dt),name:n,branch:br,notes:notes,period:getPeriod(new Date(dt+'T00:00:00')).key,updatedAt:Date.now()});set('apps',a);queuePush(true);let an=arr(get('appNames',[]));if(!an.some(x=>norm(x)===norm(n))){an.push(n);set('appNames',an)}$('appEmp').value='';$('appNotes').value='';popupOk('تم إضافة التطبيق','تم إضافة تطبيق '+n);setTimeout(()=>logActivity('تسجيل تطبيق','سجل تطبيق لـ '+n+' في فرع '+br+' - يوم '+fmt(dt)),800)}
+function saveApp(){if(!canEdit())return toast('حسابك عرض فقط');let n=$('appEmp').value.trim(),br=$('appBranch').value,dt=$('appDate').value||selectedDate,notes=$('appNotes').value.trim();if(!n)return popupOk('اكتب الاسم','اكتب اسم الموظف الأول','⚠️');if(!br)return popupOk('اختر الفرع','ضيف فرع جديد من تحت الأول','⚠️');let a=arr(get('apps',[]));if(a.some(x=>norm(x.name)===norm(n)&&toISO(x.date||'')===toISO(dt)&&norm(x.branch||'')===norm(br)))return popupOk('متسجل أصلاً','التطبيق ده متسجل للموظف ده في نفس اليوم ونفس الفرع','⚠️');removeDeletedId('appName:'+norm(n));let newUid=makeId();a.unshift({uid:newUid,date:fmt(dt),name:n,branch:br,notes:notes,period:getPeriod(new Date(dt+'T00:00:00')).key,updatedAt:Date.now()});set('apps',a);queuePush(true);let an=arr(get('appNames',[]));if(!an.some(x=>norm(x)===norm(n))){an.push(n);set('appNames',an)}$('appEmp').value='';$('appNotes').value='';popupOk('تم إضافة التطبيق','تم إضافة تطبيق '+n);logActivity('تسجيل تطبيق','سجل تطبيق لـ '+n+' في فرع '+br+' - يوم '+fmt(dt))}
 function editApp(idx){if(!canEdit())return toast('حسابك عرض فقط');let apps=arr(get('apps',[])),a=apps[idx];if(!a)return;let orig={}; for(let k in a) orig[k]=a[k]; openPopup('✏️','تعديل التطبيق','عدّل بيانات تطبيق '+a.name,'editApp',v=>{if(!v||!v.name)return;a.name=v.name.trim();removeDeletedId('appName:'+norm(a.name));a.branch=v.branch||a.branch;a.notes=v.notes;if(v.date){a.date=fmt(v.date);a.period=getPeriod(new Date(v.date+'T00:00:00')).key}if(!a.uid) a.uid=makeId();a.updatedAt=Date.now();let all=arr(get('apps',[]));all[idx]=a;set('apps',all);queuePush(true);logActivity('تعديل تطبيق','عدّل تطبيق - كان: '+orig.name+' / '+orig.branch+' / '+orig.date+' | بقى: '+a.name+' / '+a.branch+' / '+a.date);render();toast('تم تعديل التطبيق')},{sel:true,appSel:true,vSel:a.branch,i1:true,p1:'اسم الموظف',v1:a.name,i2:true,p2:'ملاحظات',v2:a.notes||'',i3:true,v3:toISO(a.date)})}
 function deleteApp(idx){if(!canEdit())return toast('حسابك عرض فقط');let apps=arr(get('apps',[])),a=apps[idx];if(!a)return;popupConfirm('نقل للسلة','هتنقل تطبيق '+a.name+' في يوم '+a.date+' لسلة المهملات ؟',ok=>{if(!ok)return;addToTrash('app',JSON.parse(JSON.stringify(a)),'تطبيق: '+a.name+' - '+a.date);apps.splice(idx,1);set('apps',apps);queuePush(true);logActivity('حذف تطبيق','نقل تطبيق '+a.name+' للسلة');render()})}
 /*END-3C*/
@@ -1118,6 +1121,7 @@ function renderToday(){
 /*END-3D*/
     function render(){
   try{
+    _allEmpsCache=null;
     updateDates(); updateWhoBox();
     let tc=$('trashCount'); if(tc){ let n=cleanupTrash().length; tc.innerText=n?n:''; }
     if(!data||!Array.isArray(data.branches)) data={branches:[]};
@@ -1367,7 +1371,7 @@ async function pushToCloud(){
 async function pullFromCloud(force){
   if(!SUPA || !navigator.onLine){ if(!navigator.onLine) setSyncState('offline'); return; }
   if(isPulling || _pushing){ return; }
-  if(!force && Date.now()-_lastPullAt<45000) return;
+  if(!force && Date.now()-_lastPullAt<18000) return;
   _lastPullAt=Date.now();
   isPulling=true;
   try{
@@ -1439,6 +1443,7 @@ async function pullFromCloud(force){
       localStorage.setItem('externalNames', JSON.stringify(mergedExtNames));
     }catch(e){}
     data=mergedWork;
+    _allEmpsCache=null;
     ensureIds();
     try{ dedupeAllEmps(); }catch(e){}
     cloudReady=true;
@@ -1514,8 +1519,8 @@ document.addEventListener('visibilitychange', ()=>{
 window.addEventListener('pageshow', (e)=>{ if(e.persisted){ checkForUpdate(); try{ pullFromCloud(); }catch(err){} } });
 setInterval(()=>{
   checkForUpdate();
-  try{ if(document.visibilityState==='visible' && navigator.onLine && !isPulling && !_pushing) pullFromCloud(); }catch(e){}
-}, 60000);
+  try{ if(document.visibilityState==='visible' && navigator.onLine && !isPulling && !_pushing){ pullFromCloud(); flushPendingActivity(); } }catch(e){}
+}, 20000);
 function setupBackButton(){
   try{
     if(!history.state || !history.state.app){ history.pushState({app:1}, '', location.href); }
@@ -1537,6 +1542,7 @@ checkAuth().then(async ok=>{
   try{
     data=get('work',{branches:[]});
     if(!data||!Array.isArray(data.branches)) data={branches:[]};
+    _allEmpsCache=null;
     ensureIds();
     try{ dedupeAllEmps(); }catch(e){}
     updateDates(); render();
