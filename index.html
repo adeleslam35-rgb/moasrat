@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v72 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+<!DOCTYPE html><html lang="ar" dir="rtl"><!-- APP_VERSION=v73 --><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤثرات</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المؤثرات"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}html{scroll-behavior:auto}body{margin:0;background:#eef0ff;padding:12px;overscroll-behavior-y:none}button{font-family:inherit;cursor:pointer;transition:transform .12s;touch-action:manipulation}button:active{transform:scale(.97)}.hidden{display:none!important}
 .top{display:flex;justify-content:space-between;align-items:center;direction:ltr}.date-btn,.menu{background:#fff;border:0;border-radius:16px;box-shadow:0 2px 6px #0001}.date-btn{padding:14px 16px;font-size:17px;font-weight:900;direction:rtl}.menu{width:50px;height:50px;font-size:24px;color:#2563eb}#datePicker{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .sync-status{position:fixed;top:48px;left:50%;transform:translateX(-50%);z-index:2000;font-size:12px;font-weight:900;padding:6px 10px;border-radius:999px;background:#dcfce7;color:#15803d;white-space:nowrap;box-shadow:0 2px 8px #0002;transition:opacity .3s}.sync-status.hide{opacity:0;pointer-events:none}.sync-status.pending{background:#fef3c7;color:#92400e}.sync-status.syncing{background:#dbeafe;color:#1d4ed8}.sync-status.offline{background:#fee2e2;color:#dc2626}
@@ -107,7 +107,7 @@ body.dark{background:#0f172a}.dark .card,.dark .mini,.dark .white,.dark .form-ca
 <div id="appBalance" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">رصيد التطبيق 💰</div><div class="balance-card"><b>رصيد التطبيق</b><span id="balancePeriod"></span></div><div class="form-card"><div class="name-wrap search-wrap"><span class="person search-ico" onclick="document.getElementById('balanceName').focus();showBalanceDrop()">👤</span><input class="f-inp" id="balanceName" placeholder="اسم الموظف - اكتب للبحث" autocomplete="off" oninput="filterBalanceNames()" onfocus="showBalanceDrop()" onblur="hideBalanceDrop()" onclick="showBalanceDrop()"><button class="clear-btn hidden" id="clearBalanceBtn" onclick="clearBalanceName()">✕</button><div class="drop" id="balanceDrop"></div></div></div><div id="balanceList"></div></div>
 <div id="externalEmps" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">موظفين المواقع الخارجية 🏗️</div><div class="form-card"><div class="name-wrap"><span class="person">👤</span><input class="f-inp" id="extName" placeholder="اسم الموظف - اكتب للبحث" autocomplete="off" oninput="filterExternalNames()" onfocus="showExternalDrop()" onblur="hideExternalDrop()"><div class="drop" id="extDrop"></div></div><div class="arrow-wrap"><input class="f-inp" type="date" id="extDate"></div><div class="arrow-wrap"><select class="f-inp" id="extBranch"></select></div><textarea class="f-inp" id="extNotes" placeholder="ملاحظات (اختياري)"></textarea><button type="button" class="f-btn" onclick="saveExternal()">حفظ</button></div><div class="rep-tabs" id="externalTabs"></div><div id="externalReportList"></div><div class="sec-title">تفاصيل وملاحظات الشهر 📋</div><div id="externalList"></div></div>
 <div id="appReport" class="hidden"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="form-title">تقرير الشهر 📊</div><div class="rep-tabs" id="reportTabs"></div><div class="report-head"><b>تقرير <span class="appsMonthLabel"></span></b><button class="report-print" onclick="printReport()">🖨️ طباعة التقرير</button></div><div id="reportList"></div></div>
-<!--END-1D-->accesskey
+<!--END-1D-->
   <script>
 const _rawLS = window.localStorage;
 const GLOBAL_KEYS = ['currentDept','currentUser','currentRole','darkMode','leftAt','loginLock','loginLock2','forceReloadV','lastLoginLogV2'];
@@ -999,7 +999,23 @@ async function changeUserRole(i, newRole){ if(!isAdmin()) return; let list=getAp
 function editAppUserPass(i){ if(!isAdmin()) return; let list=getAppUsers(), u=list[i]; if(!u) return; popupPrompt('تغيير الباسورد','غيّر باسورد '+u.name,'باسورد جديد','',async v=>{ if(!v) return; v=v.trim(); if(!/^\d{4}$/.test(v)) return popupOk('الباسورد غلط','لازم 4 أرقام','⚠️'); let salt=makeSalt(); let cur=getAppUsers(); if(!cur[i]) return; cur[i].pass=hashPass(v,salt); cur[i].salt=salt; cur[i].dept=currentDept(); cur[i].updatedAt=Date.now(); cur[i].uAt=cur[i].updatedAt; set('appUsers',cur); renderUsers(); toast('تم تغيير باسورد '+u.name); try{ clearTimeout(pushTimer); await pushToCloud(); }catch(e){} }); }
 function deleteAppUser(i){ if(!isAdmin()) return; let list=getAppUsers(), u=list[i]; if(!u) return; popupConfirm('حذف مستخدم','هتمسح '+u.name+' من '+deptLabel()+' ؟',async ok=>{ if(!ok) return; addDeletedId('user:'+norm(u.name)); let cur=getAppUsers(); cur.splice(i,1); set('appUsers',cur); renderUsers(); toast('تم حذف '+u.name); try{ clearTimeout(pushTimer); await pushToCloud(); }catch(e){} }); }
 function getEmpEffects(n){ return arr(get('effects',[])).map((e,i)=>{ let c={}; for(let k in e) c[k]=e[k]; c.idx=i; return c; }).filter(e=>norm(e.name)===norm(n)); }
-function getEmpEffectsForYear(n,year){ return getEmpEffects(n).filter(x=>isEffectInYear(x, year)); }
+function clipEffectToYear(x,year){
+  try{
+    let yr=getYearRange(year);
+    let from=toISO(x.from||''), to=toISO(x.to||x.from||'');
+    if(!from) return x;
+    let cf=from<yr.start?yr.start:from;
+    let ct=to>yr.end?yr.end:to;
+    if(cf===from && ct===to) return x;
+    let c={}; for(let k in x) c[k]=x[k];
+    c.from=cf; c.to=ct;
+    let d=Math.round((new Date(ct+'T00:00:00')-new Date(cf+'T00:00:00'))/864e5)+1;
+    c.days=d>0?d:0;
+    c.clipped=true;
+    return c;
+  }catch(e){ return x; }
+}
+function getEmpEffectsForYear(n,year){ return getEmpEffects(n).filter(x=>isEffectInYear(x, year)).map(x=>clipEffectToYear(x,year)); }
 function refreshEmpDetail(){
   if(!currentEmp) return;
   try{
@@ -1011,7 +1027,16 @@ function refreshEmpDetail(){
   }catch(e){}
 }
 function openEmp(bi,ei,back){let e=data.branches[bi].emps[ei];if(!e)return;currentEmp={bi:bi,ei:ei,name:e.name,id:e.id,branch:data.branches[bi].name};empBack=back||'branchDetail';show('empDetail');let y=(back==='yearPage'||back==='yearEmpDetail')?yearNum:cairoYear();$('empName').innerText='👤 '+currentEmp.name+' - '+y;$('empId').innerText='ID: '+currentEmp.id;if($('empYearRange')) $('empYearRange').innerText=getYearRange(y).short;$('empEffects').innerHTML=renderEmpEffectsHTML(getEmpEffectsForYear(currentEmp.name,y), y)}
-function printEmp(){if(!currentEmp)return;let y=(empBack==='yearPage'||empBack==='yearEmpDetail')?yearNum:cairoYear(),eff=getEmpEffectsForYear(currentEmp.name,y);let annual=eff.filter(x=>x.status==='سنوى').reduce((s,x)=>s+x.days,0);let sick=eff.filter(x=>x.status==='مرضى').reduce((s,x)=>s+x.days,0);printDoc({title:'مؤثرات الموظف - '+deptLabel(),sub:'👤 '+currentEmp.name+' - ID: '+currentEmp.id+' - سنة '+y+' ('+getYearRange(y).label+')',badge:'المؤثرات',info1:'فرع '+currentEmp.branch,info2:'عدد المؤثرات: '+eff.length+' - '+getYearRange(y).short,head:['المؤثر','الفترة','الأيام','ملاحظات'],rows:eff.map(x=>[x.status,fmtRange(x.from,x.to),x.days+' يوم',x.notes||'-']),total:['إجمالي السنوى',annual+' يوم'],subs:[['إجمالي المرضى',sick+' يوم']]})}
+function printEmp(){
+  if(!currentEmp) return;
+  let y=(empBack==='yearPage'||empBack==='yearEmpDetail')?yearNum:cairoYear(), eff=getEmpEffectsForYear(currentEmp.name,y);
+  let totals={};
+  eff.forEach(x=>{ totals[x.status]=(totals[x.status]||0)+(+x.days||0); });
+  let ordered=STS.filter(s=>totals[s]).concat(Object.keys(totals).filter(s=>STS.indexOf(s)<0));
+  let totalLine=ordered.length?['إجمالي '+ordered[0], totals[ordered[0]]+' يوم']:['إجمالي السنوى','0 يوم'];
+  let subs=ordered.slice(1).map(s=>['إجمالي '+s, totals[s]+' يوم']);
+  printDoc({title:'مؤثرات الموظف - '+deptLabel(),sub:'👤 '+currentEmp.name+' - ID: '+currentEmp.id+' - سنة '+y+' ('+getYearRange(y).label+')',badge:'المؤثرات',info1:'فرع '+currentEmp.branch,info2:'عدد المؤثرات: '+eff.length+' - '+getYearRange(y).short,head:['المؤثر','الفترة','الأيام','ملاحظات'],rows:eff.map(x=>[x.status,fmtRange(x.from,x.to),x.days+' يوم',x.notes||'-']),total:totalLine,subs:subs});
+}
 function moveEmp(){
   if(!canEdit()) return toast('حسابك عرض فقط');
   if(!currentEmp) return;
